@@ -218,3 +218,26 @@
 
 .extra8 { margin-top: 8px; }
 .extra6 { margin-top: 6px; }
+
+/* ---- Loading / error / empty states ----------------------------------- */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 0;
+  color: var(--ink-3);
+  font-weight: 700;
+  text-align: center;
+}
+
+.retry {
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--green);
+  color: #fff;
+}

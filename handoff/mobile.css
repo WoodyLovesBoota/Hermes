@@ -91,11 +91,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .t-green { --tb: var(--green-soft); --tf: var(--green-ink); --ta: var(--green); }
 .t-amber { --tb: var(--amber-soft); --tf: var(--amber-ink); --ta: var(--amber); }
 .t-grape { --tb: var(--grape-soft); --tf: var(--grape-ink); --ta: var(--grape); }
+.t-teal  { --tb: var(--teal-soft);  --tf: var(--teal-ink);  --ta: var(--teal); }
 .t-brand { --tb: var(--brand-soft); --tf: var(--brand-ink); --ta: var(--brand); }
 .t-solid { color: #fff; --tf: #fff; }
 .t-solid.t-coral { --tb: var(--coral); } .t-solid.t-blue { --tb: var(--blue); }
 .t-solid.t-green { --tb: var(--green); } .t-solid.t-amber { --tb: var(--amber); }
 .t-solid.t-grape { --tb: var(--grape); } .t-solid.t-brand { --tb: var(--brand); }
+.t-solid.t-teal { --tb: var(--teal); }
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 

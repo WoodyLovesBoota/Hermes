@@ -58,6 +58,11 @@
   --grape-soft: #E7E3FA;
   --grape-tint: #F2EFFC;
   --grape-ink:  #54469F;
+  /* Fridge — fresh teal */
+  --teal:       #16B5AC;
+  --teal-soft:  #CFF1EE;
+  --teal-tint:  #E8F8F6;
+  --teal-ink:   #0C7A72;
 
   /* ===== Semantic tag colors ============================================= */
   --tag-important: var(--coral);

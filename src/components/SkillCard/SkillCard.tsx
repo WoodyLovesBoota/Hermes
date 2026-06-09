@@ -3,7 +3,7 @@ import { Icon } from '@/components/Icon/Icon';
 import { cx } from '@/lib/cx';
 import styles from './SkillCard.module.scss';
 
-export type SkillColor = 'coral' | 'blue' | 'green' | 'amber' | 'grape';
+export type SkillColor = 'coral' | 'blue' | 'green' | 'amber' | 'grape' | 'teal';
 
 type SkillCardProps = {
   color: SkillColor;
@@ -23,6 +23,7 @@ const COLOR_CLASS: Record<SkillColor, string> = {
   green: styles.green,
   amber: styles.amber,
   grape: styles.grape,
+  teal: styles.teal,
 };
 
 /** Themed skill row on the Skills hub, linking to a skill's detail screen (handoff `.skcard`). */

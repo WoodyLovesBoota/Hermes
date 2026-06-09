@@ -1,48 +1,83 @@
 'use client';
 
-import { useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { AppScreen } from '@/components/AppScreen/AppScreen';
 import { Container } from '@/components/Container/Container';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { Display } from '@/components/Display/Display';
-import { SpeechBubble } from '@/components/SpeechBubble/SpeechBubble';
 import { Icon } from '@/components/Icon/Icon';
+import { GroupHeader } from '@/components/GroupHeader/GroupHeader';
 import { BottomNav } from '@/components/BottomNav/BottomNav';
 import { cx } from '@/lib/cx';
+import { createCartItem, deleteCartItem, listCart, updateCartItem } from '@/lib/hermes/cart';
+import type { CartItem } from '@/lib/hermes/types';
 import styles from './GroceriesScreen.module.scss';
 
-type Item = { id: string; name: string; src: 'auto' | 'self'; qty: number; done: boolean; group: string };
+type Status = 'loading' | 'ready' | 'error';
 
-const GROUPS = [
-  { key: 'fresh', title: '🥬 신선식품' },
-  { key: 'dairy', title: '🥚 유제품 · 기타' },
-  { key: 'custom', title: '➕ 직접 추가' },
-];
-
-const SEED_ITEMS: Item[] = [
-  { id: 'daepa', name: '대파 1단', src: 'auto', qty: 1, done: true, group: 'fresh' },
-  { id: 'dubu', name: '두부 (찌개용)', src: 'auto', qty: 2, done: false, group: 'fresh' },
-  { id: 'aehobak', name: '애호박', src: 'self', qty: 1, done: false, group: 'fresh' },
-  { id: 'yogurt', name: '그릭요거트', src: 'auto', qty: 2, done: true, group: 'dairy' },
-  { id: 'egg', name: '계란 한 판', src: 'self', qty: 1, done: false, group: 'dairy' },
-];
-
-const newId = () =>
-  typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : String(Math.random());
-
-/** Groceries (amber) — working checklist: toggle, add items, live progress. */
+/** Groceries (amber) — live checklist backed by the Hermes `/cart` API. */
 export function GroceriesScreen() {
-  const [items, setItems] = useState<Item[]>(SEED_ITEMS);
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [status, setStatus] = useState<Status>('loading');
+  const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+  const [saving, setSaving] = useState(false);
 
-  const toggle = (id: string) =>
-    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, done: !it.done } : it)));
+  useEffect(() => {
+    const controller = new AbortController();
+    setStatus('loading');
+    setError(null);
+    listCart({}, controller.signal)
+      .then((data) => {
+        setItems(data);
+        setStatus('ready');
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+        setError(err instanceof Error ? err.message : '장바구니를 불러오지 못했어요.');
+        setStatus('error');
+      });
+    return () => controller.abort();
+  }, [reloadKey]);
 
-  function addItem() {
+  // Optimistic toggle — flip locally, revert if the PATCH fails.
+  async function toggle(item: CartItem) {
+    const next = !item.checked;
+    setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, checked: next } : it)));
+    try {
+      await updateCartItem(item.id, { checked: next });
+    } catch {
+      setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, checked: !next } : it)));
+    }
+  }
+
+  async function addItem() {
     const name = draft.trim();
     if (!name) return;
-    setItems((prev) => [...prev, { id: newId(), name, src: 'self', qty: 1, done: false, group: 'custom' }]);
     setDraft('');
+    try {
+      const created = await createCartItem({ name });
+      setItems((prev) => [created, ...prev]); // backend lists newest-first
+    } catch {
+      setDraft(name); // restore so the user can retry
+    }
+  }
+
+  // Save = clear the checked items from the cart (optimistic; revert on failure).
+  async function saveChecked() {
+    const targets = items.filter((i) => i.checked);
+    if (saving || targets.length === 0) return;
+    setSaving(true);
+    const prev = items;
+    setItems((cur) => cur.filter((i) => !i.checked));
+    try {
+      await Promise.all(targets.map((i) => deleteCartItem(i.id)));
+    } catch {
+      setItems(prev); // restore so nothing is silently lost
+    } finally {
+      setSaving(false);
+    }
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
@@ -53,7 +88,8 @@ export function GroceriesScreen() {
   }
 
   const total = items.length;
-  const checked = items.filter((i) => i.done).length;
+  const checked = items.filter((i) => i.checked).length;
+  const remaining = total - checked;
   const pct = total ? Math.round((checked / total) * 100) : 0;
 
   return (
@@ -74,54 +110,67 @@ export function GroceriesScreen() {
       </SkillHeader>
 
       <Container width={720} className={styles.body}>
-        {GROUPS.map((group) => {
-          const groupItems = items.filter((i) => i.group === group.key);
-          if (groupItems.length === 0) return null;
-          const remaining = groupItems.filter((i) => !i.done).length;
-          return (
-            <div key={group.key} className={styles.groupWrap}>
-              <div className={styles.grpH}>
-                <span className={styles.t}>{group.title}</span>
-                <span className={styles.c}>{remaining}개 남음</span>
+        {status === 'loading' && <p className={styles.state}>장바구니를 불러오는 중… 🫒</p>}
+
+        {status === 'error' && (
+          <div className={styles.state}>
+            <p>{error}</p>
+            <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
+              다시 시도
+            </button>
+          </div>
+        )}
+
+        {status === 'ready' && (
+          <>
+            {total > 0 ? (
+              <div className={styles.groupWrap}>
+                <GroupHeader
+                  title="🧺 장바구니"
+                  count={checked > 0 ? undefined : `${remaining}개 남음`}
+                  right={
+                    checked > 0 ? (
+                      <button type="button" className={styles.saveBtn} onClick={saveChecked} disabled={saving}>
+                        <Icon name="check" size={16} />
+                        {saving ? '저장 중…' : `담은 거 저장 (${checked})`}
+                      </button>
+                    ) : undefined
+                  }
+                />
+                <div className={styles.grp}>
+                  {items.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => toggle(item)}
+                      className={cx(styles.crow, item.checked && styles.done)}
+                    >
+                      <span className={styles.cb}>{item.checked && <Icon name="check" size={16} />}</span>
+                      <span className={styles.cn}>{item.name}</span>
+                      <span className={styles.qty}>{item.quantity}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className={styles.grp}>
-                {groupItems.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => toggle(item.id)}
-                    className={cx(styles.crow, item.done && styles.done)}
-                  >
-                    <span className={styles.cb}>{item.done && <Icon name="check" size={16} />}</span>
-                    <span className={styles.cn}>{item.name}</span>
-                    <span className={cx(styles.src, styles[item.src])}>
-                      {item.src === 'auto' ? '🫒 자동' : '직접'}
-                    </span>
-                    <span className={styles.qty}>{item.qty}</span>
-                  </button>
-                ))}
-              </div>
+            ) : (
+              <p className={styles.state}>아직 담은 게 없어요. 아래에서 추가해보세요 🧺</p>
+            )}
+
+            <div className={styles.add}>
+              <input
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={onKeyDown}
+                placeholder="항목 추가… (예: 사과 3개)"
+                aria-label="항목 추가"
+              />
+              <button type="button" className={styles.addBtn} onClick={addItem}>
+                <Icon name="plus" />
+                추가
+              </button>
             </div>
-          );
-        })}
-
-        <SpeechBubble className={styles.sayMargin}>
-          저녁 메뉴(두부김치) 기준으로 <strong>대파·두부</strong>를 자동으로 담아뒀어요!
-        </SpeechBubble>
-
-        <div className={styles.add}>
-          <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder="항목 추가… (예: 사과 3개)"
-            aria-label="항목 추가"
-          />
-          <button type="button" className={styles.addBtn} onClick={addItem}>
-            <Icon name="plus" />
-            추가
-          </button>
-        </div>
+          </>
+        )}
       </Container>
 
       <BottomNav active="grid" />

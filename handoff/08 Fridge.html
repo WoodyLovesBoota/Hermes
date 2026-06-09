@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlos · Fridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mobile.css">
+<style>
+  .skill-head { padding: 4px 24px 22px; color: #fff; }
+
+  /* ---- Zone summary card ------------------------------------------------ */
+  .zone-card { background: #fff; border-radius: 24px; padding: 16px; margin-top: 14px; box-shadow: 0 16px 34px rgba(40,28,10,.14); display: flex; }
+  .zone { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 0; }
+  .zone + .zone { border-left: 1px solid var(--border); }
+  .zone .ze { font-size: 24px; line-height: 1; }
+  .zone .zn { font-family: var(--font-head); font-weight: 800; font-size: 24px; color: var(--ink); line-height: 1; }
+  .zone .zn small { font-size: 13px; color: var(--ink-3); font-weight: 700; }
+  .zone .zl { font-size: 12px; color: var(--ink-2); font-weight: 700; white-space: nowrap; }
+
+  /* ---- Category groups -------------------------------------------------- */
+  .grp-h { display: flex; align-items: baseline; gap: 8px; padding: 0 4px; }
+  .grp-h .t { font-family: var(--font-head); font-weight: 800; font-size: 16px; white-space: nowrap; }
+  .grp-h .c { margin-left: auto; font-size: 12px; color: var(--ink-3); font-weight: 700; white-space: nowrap; }
+  .grp { background: var(--surface); border-radius: 22px; padding: 6px; box-shadow: var(--sh-sm); }
+
+  .frow { display: flex; align-items: center; gap: 13px; padding: 11px 12px; border-radius: 16px; }
+  .frow + .frow { border-top: 1px solid var(--border); }
+  .frow .fe { width: 42px; height: 42px; border-radius: 13px; flex: none; display: grid; place-items: center; font-size: 22px; background: var(--teal-tint); }
+  .frow .fi { flex: 1; min-width: 0; }
+  .frow .fn { font-family: var(--font-head); font-weight: 700; font-size: 15px; }
+  .frow .fs { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .frow .fs .qty { font-weight: 800; color: var(--ink); }
+
+  .fr { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 11px; border-radius: 999px; font-family: var(--font-head); font-weight: 800; font-size: 12px; white-space: nowrap; flex: none; }
+  .fr.fresh { background: var(--teal-soft); color: var(--teal-ink); }
+  .fr.ok    { background: var(--surface-2); color: var(--ink-3); }
+  .fr.warn  { background: var(--coral-soft); color: var(--coral-ink); }
+
+  /* ---- Expiring-soon callout group ------------------------------------- */
+  .grp.urgent { background: var(--coral-tint); box-shadow: var(--sh-sm); }
+  .grp.urgent .frow + .frow { border-top-color: #F4D4CB; }
+  .grp.urgent .fe { background: #fff; }
+
+  /* ---- Add bar ---------------------------------------------------------- */
+  .add { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 22px; padding: 8px 8px 8px 18px; box-shadow: var(--sh-md); }
+  .add input { flex: 1; border: none; outline: none; background: transparent; font-size: 16px; font-family: var(--font-body); }
+  .add input::placeholder { color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" style="--scr:var(--bg)" data-screen-label="Fridge">
+    <div class="notch"></div>
+    <div class="screen">
+      <div style="background:linear-gradient(160deg,#4FD0C6,var(--teal));border-radius:0 0 30px 30px">
+        <div class="sb on-color"><span>9:41</span><span class="sb-dots"><span></span><i></i></span></div>
+        <div class="m-head" style="padding:2px 18px 0">
+          <button class="icon-btn ghost"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+          <div class="h-title" style="color:#fff">냉장고</div>
+          <button class="icon-btn ghost" style="margin-left:auto"><svg class="ico"><use href="#ic-search"></use></svg></button>
+        </div>
+        <div class="skill-head">
+          <div class="display">냉장고 안에 23개,<br>대부분 신선해요 ❄️</div>
+          <div class="zone-card">
+            <div class="zone"><div class="ze">🧊</div><div class="zn">14</div><div class="zl">냉장실</div></div>
+            <div class="zone"><div class="ze">❄️</div><div class="zn">6</div><div class="zl">냉동실</div></div>
+            <div class="zone"><div class="ze">🚪</div><div class="zn">3</div><div class="zl">문칸</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet sheet-flat" style="gap:12px;padding-top:18px">
+        <div class="grp-h"><span class="t">⏰ 곧 먹어야 해요</span><span class="c">3개</span></div>
+        <div class="grp urgent">
+          <div class="frow"><div class="fe">🥬</div><div class="fi"><div class="fn">대파 1단</div><div class="fs"><span class="qty">반 단</span> · 냉장실 · 5일 전 구매</div></div><span class="fr warn">D-1</span></div>
+          <div class="frow"><div class="fe">🥛</div><div class="fi"><div class="fn">서울우유 1L</div><div class="fs"><span class="qty">1개</span> · 문칸 · 개봉함</div></div><span class="fr warn">D-2</span></div>
+          <div class="frow"><div class="fe">🥚</div><div class="fi"><div class="fn">계란</div><div class="fs"><span class="qty">4알</span> · 냉장실</div></div><span class="fr warn">D-3</span></div>
+        </div>
+
+        <div class="grp-h" style="margin-top:6px"><span class="t">🥦 채소 · 과일</span><span class="c">7개</span></div>
+        <div class="grp">
+          <div class="frow"><div class="fe">🍲</div><div class="fi"><div class="fn">두부 (찌개용)</div><div class="fs"><span class="qty">2모</span> · 냉장실</div></div><span class="fr fresh">신선</span></div>
+          <div class="frow"><div class="fe">🥒</div><div class="fi"><div class="fn">애호박</div><div class="fs"><span class="qty">1개</span> · 냉장실</div></div><span class="fr fresh">신선</span></div>
+          <div class="frow"><div class="fe">🍎</div><div class="fi"><div class="fn">사과</div><div class="fs"><span class="qty">5개</span> · 냉장실</div></div><span class="fr ok">넉넉</span></div>
+          <div class="frow"><div class="fe">🥑</div><div class="fi"><div class="fn">아보카도</div><div class="fs"><span class="qty">2개</span> · 문칸 · 후숙 중</div></div><span class="fr fresh">신선</span></div>
+        </div>
+
+        <div class="grp-h" style="margin-top:6px"><span class="t">🍖 고기 · 냉동</span><span class="c">5개</span></div>
+        <div class="grp">
+          <div class="frow"><div class="fe">🍗</div><div class="fi"><div class="fn">닭가슴살</div><div class="fs"><span class="qty">3팩</span> · 냉동실</div></div><span class="fr ok">넉넉</span></div>
+          <div class="frow"><div class="fe">🥟</div><div class="fi"><div class="fn">손만두</div><div class="fs"><span class="qty">1봉</span> · 냉동실</div></div><span class="fr ok">넉넉</span></div>
+          <div class="frow"><div class="fe">🍤</div><div class="fi"><div class="fn">새우 (냉동)</div><div class="fs"><span class="qty">반 봉</span> · 냉동실</div></div><span class="fr fresh">신선</span></div>
+        </div>
+
+        <div class="say-row" style="margin:8px 0 2px">
+          <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"></ellipse><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"></path><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"></path></svg>
+          <div class="say"><strong>대파·계란</strong>이 곧 상해요. 오늘 저녁 <strong>두부김치</strong>에 딱 쓰기 좋아요 — 식단에 넣어둘까요?</div>
+        </div>
+
+        <div class="add">
+          <input placeholder="냉장고에 넣기… (예: 우유 1L)">
+          <button class="m-btn" style="background:var(--teal);color:#fff;height:46px;padding:0 20px"><svg class="ico"><use href="#ic-plus"></use></svg>담기</button>
+        </div>
+      </div>
+
+      <nav class="navbar">
+        <a href="02 Daily Report.html"><svg class="ico"><use href="#ic-home"></use></svg></a>
+        <a class="center" href="01 Chat.html"><svg class="ico"><use href="#ic-chat"></use></svg></a>
+        <a class="active" href="Skills.html"><svg class="ico"><use href="#ic-grid"></use></svg></a>
+        <a href="07 Mail.html"><svg class="ico"><use href="#ic-mail"></use></svg></a>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

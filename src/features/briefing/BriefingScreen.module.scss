@@ -1,0 +1,471 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+  padding-bottom: var(--nav-clear);
+}
+
+/* ---- Header content (brief-head) -------------------------------------- */
+.headInner {
+  position: relative;
+}
+
+.kicker {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 14px;
+  opacity: .85;
+  white-space: nowrap;
+}
+
+.briefTitle {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 31px;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin-top: 14px;
+}
+
+.lede {
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: .9;
+  margin-top: 11px;
+}
+
+.hc1 { left: 30px; top: 64px; transform: scale(.78); }
+.hc2 { right: 26px; top: 46px; transform: scale(.56); }
+
+/* ---- Section header (b-sec) ------------------------------------------- */
+.bSec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.secTight { margin-top: 4px; }
+.secNews { margin-top: 6px; }
+
+.icWrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.icBrand { background: var(--brand-soft); color: var(--brand-ink); }
+.icBlue { background: var(--blue-soft); color: var(--blue-ink); }
+.icGreen { background: var(--green-soft); color: var(--green-ink); }
+.icAmber { background: var(--amber-soft); color: var(--amber-ink); }
+.icGrape { background: var(--grape-soft); color: var(--grape-ink); }
+
+.secT {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.more {
+  margin-left: auto;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* ---- Weather feature card --------------------------------------------- */
+.wxCard {
+  background: var(--grad-wx);
+  color: #fff;
+  border-radius: 26px;
+  padding: 21px 22px;
+  box-shadow: var(--sh-wx);
+  position: relative;
+  overflow: hidden;
+}
+
+.w1 { right: 30px; top: 22px; transform: scale(1); opacity: .9; }
+.w2 { right: 78px; top: 44px; transform: scale(.6); opacity: .9; }
+
+.wxTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.wxTemp {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 54px;
+  line-height: .9;
+  letter-spacing: -.04em;
+
+  sup { font-size: 22px; font-weight: 700; position: relative; top: -.6em; }
+}
+
+.wxMeta { padding-top: 7px; }
+.wxCond { font-family: var(--font-head); font-weight: 700; font-size: 16px; }
+.wxHilo { font-size: 13px; opacity: .94; margin-top: 3px; font-weight: 700; }
+
+.wxEmoji {
+  margin-left: auto;
+  align-self: flex-start;
+  flex: none;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.wxHours {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.wxH {
+  flex: 1 0 48px; // 적으면 늘어나 꽉 채우고, 많으면 48px 유지하며 가로 스크롤
+  background: rgba(255, 255, 255, .18);
+  border-radius: 16px;
+  padding: 11px 4px 10px;
+  text-align: center;
+}
+
+.wxRain {
+  background: #fff;
+  color: var(--brand-ink);
+}
+
+.hh { font-size: 11px; font-weight: 800; opacity: .92; }
+.he { font-size: 18px; margin: 6px 0 5px; line-height: 1; }
+.hd { font-size: 13px; font-weight: 800; font-family: var(--font-head); }
+.hp { font-size: 10px; font-weight: 800; margin-top: 3px; opacity: .9; }
+
+/* ---- Rain / outing callout note --------------------------------------- */
+.note {
+  display: flex;
+  gap: 12px;
+  border-radius: 8px 22px 22px 22px;
+  padding: 15px 17px;
+}
+
+.noteRain {
+  background: var(--blue-tint);
+  color: var(--blue-ink);
+
+  .ntxt { color: var(--blue-ink-2); }
+}
+
+.miniFace { margin-top: 1px; }
+
+.ntitle {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ntxt {
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-top: 5px;
+
+  strong { font-weight: 800; }
+}
+
+.nbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: var(--font-head);
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ---- Schedule list ---------------------------------------------------- */
+.rowList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- Schedule empty state (일정 0개) ---------------------------------- */
+.emptyCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 15px 17px;
+  box-shadow: var(--sh-sm);
+}
+
+.emptyT {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 14.5px;
+}
+
+.emptySub {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  margin-top: 3px;
+}
+
+/* ---- Protein status card ---------------------------------------------- */
+.proCard {
+  background: #fff;
+  border-radius: 26px;
+  padding: 20px 22px;
+  box-shadow: var(--sh-md);
+}
+
+.proTop {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.proNow {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--green-ink);
+  letter-spacing: -.03em;
+}
+
+.proUnit { font-size: 18px; }
+
+.proGoal {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.proState {
+  margin-left: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 13px;
+  background: var(--green-soft);
+  color: var(--green-ink);
+}
+
+.proBar {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  overflow: hidden;
+  margin-top: 16px;
+
+  > span {
+    display: block;
+    height: 100%;
+    width: 70%;
+    border-radius: 999px;
+    background: var(--grad-protein-bar);
+  }
+}
+
+.proFoot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.proSay {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.proSayTxt {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+
+  strong { color: var(--green-ink); font-weight: 800; }
+}
+
+/* ---- FX / exchange ---------------------------------------------------- */
+.fxList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fxRow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 13px 16px;
+  box-shadow: var(--sh-sm);
+}
+
+.fxFlag {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  background: var(--surface-2);
+}
+
+.fxCur {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.fxSub {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+.fxVal {
+  margin-left: auto;
+  text-align: right;
+}
+
+.fxRate {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fxChg {
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: flex-end;
+}
+
+.fxUp { color: var(--coral-ink); }
+.fxDown { color: var(--green-ink); }
+
+.fxFlat {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+/* ---- News ------------------------------------------------------------- */
+.regH {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.line {
+  flex: 1;
+  height: 1.5px;
+  background: var(--border-strong);
+  border-radius: 2px;
+}
+
+.newsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ncard {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: var(--sh-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease);
+
+  &:active { transform: scale(.985); }
+}
+
+.nrank {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 13px;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.rankCoral { background: var(--coral-soft); color: var(--coral-ink); }
+.rankBlue { background: var(--blue-soft); color: var(--blue-ink); }
+.rankGreen { background: var(--green-soft); color: var(--green-ink); }
+
+.nhead {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.34;
+  color: var(--ink);
+}
+
+.nheadIco {
+  vertical-align: -2px;
+  margin-left: 2px;
+}

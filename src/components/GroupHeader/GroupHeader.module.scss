@@ -1,0 +1,25 @@
+.grpH {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.spaced {
+  margin-top: 6px;
+}
+
+.t {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.c {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 700;
+  white-space: nowrap;
+}

@@ -1,4 +1,6 @@
-import type { CSSProperties } from 'react';
+'use client';
+
+import { useEffect, useState, type CSSProperties } from 'react';
 import { AppScreen } from '@/components/AppScreen/AppScreen';
 import { Container } from '@/components/Container/Container';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
@@ -7,29 +9,93 @@ import { SheetHeader } from '@/components/SheetHeader/SheetHeader';
 import { SpeechBubble } from '@/components/SpeechBubble/SpeechBubble';
 import { BottomNav } from '@/components/BottomNav/BottomNav';
 import { cx } from '@/lib/cx';
+import { listFoodLogs } from '@/lib/hermes/food-logs';
+import type { FoodLog } from '@/lib/hermes/types';
 import styles from './DietScreen.module.scss';
 
-const MACROS = [
-  { nm: '단백질', w: 72, vl: '86g' },
-  { nm: '탄수', w: 54, vl: '142g' },
-  { nm: '지방', w: 40, vl: '38g' },
-];
+type Status = 'loading' | 'ready' | 'error';
 
-const MEALS = [
-  { mb: '아침', mt: '그릭요거트 볼 + 그래놀라', ms: '단백질 18g · 완료', mc: '320', muted: false },
-  { mb: '점심', mt: '서울숲 보울샐러드', ms: '단백질 38g · 완료', mc: '480', muted: false },
-  { mb: '저녁', mt: '두부김치 + 현미밥', ms: '예정 · 단백질 22g', mc: '~520', muted: true },
-];
+/** 백엔드에 목표값이 없어 임시 상수 (목표 API 가 생기면 교체). */
+const DAILY_GOAL = { kcal: 2100, protein: 120, carbs: 250, fat: 60 };
 
-const DAYS = [
-  { dl: '목', today: false, items: [['요거트 볼', '310'], ['소바 정식', '470'], ['고구마+계란', '390']] },
-  { dl: '금', today: false, items: [['아보카도 토스트', '360'], ['쌀국수', '500'], ['연두부 샐러드', '360']] },
-  { dl: '토 · 오늘', today: true, items: [['그릭요거트 볼', '320'], ['보울샐러드', '480'], ['두부김치', '520']] },
-  { dl: '일', today: false, items: [['미정', '—'], ['외식 예정', '—'], ['미정', '—']] },
-];
+const WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
 
-/** Diet (green) — calorie ring hero, today's meals, weekly strip. */
+function todayKey(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** food 문자열이 "끼니: 내용" 형태면 끼니 배지로 분리. (예: "저녁: 치킨너겟…") */
+function parseMeal(food: string): { badge: string; title: string } {
+  const idx = food.indexOf(':');
+  if (idx > 0 && idx <= 5) {
+    return { badge: food.slice(0, idx).trim(), title: food.slice(idx + 1).trim() || food };
+  }
+  return { badge: '식사', title: food };
+}
+
+function dateLabel(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}월 ${d.getDate()}일`;
+}
+
+const round = (n: number | undefined) => Math.round(n ?? 0);
+
+/** Diet (green) — calorie ring + macros from today's `food_logs`, today's meals, weekly strip. */
 export function DietScreen() {
+  const [logs, setLogs] = useState<FoodLog[]>([]);
+  const [status, setStatus] = useState<Status>('loading');
+  const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setStatus('loading');
+    setError(null);
+    listFoodLogs({ take: 200 }, controller.signal)
+      .then((data) => {
+        setLogs(data);
+        setStatus('ready');
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+        setError(err instanceof Error ? err.message : '식단 기록을 불러오지 못했어요.');
+        setStatus('error');
+      });
+    return () => controller.abort();
+  }, [reloadKey]);
+
+  const today = todayKey();
+  const todayLogs = logs.filter((l) => l.loggedDate === today);
+
+  const sumOf = (key: 'kcal' | 'protein' | 'carbs' | 'fat') =>
+    todayLogs.reduce((acc, l) => acc + (l[key] ?? 0), 0);
+  const kcal = round(sumOf('kcal'));
+  const protein = round(sumOf('protein'));
+  const carbs = round(sumOf('carbs'));
+  const fat = round(sumOf('fat'));
+  const kcalPct = Math.min(100, Math.round((kcal / DAILY_GOAL.kcal) * 100));
+
+  const macros = [
+    { nm: '단백질', g: protein, goal: DAILY_GOAL.protein },
+    { nm: '탄수', g: carbs, goal: DAILY_GOAL.carbs },
+    { nm: '지방', g: fat, goal: DAILY_GOAL.fat },
+  ];
+
+  // Group all logs by date for the weekly strip (most recent 7 days present in data).
+  const byDate = new Map<string, FoodLog[]>();
+  for (const l of logs) {
+    if (!l.loggedDate) continue;
+    const bucket = byDate.get(l.loggedDate);
+    if (bucket) bucket.push(l);
+    else byDate.set(l.loggedDate, [l]);
+  }
+  const weekDays = Array.from(byDate.keys()).sort().slice(-7);
+  const weekMore = weekDays.length
+    ? `${dateLabel(weekDays[0])} – ${dateLabel(weekDays[weekDays.length - 1])}`
+    : '';
+
+  const remaining = DAILY_GOAL.kcal - kcal;
+
   return (
     <AppScreen screenBackground="var(--bg)">
       <SkillHeader gradient="var(--grad-diet)" title="식단 관리" rightIcon="plus" rightLabel="기록 추가" paddingBottom={22} width={720}>
@@ -40,20 +106,20 @@ export function DietScreen() {
         </Display>
 
         <div className={styles.nutriCard}>
-          <div className={styles.ring} style={{ '--p': '68' } as CSSProperties}>
+          <div className={styles.ring} style={{ '--p': String(kcalPct) } as CSSProperties}>
             <div className={styles.ringIn}>
-              <div className={styles.n}>1,420</div>
-              <div className={styles.u}>/ 2,100 kcal</div>
+              <div className={styles.n}>{kcal.toLocaleString()}</div>
+              <div className={styles.u}>/ {DAILY_GOAL.kcal.toLocaleString()} kcal</div>
             </div>
           </div>
           <div className={styles.macros}>
-            {MACROS.map((m) => (
+            {macros.map((m) => (
               <div key={m.nm} className={styles.macro}>
                 <span className={styles.nm}>{m.nm}</span>
                 <div className={styles.bar}>
-                  <span style={{ '--w': `${m.w}%` } as CSSProperties} />
+                  <span style={{ '--w': `${Math.min(100, Math.round((m.g / m.goal) * 100))}%` } as CSSProperties} />
                 </div>
-                <span className={styles.vl}>{m.vl}</span>
+                <span className={styles.vl}>{m.g}g</span>
               </div>
             ))}
           </div>
@@ -61,41 +127,80 @@ export function DietScreen() {
       </SkillHeader>
 
       <Container width={720} className={styles.body}>
-        <SheetHeader title="오늘 식단" more="2/3 기록" />
-        <div className={styles.meals}>
-          {MEALS.map((meal) => (
-            <div key={meal.mb} className={cx(styles.meal, meal.muted && styles.mealMuted)}>
-              <div className={cx(styles.mb, meal.muted && styles.mbMuted)}>{meal.mb}</div>
-              <div className={styles.mi}>
-                <div className={styles.mt}>{meal.mt}</div>
-                <div className={styles.ms}>{meal.ms}</div>
-              </div>
-              <div className={cx(styles.mc, meal.muted && styles.mcMuted)}>
-                {meal.mc}
-                <small> kcal</small>
-              </div>
-            </div>
-          ))}
-        </div>
+        {status === 'loading' && <p className={styles.state}>식단 기록을 불러오는 중… 🫒</p>}
 
-        <SheetHeader title="이번 주" more="6월 2 – 8일" className={styles.extra8} />
-        <div className={styles.weekScroll}>
-          {DAYS.map((day) => (
-            <div key={day.dl} className={cx(styles.day, day.today && styles.today)}>
-              <div className={styles.dl}>{day.dl}</div>
-              {day.items.map(([menu, kcal], i) => (
-                <div key={i} className={styles.dm}>
-                  {menu}
-                  <small>{kcal}</small>
+        {status === 'error' && (
+          <div className={styles.state}>
+            <p>{error}</p>
+            <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
+              다시 시도
+            </button>
+          </div>
+        )}
+
+        {status === 'ready' && (
+          <>
+            <SheetHeader title="오늘 식단" more={`${todayLogs.length}끼 기록`} />
+            {todayLogs.length > 0 ? (
+              <div className={styles.meals}>
+                {todayLogs.map((log) => {
+                  const { badge, title } = parseMeal(log.food);
+                  const sub = (['protein', 'carbs', 'fat'] as const)
+                    .map((k) => (log[k] != null ? `${{ protein: '단백질', carbs: '탄수', fat: '지방' }[k]} ${round(log[k])}g` : null))
+                    .filter(Boolean)
+                    .join(' · ');
+                  return (
+                    <div key={log.id} className={styles.meal}>
+                      <div className={styles.mb}>{badge}</div>
+                      <div className={styles.mi}>
+                        <div className={styles.mt}>{title}</div>
+                        <div className={styles.ms}>{sub || '기록됨'}</div>
+                      </div>
+                      <div className={styles.mc}>
+                        {log.kcal != null ? round(log.kcal) : '—'}
+                        <small> kcal</small>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className={styles.state}>오늘 기록이 아직 없어요 🥗</p>
+            )}
+
+            {weekDays.length > 0 && (
+              <>
+                <SheetHeader title="이번 주" more={weekMore} className={styles.extra8} />
+                <div className={styles.weekScroll}>
+                  {weekDays.map((date) => {
+                    const dayLogs = byDate.get(date) ?? [];
+                    const isToday = date === today;
+                    const label = `${WEEKDAY[new Date(date).getDay()]}${isToday ? ' · 오늘' : ''}`;
+                    return (
+                      <div key={date} className={cx(styles.day, isToday && styles.today)}>
+                        <div className={styles.dl}>{label}</div>
+                        {dayLogs.map((l) => (
+                          <div key={l.id} className={styles.dm}>
+                            {parseMeal(l.food).title}
+                            <small>{l.kcal != null ? round(l.kcal) : '—'}</small>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
-          ))}
-        </div>
+              </>
+            )}
 
-        <SpeechBubble className={styles.extra6}>
-          단백질은 순조로워요. 저녁에 탄수만 조금 더 채우면 딱 맞아요 🙂
-        </SpeechBubble>
+            {todayLogs.length > 0 && (
+              <SpeechBubble className={styles.extra6}>
+                {remaining > 0
+                  ? `오늘 ${remaining.toLocaleString()}kcal 남았어요. 단백질은 ${protein}g 채웠어요 🙂`
+                  : `오늘 목표를 ${Math.abs(remaining).toLocaleString()}kcal 넘었어요. 내일 가볍게 가요 🙂`}
+              </SpeechBubble>
+            )}
+          </>
+        )}
       </Container>
 
       <BottomNav active="grid" />

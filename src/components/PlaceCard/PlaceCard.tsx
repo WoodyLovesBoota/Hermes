@@ -50,10 +50,12 @@ export function PlaceCard({
       </PhotoSlot>
       <div>{categoryTag}</div>
       <div className={styles.rname}>{name}</div>
-      <div className={styles.raddr}>
-        <Icon name="pin" size={14} color={pinColor} />
-        {address}
-      </div>
+      {address && (
+        <div className={styles.raddr}>
+          <Icon name="pin" size={14} color={pinColor} />
+          {address}
+        </div>
+      )}
       <div className={cx(styles.rnote, NOTE_CLASS[noteTheme])}>
         <CharlosFace variant="simple" size={22} />
         <div>{note}</div>

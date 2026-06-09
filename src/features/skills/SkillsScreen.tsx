@@ -24,6 +24,7 @@ const SKILLS: Array<{
   { color: 'blue', emoji: '🌿', name: '가볼 곳', sub: '주말 나들이 코스 7곳', count: '7곳', href: '/places' },
   { color: 'green', emoji: '🥗', name: '식단 관리', sub: '오늘 1,420 / 2,100 kcal', count: '68%', href: '/diet' },
   { color: 'amber', emoji: '🧺', name: '장바구니', sub: '이번 주 장 볼 거 · 자동 4건', count: '9개', href: '/groceries' },
+  { color: 'teal', emoji: '🧊', name: '냉장고', live: 'D-1', sub: '총 23개 · 곧 먹어야 할 것 3개', count: '23개', href: '/fridge' },
   { color: 'grape', emoji: '✉️', name: '메일 정리', sub: '중요 메일만 추렸어요', count: '3통', href: '/mail' },
 ];
 
@@ -56,7 +57,7 @@ export function SkillsScreen() {
       </SkillHeader>
 
       <Container width={1000} className={styles.body}>
-        <SheetHeader title="내 스킬" more="5개 활성화" />
+        <SheetHeader title="내 스킬" more="6개 활성화" />
 
         <div className={styles.list}>
           {SKILLS.map((s) => (

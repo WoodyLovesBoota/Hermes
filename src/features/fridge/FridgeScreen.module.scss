@@ -1,0 +1,151 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  padding-bottom: var(--nav-clear);
+}
+
+/* ---- Category groups (headers use the shared <GroupHeader/>) ----------- */
+.grp {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 6px;
+  box-shadow: var(--sh-sm);
+}
+
+/* ---- Item rows -------------------------------------------------------- */
+.frow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 12px;
+  border-radius: 16px;
+
+  & + & { border-top: 1px solid var(--border); }
+}
+
+.fe {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  background: var(--teal-tint);
+}
+
+.fi {
+  flex: 1;
+  min-width: 0;
+}
+
+.fn {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.fs {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 2px;
+
+  .qty {
+    font-weight: 800;
+    color: var(--ink);
+  }
+}
+
+/* ---- Freshness chip --------------------------------------------------- */
+.fr {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 12px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.fresh { background: var(--teal-soft); color: var(--teal-ink); }
+.ok { background: var(--surface-2); color: var(--ink-3); }
+.warn { background: var(--coral-soft); color: var(--coral-ink); }
+
+/* ---- Expiring-soon callout group -------------------------------------- */
+.urgent {
+  background: var(--coral-tint);
+  box-shadow: var(--sh-sm);
+
+  .frow + .frow { border-top-color: var(--coral-line); }
+  .fe { background: #fff; }
+}
+
+.say {
+  margin: 8px 0 2px;
+}
+
+/* ---- Add bar ---------------------------------------------------------- */
+.add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 8px 8px 8px 18px;
+  box-shadow: var(--sh-md);
+}
+
+.add input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-family: var(--font-body);
+
+  &::placeholder { color: var(--ink-3); }
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 16px;
+  background: var(--teal);
+  color: #fff;
+}
+
+/* ---- Loading / error / empty states ----------------------------------- */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 0;
+  color: var(--ink-3);
+  font-weight: 700;
+  text-align: center;
+}
+
+.retry {
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--teal);
+  color: #fff;
+}

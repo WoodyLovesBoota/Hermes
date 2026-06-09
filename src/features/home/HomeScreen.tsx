@@ -62,8 +62,8 @@ export function HomeScreen() {
           </div>
         </div>
 
-        <Button variant="light" block icon="chat" href="/chat">
-          차를로스에게 오늘 브리핑 받기
+        <Button variant="light" block icon="play" href="/briefing">
+          오늘 브리핑 보기
         </Button>
       </Container>
 

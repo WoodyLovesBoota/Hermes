@@ -59,6 +59,11 @@
   --grape-tint: #F2EFFC;
   --grape-ink:  #54469F;
 
+  --teal:       #16B5AC;
+  --teal-soft:  #CFF1EE;
+  --teal-tint:  #E8F8F6;
+  --teal-ink:   #0C7A72;
+
   /* ===== Semantic tag colors ============================================= */
   --tag-important: var(--coral);
   --tag-action:    var(--brand);
@@ -89,8 +94,19 @@
   --grad-diet:        linear-gradient(160deg, #54C193, var(--green));
   --grad-groceries:   linear-gradient(160deg, var(--yellow), var(--amber));
   --grad-mail:        linear-gradient(160deg, #897BE8, var(--grape));
+  --grad-fridge:      linear-gradient(160deg, #4FD0C6, var(--teal));
+  --grad-briefing:    radial-gradient(120% 72% at 72% 6%, #FF9F4D, var(--brand) 52%, var(--brand-strong) 100%);
   --grad-charlos:     linear-gradient(150deg, #FF9F4D, var(--brand));
   --grad-brand-mark:  linear-gradient(140deg, var(--brand), var(--brand-strong));
+
+  /* ===== Daily Briefing card surfaces (from Daily Briefing.html) ======== */
+  --grad-wx:          linear-gradient(155deg, #FFB36A, var(--brand-strong));
+  --sh-wx:            0 16px 32px rgba(242, 104, 42, .28);
+  --grad-protein-bar: linear-gradient(90deg, #5BC79A, var(--green));
+  --blue-ink-2:       #3C5D88;  /* rain-note body text */
+
+  /* ===== Fridge (from 08 Fridge.html) =================================== */
+  --coral-line:       #F4D4CB;  /* urgent group divider */
 
   /* ===== Typography ===================================================== */
   /* Latin headings via next/font (Poppins) + body (Nunito); Korean → Pretendard */
