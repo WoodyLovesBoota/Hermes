@@ -1,0 +1,33 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 12px;
+  background: rgba(255, 255, 255, .6);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.coral { background: var(--coral-soft); color: var(--coral-ink); }
+.blue { background: var(--blue-soft); color: var(--blue-ink); }
+.green { background: var(--green-soft); color: var(--green-ink); }
+.amber { background: var(--amber-soft); color: var(--amber-ink); }
+.grape { background: var(--grape-soft); color: var(--grape-ink); }
+.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.white { background: rgba(255, 255, 255, .85); color: var(--ink); }
+
+/* In-screen overrides used by the handoff via inline styles */
+.neutral { background: var(--surface-2); }
+.action { background: var(--brand-soft); color: var(--brand-ink); }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlos · Restaurants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mobile.css">
+<style>
+  .skill-head { padding: 4px 24px 18px; color: #fff; }
+  .skill-head .display { margin-top: 10px; }
+  .skill-scene { position: relative; height: 70px; }
+  .skill-scene .bubble-emoji { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 28px; box-shadow: 0 8px 18px rgba(40,28,10,.16); }
+  .skill-scene .be1 { right: 18px; top: 0; } .skill-scene .be2 { right: 74px; top: 22px; width: 44px; height: 44px; font-size: 22px; }
+  .skill-scene .cloud.c1 { left: 0; top: 14px; transform: scale(.8); }
+  .chips-wrap { padding: 0 0 16px; }
+  .rcard { background: var(--surface); border-radius: 24px; padding: 14px; box-shadow: var(--sh-sm); display: flex; flex-direction: column; gap: 11px; }
+  .photo-slot { height: 150px; border-radius: 18px; position: relative; overflow: hidden; display: grid; place-items: center;
+    background: repeating-linear-gradient(46deg, transparent 0 9px, color-mix(in srgb,var(--a) 13%,transparent) 9px 10px), color-mix(in srgb,var(--a) 9%,#fff);
+    color: color-mix(in srgb,var(--a) 58%,#000); font-family: ui-monospace,monospace; font-size: 10px; }
+  .photo-slot .rating { position: absolute; top: 11px; right: 11px; display: flex; align-items: center; gap: 5px; background: #fff; border-radius: 999px; padding: 5px 11px; box-shadow: var(--sh-sm); font-family: var(--font-head); font-weight: 700; font-size: 13px; }
+  .photo-slot .rating .ico { width: 13px; height: 13px; color: var(--amber); }
+  .photo-slot .pick { position: absolute; top: 11px; left: 11px; }
+  .rname { font-family: var(--font-head); font-weight: 700; font-size: 18px; }
+  .raddr { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+  .raddr .ico { width: 14px; height: 14px; color: var(--coral); flex: none; }
+  .rnote { display: flex; gap: 9px; background: var(--coral-tint); border-radius: 14px; padding: 11px 13px; font-size: 13px; color: var(--coral-ink); line-height: 1.45; }
+  .rnote .mini-face { width: 22px; height: 22px; flex: none; }
+  .rnote strong { font-weight: 800; }
+  .rfoot { display: flex; align-items: center; gap: 10px; }
+  .maps { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px; border-radius: 999px; background: var(--surface-2); font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ink); white-space: nowrap; }
+  .maps .ico { width: 15px; height: 15px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" style="--scr:var(--bg)" data-screen-label="Restaurants">
+    <div class="notch"></div>
+    <div class="screen">
+      <div style="background:linear-gradient(160deg,#F4715A,#E85B43);border-radius:0 0 30px 30px">
+        <div class="sb on-color"><span>9:41</span><span class="sb-dots"><span></span><i></i></span></div>
+        <div class="m-head" style="padding:2px 18px 0">
+          <button class="icon-btn ghost"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+          <div class="h-title" style="color:#fff">맛집 · 12곳</div>
+          <button class="icon-btn ghost" style="margin-left:auto"><svg class="ico"><use href="#ic-search"></use></svg></button>
+        </div>
+        <div class="skill-head">
+          <div class="skill-scene">
+            <div class="cloud c1"></div>
+            <div class="bubble-emoji be2">🍲</div>
+            <div class="bubble-emoji be1">🍜</div>
+          </div>
+          <div class="display">어디서 먹을까요?</div>
+        </div>
+      </div>
+
+      <div class="sheet sheet-flat" style="gap:14px;padding-top:16px">
+        <div class="chips-wrap">
+          <div class="chip-row">
+            <button class="chip active">전체</button>
+            <button class="chip">한식</button>
+            <button class="chip">양식</button>
+            <button class="chip">일식</button>
+            <button class="chip">카페</button>
+            <button class="chip">⭐ PICK</button>
+          </div>
+        </div>
+
+        <article class="rcard">
+          <div class="photo-slot" style="--a:var(--coral)">사진<span class="tag tag-gold pick"><svg class="ico" style="width:11px;height:11px"><use href="#ic-star"></use></svg>PICK</span><span class="rating"><svg class="ico"><use href="#ic-star"></use></svg>4.6</span></div>
+          <div><span class="tag tag-coral">한식</span></div>
+          <div class="rname">소문난성수감자탕</div>
+          <div class="raddr"><svg class="ico"><use href="#ic-pin"></use></svg>성수일로 88 · 도보 4분</div>
+          <div class="rnote"><svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div><strong>미팅 장소 도보 4분.</strong> 점심 줄 짧아 여유로워요.</div></div>
+          <div class="rfoot"><span class="tag" style="background:var(--surface-2)">~9,000원</span><a class="maps"><svg class="ico"><use href="#ic-external"></use></svg>구글맵 열기</a></div>
+        </article>
+
+        <article class="rcard">
+          <div class="photo-slot" style="--a:var(--green)">사진<span class="rating"><svg class="ico"><use href="#ic-star"></use></svg>4.4</span></div>
+          <div><span class="tag tag-green">샐러드</span></div>
+          <div class="rname">서울숲 보울샐러드</div>
+          <div class="raddr"><svg class="ico"><use href="#ic-pin"></use></svg>왕십리로 83-21 · 도보 6분</div>
+          <div class="rnote" style="background:var(--green-tint);color:var(--green-ink)"><svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div>칼로리 부담 적고 단백질 옵션이 좋아요. 미팅용 추천!</div></div>
+          <div class="rfoot"><span class="tag" style="background:var(--surface-2)">~480kcal</span><a class="maps"><svg class="ico"><use href="#ic-external"></use></svg>구글맵 열기</a></div>
+        </article>
+
+        <article class="rcard">
+          <div class="photo-slot" style="--a:var(--blue)">사진<span class="rating"><svg class="ico"><use href="#ic-star"></use></svg>4.5</span></div>
+          <div><span class="tag tag-blue">일식</span></div>
+          <div class="rname">성수동 우동가게</div>
+          <div class="raddr"><svg class="ico"><use href="#ic-pin"></use></svg>연무장길 41 · 도보 8분</div>
+          <div class="rnote" style="background:var(--blue-tint);color:var(--blue-ink)"><svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div>붓카케 우동이 시그니처. 자리 회전 빨라 점심에 좋아요.</div></div>
+          <div class="rfoot"><span class="tag" style="background:var(--surface-2)">~11,000원</span><a class="maps"><svg class="ico"><use href="#ic-external"></use></svg>구글맵 열기</a></div>
+        </article>
+      </div>
+
+      <nav class="navbar">
+        <a href="02 Daily Report.html"><svg class="ico"><use href="#ic-home"></use></svg></a>
+        <a class="center" href="01 Chat.html"><svg class="ico"><use href="#ic-chat"></use></svg></a>
+        <a class="active" href="Skills.html"><svg class="ico"><use href="#ic-grid"></use></svg></a>
+        <a href="07 Mail.html"><svg class="ico"><use href="#ic-mail"></use></svg></a>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

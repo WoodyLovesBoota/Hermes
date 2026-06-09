@@ -1,0 +1,10 @@
+.face {
+  display: block;
+  flex: none;
+  width: var(--face-size);
+  height: var(--face-size);
+}
+
+.shadow {
+  filter: var(--face-shadow);
+}

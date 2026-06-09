@@ -1,0 +1,8 @@
+.ico {
+  width: var(--icon-size, 22px);
+  height: var(--icon-size, 22px);
+  color: var(--icon-color, currentColor);
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}

@@ -1,0 +1,19 @@
+.sayRow {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.say {
+  background: var(--surface);
+  border-radius: 6px 18px 18px 18px;
+  padding: 13px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: var(--sh-sm);
+
+  strong {
+    color: var(--brand-ink);
+    font-weight: 800;
+  }
+}

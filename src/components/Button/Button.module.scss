@@ -1,0 +1,31 @@
+.mBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 54px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform var(--dur-fast) var(--ease);
+
+  &:active { transform: scale(.97); }
+}
+
+.light {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--sh-btn-light);
+}
+
+.dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.full {
+  display: flex;
+  width: 100%;
+}

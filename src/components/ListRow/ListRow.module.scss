@@ -1,0 +1,48 @@
+.lrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 14px;
+}
+
+.lead {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.circle {
+  border-radius: 50%;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.lbody {
+  flex: 1;
+  min-width: 0;
+}
+
+.ltitle {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.lsub {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.lmeta {
+  margin-left: auto;
+  flex: none;
+  text-align: right;
+}

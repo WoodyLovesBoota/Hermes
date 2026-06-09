@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlos · Diet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mobile.css">
+<style>
+  .skill-head { padding: 4px 24px 22px; color: #fff; }
+  .nutri-card { background: #fff; border-radius: 26px; padding: 22px; margin-top: 14px; box-shadow: 0 16px 34px rgba(40,28,10,.14); display: flex; align-items: center; gap: 20px; }
+  .ring { --p: 68; width: 116px; height: 116px; border-radius: 50%; flex: none; display: grid; place-items: center; position: relative;
+    background: conic-gradient(var(--green) calc(var(--p)*1%), var(--green-soft) 0); }
+  .ring::after { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: #fff; }
+  .ring-in { position: relative; z-index: 1; text-align: center; }
+  .ring-in .n { font-family: var(--font-head); font-weight: 800; font-size: 22px; line-height: 1; color: var(--ink); }
+  .ring-in .u { font-size: 11px; color: var(--ink-2); margin-top: 3px; }
+  .macros { flex: 1; display: flex; flex-direction: column; gap: 11px; }
+  .macro { display: grid; grid-template-columns: 44px 1fr auto; gap: 9px; align-items: center; }
+  .macro .nm { font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ink); }
+  .bar { height: 8px; border-radius: 999px; background: var(--green-soft); overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: 999px; background: var(--green); }
+  .macro .vl { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  .meal { display: flex; align-items: center; gap: 13px; background: var(--surface); border-radius: 20px; padding: 13px; box-shadow: var(--sh-sm); }
+  .meal .mb { width: 46px; height: 46px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--green-tint); color: var(--green-ink); font-family: var(--font-head); font-weight: 800; font-size: 13px; }
+  .meal .mi { flex: 1; min-width: 0; }
+  .meal .mt { font-family: var(--font-head); font-weight: 700; font-size: 14px; }
+  .meal .ms { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .meal .mc { font-family: var(--font-head); font-weight: 800; font-size: 16px; flex: none; }
+  .meal .mc small { font-weight: 600; font-size: 11px; color: var(--ink-2); }
+
+  .week-scroll { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .week-scroll::-webkit-scrollbar { display: none; }
+  .day { flex: none; width: 92px; background: var(--surface); border-radius: 18px; padding: 12px; box-shadow: var(--sh-sm); }
+  .day.today { background: var(--green); color: #fff; }
+  .day .dl { font-family: var(--font-head); font-weight: 800; font-size: 14px; text-align: center; padding-bottom: 8px; }
+  .day .dm { font-size: 11px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+  .day .dm small { display: block; font-weight: 600; opacity: .7; font-family: ui-monospace,monospace; font-size: 9.5px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" style="--scr:var(--bg)" data-screen-label="Diet">
+    <div class="notch"></div>
+    <div class="screen">
+      <div style="background:linear-gradient(160deg,#54C193,var(--green));border-radius:0 0 30px 30px">
+        <div class="sb on-color"><span>9:41</span><span class="sb-dots"><span></span><i></i></span></div>
+        <div class="m-head" style="padding:2px 18px 0">
+          <button class="icon-btn ghost"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+          <div class="h-title" style="color:#fff">식단 관리</div>
+          <button class="icon-btn ghost" style="margin-left:auto"><svg class="ico"><use href="#ic-plus"></use></svg></button>
+        </div>
+        <div class="skill-head">
+          <div class="display">오늘도 가볍게,<br>잘 먹고 있어요 🥗</div>
+          <div class="nutri-card">
+            <div class="ring" style="--p:68"><div class="ring-in"><div class="n">1,420</div><div class="u">/ 2,100 kcal</div></div></div>
+            <div class="macros">
+              <div class="macro"><span class="nm">단백질</span><div class="bar"><span style="width:72%"></span></div><span class="vl">86g</span></div>
+              <div class="macro"><span class="nm">탄수</span><div class="bar"><span style="width:54%"></span></div><span class="vl">142g</span></div>
+              <div class="macro"><span class="nm">지방</span><div class="bar"><span style="width:40%"></span></div><span class="vl">38g</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet sheet-flat" style="gap:14px;padding-top:18px">
+        <div class="sheet-h"><span class="t">오늘 식단</span><span class="more">2/3 기록</span></div>
+        <div class="meal"><div class="mb">아침</div><div class="mi"><div class="mt">그릭요거트 볼 + 그래놀라</div><div class="ms">단백질 18g · 완료</div></div><div class="mc">320<small> kcal</small></div></div>
+        <div class="meal"><div class="mb">점심</div><div class="mi"><div class="mt">서울숲 보울샐러드</div><div class="ms">단백질 38g · 완료</div></div><div class="mc">480<small> kcal</small></div></div>
+        <div class="meal" style="opacity:.7"><div class="mb" style="background:var(--surface-2);color:var(--ink-3)">저녁</div><div class="mi"><div class="mt">두부김치 + 현미밥</div><div class="ms">예정 · 단백질 22g</div></div><div class="mc" style="color:var(--ink-3)">~520<small> kcal</small></div></div>
+
+        <div class="sheet-h" style="margin-top:8px"><span class="t">이번 주</span><span class="more">6월 2 – 8일</span></div>
+        <div class="week-scroll">
+          <div class="day"><div class="dl">목</div><div class="dm">요거트 볼<small>310</small></div><div class="dm">소바 정식<small>470</small></div><div class="dm">고구마+계란<small>390</small></div></div>
+          <div class="day"><div class="dl">금</div><div class="dm">아보카도 토스트<small>360</small></div><div class="dm">쌀국수<small>500</small></div><div class="dm">연두부 샐러드<small>360</small></div></div>
+          <div class="day today"><div class="dl">토 · 오늘</div><div class="dm">그릭요거트 볼<small>320</small></div><div class="dm">보울샐러드<small>480</small></div><div class="dm">두부김치<small>520</small></div></div>
+          <div class="day"><div class="dl">일</div><div class="dm">미정<small>—</small></div><div class="dm">외식 예정<small>—</small></div><div class="dm">미정<small>—</small></div></div>
+        </div>
+
+        <div class="say-row" style="margin-top:6px">
+          <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+          <div class="say">단백질은 순조로워요. 저녁에 탄수만 조금 더 채우면 딱 맞아요 🙂</div>
+        </div>
+      </div>
+
+      <nav class="navbar">
+        <a href="02 Daily Report.html"><svg class="ico"><use href="#ic-home"></use></svg></a>
+        <a class="center" href="01 Chat.html"><svg class="ico"><use href="#ic-chat"></use></svg></a>
+        <a class="active" href="Skills.html"><svg class="ico"><use href="#ic-grid"></use></svg></a>
+        <a href="07 Mail.html"><svg class="ico"><use href="#ic-mail"></use></svg></a>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

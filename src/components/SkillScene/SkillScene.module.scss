@@ -1,0 +1,35 @@
+.scene {
+  position: relative;
+  height: 70px;
+}
+
+.bubble {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  box-shadow: var(--sh-emoji);
+}
+
+.be1 {
+  right: 18px;
+  top: 0;
+}
+
+.be2 {
+  right: 74px;
+  top: 22px;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+}
+
+.c1 {
+  left: 0;
+  top: 14px;
+  transform: scale(.8);
+}

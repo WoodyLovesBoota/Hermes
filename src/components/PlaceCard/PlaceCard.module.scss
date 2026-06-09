@@ -1,0 +1,62 @@
+.rcard {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: var(--sh-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.rname {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.raddr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.rnote {
+  display: flex;
+  gap: 9px;
+  background: var(--note-bg, var(--coral-tint));
+  border-radius: 14px;
+  padding: 11px 13px;
+  font-size: 13px;
+  color: var(--note-ink, var(--coral-ink));
+  line-height: 1.45;
+
+  strong { font-weight: 800; }
+}
+
+.coral { --note-bg: var(--coral-tint); --note-ink: var(--coral-ink); }
+.blue { --note-bg: var(--blue-tint); --note-ink: var(--blue-ink); }
+.green { --note-bg: var(--green-tint); --note-ink: var(--green-ink); }
+
+.rfoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.maps {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+}

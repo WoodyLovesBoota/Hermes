@@ -1,0 +1,8 @@
+.shell {
+  min-height: 100dvh;
+  background: var(--scr);
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}

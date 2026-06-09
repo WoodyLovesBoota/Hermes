@@ -1,0 +1,50 @@
+.mTile {
+  --tb: var(--surface);
+  --tf: var(--ink);
+  --ta: var(--brand);
+  position: relative;
+  overflow: hidden;
+  background: var(--tb);
+  color: var(--tf);
+  border-radius: 26px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link {
+  transition: transform var(--dur-fast) var(--ease);
+
+  &:active { transform: scale(.98); }
+}
+
+.glow::after {
+  content: "";
+  position: absolute;
+  right: -50px;
+  bottom: -60px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ta) 34%, transparent), transparent 68%);
+}
+
+.coral { --tb: var(--coral-soft); --tf: var(--coral-ink); --ta: var(--coral); }
+.blue { --tb: var(--blue-soft); --tf: var(--blue-ink); --ta: var(--blue); }
+.green { --tb: var(--green-soft); --tf: var(--green-ink); --ta: var(--green); }
+.amber { --tb: var(--amber-soft); --tf: var(--amber-ink); --ta: var(--amber); }
+.grape { --tb: var(--grape-soft); --tf: var(--grape-ink); --ta: var(--grape); }
+.brand { --tb: var(--brand-soft); --tf: var(--brand-ink); --ta: var(--brand); }
+
+.solid {
+  color: #fff;
+  --tf: #fff;
+
+  &.coral { --tb: var(--coral); }
+  &.blue { --tb: var(--blue); }
+  &.green { --tb: var(--green); }
+  &.amber { --tb: var(--amber); }
+  &.grape { --tb: var(--grape); }
+  &.brand { --tb: var(--brand); }
+}

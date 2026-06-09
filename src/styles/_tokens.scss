@@ -1,0 +1,12 @@
+// =========================================================================
+// Charlos · Hermes Agent — SCSS compile-time tokens
+//
+// The full design palette (colors, spacing, radius, shadow, type) lives as
+// CSS custom properties in src/app/globals.scss and is consumed in modules
+// via var(--token). This partial holds the values SCSS needs at compile time
+// — currently the responsive breakpoints from the handoff (<900px mobile,
+// <760px narrow). Import with `@use '@/styles/tokens' as *;`.
+// =========================================================================
+
+$bp-mobile: 900px; // handoff: desktop ≥900, mobile <900
+$bp-narrow: 760px; // handoff design-system / gallery narrow break

@@ -1,0 +1,30 @@
+.band {
+  background: var(--grad);
+  border-radius: 0 0 30px 30px;
+  padding-top: max(env(safe-area-inset-top), 14px);
+}
+
+.mHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0 0;
+  flex: none;
+}
+
+.hTitle {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 19px;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.rightBtn {
+  margin-left: auto;
+}
+
+.skillHead {
+  padding: 4px 0 var(--skill-head-pb, 18px);
+  color: #fff;
+}

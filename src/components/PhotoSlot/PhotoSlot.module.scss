@@ -1,0 +1,18 @@
+.photoSlot {
+  height: var(--ph-h, 150px);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(46deg, transparent 0 9px, color-mix(in srgb, var(--a) 13%, transparent) 9px 10px),
+    color-mix(in srgb, var(--a) 9%, #fff);
+  color: color-mix(in srgb, var(--a) 58%, #000);
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+}
+
+.sat {
+  filter: saturate(.8);
+}

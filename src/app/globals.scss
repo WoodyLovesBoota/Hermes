@@ -1,0 +1,178 @@
+/* =========================================================================
+   Charlos · Hermes Agent — global base
+   Loaded once via app/layout.tsx. Holds: CSS reset, the design tokens as
+   :root custom properties (extracted verbatim from handoff/tokens.css plus
+   the per-screen gradient/shadow values found in the handoff screens), and
+   the base element styles from handoff/mobile.css.
+
+   Component .module.scss files MUST reference these via var(--token) and the
+   SCSS breakpoints in src/styles/_tokens.scss — never hardcode raw values.
+   ========================================================================= */
+
+:root {
+  /* ===== Neutrals — warm cream, never pure white/black ==================== */
+  --bg:            #FBF6EE;
+  --bg-sunk:       #F4EDE1;
+  --surface:       #FFFFFF;
+  --surface-warm:  #FFFBF4;
+  --surface-2:     #FAF4EA;
+  --border:        #EFE7D9;
+  --border-strong: #E4D9C6;
+
+  /* ===== Ink ============================================================= */
+  --ink:    #2E2A22;
+  --ink-2:  #6E665A;
+  --ink-3:  #A39A8A;
+  --ink-on-color: #FFFFFF;
+
+  /* ===== Brand — Charlos coral-orange =================================== */
+  --brand:        #FF8A3D;
+  --brand-strong: #F2682A;
+  --brand-soft:   #FFEAD7;
+  --brand-tint:   #FFF3E8;
+  --brand-ink:    #B14D1B;
+
+  /* ===== Skill accents — one signature hue per skill ===================== */
+  --coral:      #F4715A;
+  --coral-soft: #FCE3DC;
+  --coral-tint: #FEF0EC;
+  --coral-ink:  #C0432E;
+
+  --blue:       #3D7BD9;
+  --blue-soft:  #DEEAFB;
+  --blue-tint:  #EFF5FD;
+  --blue-ink:   #2B57A1;
+
+  --green:      #46B083;
+  --green-soft: #D8F1E6;
+  --green-tint: #EBF8F2;
+  --green-ink:  #2A7A58;
+
+  --amber:      #F4A92E;
+  --yellow:     #FFC94B;
+  --amber-soft: #FCEAC6;
+  --amber-tint: #FDF4E1;
+  --amber-ink:  #A9741A;
+
+  --grape:      #7C6BE0;
+  --grape-soft: #E7E3FA;
+  --grape-tint: #F2EFFC;
+  --grape-ink:  #54469F;
+
+  /* ===== Semantic tag colors ============================================= */
+  --tag-important: var(--coral);
+  --tag-action:    var(--brand);
+  --tag-read:      var(--ink-3);
+  --tag-done:      var(--green);
+  --tag-upcoming:  var(--blue);
+  --gold:          #E5A92B;
+  --gold-soft:     #FBEDC9;
+  --gold-ink:      #9A6E12;
+
+  /* ===== Illustration — Charlos olive character ========================= */
+  --olive:        #7BC95E;
+  --olive-stroke: #5fae46;
+  --olive-ink:    #2f5e2c;
+  --olive-stem:   #3f8f44;
+  --olive-blush:  #FF8A5B;
+
+  /* ===== Device frame =================================================== */
+  --stage-bg: #ECE3D4;
+  --bezel:    #211f1b;
+  --bezel-2:  #34302a;
+
+  /* ===== Per-screen full-bleed backgrounds / header gradients =========== */
+  --scr-home:        radial-gradient(120% 70% at 70% 8%, #FF9F4D, var(--brand) 52%, var(--brand-strong) 100%);
+  --grad-skills:     radial-gradient(125% 75% at 72% 6%, #FF9F4D, var(--brand) 54%, var(--brand-strong) 100%);
+  --grad-restaurants: linear-gradient(160deg, #F4715A, #E85B43);
+  --grad-places:      linear-gradient(160deg, #4E88E0, var(--blue));
+  --grad-diet:        linear-gradient(160deg, #54C193, var(--green));
+  --grad-groceries:   linear-gradient(160deg, var(--yellow), var(--amber));
+  --grad-mail:        linear-gradient(160deg, #897BE8, var(--grape));
+  --grad-charlos:     linear-gradient(150deg, #FF9F4D, var(--brand));
+  --grad-brand-mark:  linear-gradient(140deg, var(--brand), var(--brand-strong));
+
+  /* ===== Typography ===================================================== */
+  /* Latin headings via next/font (Poppins) + body (Nunito); Korean → Pretendard */
+  --font-head: var(--font-poppins), 'Pretendard', system-ui, sans-serif;
+  --font-body: var(--font-nunito), 'Pretendard', system-ui, sans-serif;
+
+  --fs-display: 40px;  --lh-display: 1.12;
+  --fs-h1:      30px;  --lh-h1:      1.18;
+  --fs-h2:      23px;  --lh-h2:      1.24;
+  --fs-h3:      18px;  --lh-h3:      1.34;
+  --fs-title:   16px;  --lh-title:   1.4;
+  --fs-body:    15px;  --lh-body:    1.55;
+  --fs-sm:      13px;  --lh-sm:      1.5;
+  --fs-xs:      12px;  --lh-xs:      1.45;
+
+  --fw-reg: 400;
+  --fw-med: 600;
+  --fw-bold: 700;
+  --fw-head: 600;
+  --fw-black: 700;
+
+  /* ===== Spacing scale (4px base) ======================================= */
+  --s-1: 4px;   --s-2: 8px;   --s-3: 12px;  --s-4: 16px;
+  --s-5: 20px;  --s-6: 24px;  --s-7: 32px;  --s-8: 40px;
+  --s-9: 48px;  --s-10: 64px; --s-11: 80px;
+
+  /* ===== Radius — generous, pill-forward ================================ */
+  --r-sm:    12px;
+  --r-input: 16px;
+  --r-card:  24px;
+  --r-card-lg: 28px;
+  --r-pill:  999px;
+
+  /* ===== Shadow — soft, low opacity, large blur ======================== */
+  --sh-sm: 0 1px 2px rgba(58,44,26,.04), 0 2px 8px rgba(58,44,26,.05);
+  --sh-md: 0 4px 12px rgba(58,44,26,.05), 0 14px 30px rgba(58,44,26,.07);
+  --sh-lg: 0 10px 26px rgba(58,44,26,.07), 0 28px 56px rgba(58,44,26,.10);
+  --sh-brand: 0 8px 20px rgba(242,104,42,.30);
+  --sh-inset: inset 0 0 0 1px var(--border);
+
+  /* Mobile layer shadows (extracted from handoff/mobile.css + screens) */
+  --phone-shadow:  0 40px 90px rgba(60,42,20,.28), 0 0 0 12px var(--bezel), 0 0 0 13px var(--bezel-2);
+  --sh-sheet:      0 -10px 30px rgba(40,28,10,.06);
+  --sh-btn-light:  0 10px 24px rgba(40,28,10,.16);
+  --sh-nav:        0 14px 34px rgba(40,28,10,.20);
+  --sh-feature:    0 16px 34px rgba(40,28,10,.14);
+  --sh-emoji:      0 8px 18px rgba(40,28,10,.16);
+  --sh-me:         0 8px 18px color-mix(in srgb, var(--brand) 28%, transparent);
+  --face-shadow:   drop-shadow(0 12px 22px rgba(40,28,10,.18));
+
+  /* ===== Motion ========================================================= */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
+
+  /* ===== Layout ========================================================= */
+  --sidebar-w: 264px;
+  --topbar-h: 76px;
+  --content-max: 1120px;
+  /* Clearance below scrollable content so it isn't hidden by the floating nav. */
+  --nav-clear: calc(110px + env(safe-area-inset-bottom));
+}
+
+/* ---- Reset + base (from handoff/mobile.css) --------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--stage-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -.02em;
+}
+
+p { margin: 0; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }

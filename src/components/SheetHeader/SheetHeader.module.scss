@@ -1,0 +1,21 @@
+.sheetH {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.t {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.more {
+  margin-left: auto;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}

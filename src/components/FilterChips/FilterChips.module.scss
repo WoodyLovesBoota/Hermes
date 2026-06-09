@@ -1,0 +1,14 @@
+@use '@/styles/mixins' as *;
+
+.row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  @include hide-scrollbar;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}

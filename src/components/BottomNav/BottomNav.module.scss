@@ -1,0 +1,39 @@
+.navbar {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px;
+  box-shadow: var(--sh-nav);
+
+  a {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    color: var(--ink-3);
+    position: relative;
+  }
+
+  a.active {
+    background: var(--brand);
+    color: #fff;
+    width: 64px;
+  }
+
+  a.center {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  a.center.active {
+    background: var(--brand);
+  }
+}

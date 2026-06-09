@@ -1,0 +1,19 @@
+// =========================================================================
+// Charlos · Hermes Agent — SCSS mixins
+// Import with `@use '@/styles/mixins' as *;`
+// =========================================================================
+
+@use 'tokens' as *;
+
+// Hide scrollbars while keeping scroll (used by threads, chip rows, sheets).
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+// Apply styles below a breakpoint (handoff is mobile-first phone mockups).
+@mixin respond-below($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
