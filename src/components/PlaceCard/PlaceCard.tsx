@@ -8,7 +8,7 @@ import styles from './PlaceCard.module.scss';
 type NoteTheme = 'coral' | 'blue' | 'green';
 
 type PlaceCardProps = {
-  photo: { accent: string; height?: number; saturate?: boolean; overlay?: ReactNode };
+  photo: { accent: string; height?: number; saturate?: boolean; image?: string; overlay?: ReactNode };
   /** Color token for the address pin icon. */
   pinColor: string;
   /** Category / status tag rendered under the photo. */
@@ -45,7 +45,7 @@ export function PlaceCard({
 
   return (
     <article className={styles.rcard}>
-      <PhotoSlot accent={photo.accent} height={photo.height} saturate={photo.saturate}>
+      <PhotoSlot accent={photo.accent} height={photo.height} saturate={photo.saturate} image={photo.image} imageAlt={name}>
         {photo.overlay}
       </PhotoSlot>
       <div>{categoryTag}</div>

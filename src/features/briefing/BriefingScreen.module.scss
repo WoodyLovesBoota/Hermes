@@ -6,6 +6,29 @@
   padding-bottom: var(--nav-clear);
 }
 
+/* ---- Loading / error states ------------------------------------------- */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 0;
+  color: var(--ink-3);
+  font-weight: 700;
+  text-align: center;
+}
+
+.retry {
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--amber);
+  color: #fff;
+}
+
 /* ---- Header content (brief-head) -------------------------------------- */
 .headInner {
   position: relative;

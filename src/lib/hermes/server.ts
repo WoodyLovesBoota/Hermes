@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag, revalidateTag } from 'next/cache';
 import { getSupabase, OWNER_ID } from './supabase';
 import type {
+  BriefingRecord,
   CartCreateInput,
   CartItem,
   CartQuery,
@@ -306,3 +307,28 @@ export const foodLogs = makeCrud<FoodLog, FoodLogCreateInput, FoodLogUpdateInput
   }),
   updatable: ['food', 'carbs', 'protein', 'fat', 'kcal', 'loggedDate'],
 });
+
+// ---------------------------------------------------------------------------
+// Briefing (/briefing) — 모닝 브리핑. 6개 섹션(weather/rain/schedule/protein/
+// fx/news)을 통째로 담은 briefings 테이블에서 owner 의 최신 1건을 반환한다.
+// 표준 CRUD 가 아니라 "최신 한 건 읽기"라 makeCrud 대신 별도 함수로 둔다.
+// NOTE: 이 테이블은 이 앱이 아니라 외부 집계 잡이 갱신하므로, 다른 도메인과 달리
+// read 캐시('use cache')를 두지 않는다 — 외부 쓰기를 revalidateTag 로 무효화할 수
+// 없어, 캐시하면 새로 만들어진 브리핑이 늦게 반영된다.
+// ---------------------------------------------------------------------------
+
+/** /briefing → briefings (owner 최신 1건). 없으면 404. */
+export const briefing = {
+  async latest(): Promise<BriefingRecord> {
+    const { data, error } = await getSupabase()
+      .from('briefings')
+      .select('*')
+      .eq('ownerId', OWNER_ID)
+      .order('createdAt', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error) throw new HermesError(500, error.message);
+    if (!data) throw new HermesError(404, '브리핑을 찾을 수 없습니다.');
+    return data as BriefingRecord;
+  },
+};

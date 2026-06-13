@@ -93,6 +93,8 @@ export type Place = HermesRecord & {
   /** Google Maps search term or `"lat,lng"`. Server backfills with `name`. */
   query: string;
   note?: string;
+  /** Optional thumbnail URL. May be absent for older records. */
+  image?: string;
 };
 
 export type PlaceCreateInput = {
@@ -100,6 +102,7 @@ export type PlaceCreateInput = {
   category: string;
   query?: string;
   note?: string;
+  image?: string;
 };
 
 export type PlaceUpdateInput = Partial<PlaceCreateInput>;
@@ -144,6 +147,8 @@ export type FridgeItem = HermesRecord & {
   /** ISO 날짜/시각 문자열. 유통기한. */
   expiresAt?: string;
   note?: string;
+  /** DB 에 저장된 아이콘(이모지). 없으면 표시하지 않습니다. */
+  icon?: string;
 };
 
 export type FridgeCreateInput = {
@@ -302,3 +307,6 @@ export type Briefing = {
   fx: BriefingFx;
   news: BriefingNewsGroup[];
 };
+
+/** 저장된 브리핑 한 행 (table: briefings). 6개 섹션은 각각 jsonb 컬럼. */
+export type BriefingRecord = HermesRecord & Briefing;

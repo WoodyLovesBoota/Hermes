@@ -90,7 +90,7 @@ export function PlacesScreen() {
                 {visible.map((p, i) => (
                   <PlaceCard
                     key={p.id}
-                    photo={{ accent: ACCENTS[i % ACCENTS.length], height: 156 }}
+                    photo={{ accent: ACCENTS[i % ACCENTS.length], height: 156, image: p.image }}
                     pinColor="var(--blue)"
                     categoryTag={<Tag variant="neutral">{p.category}</Tag>}
                     name={p.name}

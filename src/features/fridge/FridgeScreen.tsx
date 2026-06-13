@@ -20,9 +20,8 @@ type Status = 'loading' | 'ready' | 'error';
 const URGENT_DAYS = 3;
 
 // ---------------------------------------------------------------------------
-// UI-only fields the backend doesn't store (freshness / emoji) are derived
-// client-side from the real record — same pattern as cart group/src and place
-// mood/status (see lib/hermes/types.ts). Items are grouped by `category`.
+// Freshness is derived client-side from the real record; the per-item icon now
+// comes straight from the DB (`item.icon`). Items are grouped by `category`.
 // ---------------------------------------------------------------------------
 
 /**
@@ -43,32 +42,6 @@ function daysLeft(expiresAt: string | undefined, todayUtc: number): number | nul
     expUtc = Date.UTC(exp.getFullYear(), exp.getMonth(), exp.getDate());
   }
   return Math.round((expUtc - todayUtc) / 86_400_000);
-}
-
-const NAME_EMOJI: Array<[RegExp, string]> = [
-  [/우유|milk|요거트|요구르트/i, '🥛'],
-  [/계란|달걀|egg/i, '🥚'],
-  [/두부/, '🍲'],
-  [/대파|쪽파|부추/, '🥬'],
-  [/배추|양배추|상추|시금치|채소|야채/, '🥬'],
-  [/애호박|호박|오이/, '🥒'],
-  [/사과|배|과일/, '🍎'],
-  [/아보카도/, '🥑'],
-  [/당근/, '🥕'],
-  [/토마토/, '🍅'],
-  [/버섯/, '🍄'],
-  [/닭|치킨|chicken/i, '🍗'],
-  [/만두/, '🥟'],
-  [/새우|shrimp/i, '🍤'],
-  [/생선|연어|고등어|fish/i, '🐟'],
-  [/소고기|돼지고기|불고기|돼지|고기|beef|pork/i, '🍖'],
-  [/김치/, '🥬'],
-  [/치즈|cheese/i, '🧀'],
-];
-
-function emojiOf(name: string): string {
-  for (const [re, e] of NAME_EMOJI) if (re.test(name)) return e;
-  return '🧊';
 }
 
 // Dairy/produce/drinks are matched before the meat-or-frozen rule so a category
@@ -113,7 +86,7 @@ function Row({ item, d }: { item: FridgeItem; d: number | null }) {
   const rest = item.note ?? '';
   return (
     <div className={styles.frow}>
-      <div className={styles.fe}>{emojiOf(item.name)}</div>
+      {item.icon && <div className={styles.fe}>{item.icon}</div>}
       <div className={styles.fi}>
         <div className={styles.fn}>{item.name}</div>
         <div className={styles.fs}>
