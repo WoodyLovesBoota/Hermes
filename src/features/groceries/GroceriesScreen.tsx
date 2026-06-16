@@ -1,14 +1,13 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { AppScreen } from '@/components/AppScreen/AppScreen';
-import { Container } from '@/components/Container/Container';
+import { AppScreen, RouteBody, Board, SpanAll } from '@/components/AppScreen/AppScreen';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { Display } from '@/components/Display/Display';
 import { Icon } from '@/components/Icon/Icon';
 import { GroupHeader } from '@/components/GroupHeader/GroupHeader';
-import { BottomNav } from '@/components/BottomNav/BottomNav';
 import { cx } from '@/lib/cx';
+import { toast } from '@/lib/toast';
 import { createCartItem, deleteCartItem, listCart, updateCartItem } from '@/lib/hermes/cart';
 import type { CartItem } from '@/lib/hermes/types';
 import styles from './GroceriesScreen.module.scss';
@@ -45,6 +44,7 @@ export function GroceriesScreen() {
   async function toggle(item: CartItem) {
     const next = !item.checked;
     setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, checked: next } : it)));
+    if (next) toast(`**${item.name}** 담았어요 🧺`);
     try {
       await updateCartItem(item.id, { checked: next });
     } catch {
@@ -59,6 +59,7 @@ export function GroceriesScreen() {
     try {
       const created = await createCartItem({ name });
       setItems((prev) => [created, ...prev]); // backend lists newest-first
+      toast(`**${name}** 추가했어요 ✓`);
     } catch {
       setDraft(name); // restore so the user can retry
     }
@@ -93,8 +94,8 @@ export function GroceriesScreen() {
   const pct = total ? Math.round((checked / total) * 100) : 0;
 
   return (
-    <AppScreen screenBackground="var(--bg)">
-      <SkillHeader gradient="var(--grad-groceries)" title="장바구니" rightIcon="refresh" rightLabel="새로고침" paddingBottom={22} width={720}>
+    <AppScreen accent="amber">
+      <SkillHeader title="장바구니" rightIcon="refresh" rightLabel="새로고침">
         <Display>이번 주 장 볼 거 🧺</Display>
         <div className={styles.progCard}>
           <div className={styles.basket}>🧺</div>
@@ -109,71 +110,73 @@ export function GroceriesScreen() {
         </div>
       </SkillHeader>
 
-      <Container width={720} className={styles.body}>
-        {status === 'loading' && <p className={styles.state}>장바구니를 불러오는 중… 🫒</p>}
+      <RouteBody>
+        <Board cols={1}>
+          {status === 'loading' && <p className={styles.state}>장바구니를 불러오는 중… 🫒</p>}
 
-        {status === 'error' && (
-          <div className={styles.state}>
-            <p>{error}</p>
-            <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
-              다시 시도
-            </button>
-          </div>
-        )}
-
-        {status === 'ready' && (
-          <>
-            {total > 0 ? (
-              <div className={styles.groupWrap}>
-                <GroupHeader
-                  title="🧺 장바구니"
-                  count={checked > 0 ? undefined : `${remaining}개 남음`}
-                  right={
-                    checked > 0 ? (
-                      <button type="button" className={styles.saveBtn} onClick={saveChecked} disabled={saving}>
-                        <Icon name="check" size={16} />
-                        {saving ? '저장 중…' : `담은 거 저장 (${checked})`}
-                      </button>
-                    ) : undefined
-                  }
-                />
-                <div className={styles.grp}>
-                  {items.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => toggle(item)}
-                      className={cx(styles.crow, item.checked && styles.done)}
-                    >
-                      <span className={styles.cb}>{item.checked && <Icon name="check" size={16} />}</span>
-                      <span className={styles.cn}>{item.name}</span>
-                      <span className={styles.qty}>{item.quantity}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <p className={styles.state}>아직 담은 게 없어요. 아래에서 추가해보세요 🧺</p>
-            )}
-
-            <div className={styles.add}>
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={onKeyDown}
-                placeholder="항목 추가… (예: 사과 3개)"
-                aria-label="항목 추가"
-              />
-              <button type="button" className={styles.addBtn} onClick={addItem}>
-                <Icon name="plus" />
-                추가
+          {status === 'error' && (
+            <div className={styles.state}>
+              <p>{error}</p>
+              <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
+                다시 시도
               </button>
             </div>
-          </>
-        )}
-      </Container>
+          )}
 
-      <BottomNav active="grid" />
+          {status === 'ready' && (
+            <>
+              {total > 0 ? (
+                <div className={styles.groupWrap}>
+                  <GroupHeader
+                    title="🧺 장바구니"
+                    count={checked > 0 ? undefined : `${remaining}개 남음`}
+                    right={
+                      checked > 0 ? (
+                        <button type="button" className={styles.saveBtn} onClick={saveChecked} disabled={saving}>
+                          <Icon name="check" size={16} />
+                          {saving ? '저장 중…' : `담은 거 저장 (${checked})`}
+                        </button>
+                      ) : undefined
+                    }
+                  />
+                  <div className={styles.grp}>
+                    {items.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => toggle(item)}
+                        className={cx(styles.crow, item.checked && styles.done)}
+                      >
+                        <span className={styles.cb}>
+                          <Icon name="check" size={16} />
+                        </span>
+                        <span className={styles.cn}>{item.name}</span>
+                        <span className={styles.qty}>{item.quantity}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p className={styles.state}>아직 담은 게 없어요. 아래에서 추가해보세요 🧺</p>
+              )}
+
+              <div className={styles.add}>
+                <input
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={onKeyDown}
+                  placeholder="항목 추가… (예: 사과 3개)"
+                  aria-label="항목 추가"
+                />
+                <button type="button" className={styles.addBtn} onClick={addItem}>
+                  <Icon name="plus" />
+                  추가
+                </button>
+              </div>
+            </>
+          )}
+        </Board>
+      </RouteBody>
     </AppScreen>
   );
 }

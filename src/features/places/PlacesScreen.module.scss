@@ -1,55 +1,32 @@
-.display {
-  margin-top: 10px;
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 16px;
-  padding-bottom: var(--nav-clear);
-}
-
 .chipsWrap {
   padding-bottom: 2px;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
-  align-items: start;
+.skel {
+  height: 320px;
 }
 
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 48px 0;
-  color: var(--ink-3);
-  font-weight: 700;
-  text-align: center;
-}
-
+.empty,
 .state {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 40px 0;
+  padding: 44px 0;
   color: var(--ink-3);
   font-weight: 700;
   text-align: center;
 }
 
 .retry {
-  height: 42px;
+  height: 44px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 15px;
   background: var(--blue);
-  color: #fff;
+  color: #000;
 }

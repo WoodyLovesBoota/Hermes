@@ -1,17 +1,18 @@
-.body {
+@use '@/styles/mixins' as *;
+
+.groupBlock {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 18px;
-  padding-bottom: var(--nav-clear);
+  gap: 10px;
 }
 
 /* ---- Category groups (headers use the shared <GroupHeader/>) ----------- */
 .grp {
   background: var(--surface);
-  border-radius: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 6px;
-  box-shadow: var(--sh-sm);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
 }
 
 /* ---- Item rows -------------------------------------------------------- */
@@ -20,7 +21,7 @@
   align-items: center;
   gap: 13px;
   padding: 11px 12px;
-  border-radius: 16px;
+  border-radius: 9px;
 
   & + & { border-top: 1px solid var(--border); }
 }
@@ -28,12 +29,13 @@
 .fe {
   width: 42px;
   height: 42px;
-  border-radius: 13px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
   flex: none;
   display: grid;
   place-items: center;
   font-size: 22px;
-  background: var(--teal-tint);
+  background: var(--teal-soft);
 }
 
 .fi {
@@ -53,7 +55,7 @@
   margin-top: 2px;
 
   .qty {
-    font-weight: 800;
+    font-weight: 700;
     color: var(--ink);
   }
 }
@@ -66,28 +68,24 @@
   height: 26px;
   padding: 0 11px;
   border-radius: 999px;
+  border: 1px solid var(--border);
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 12px;
   white-space: nowrap;
   flex: none;
 }
 
 .fresh { background: var(--teal-soft); color: var(--teal-ink); }
-.ok { background: var(--surface-2); color: var(--ink-3); }
+.ok { background: #fff; color: var(--ink-2); }
 .warn { background: var(--coral-soft); color: var(--coral-ink); }
 
 /* ---- Expiring-soon callout group -------------------------------------- */
 .urgent {
   background: var(--coral-tint);
-  box-shadow: var(--sh-sm);
 
   .frow + .frow { border-top-color: var(--coral-line); }
   .fe { background: #fff; }
-}
-
-.say {
-  margin: 8px 0 2px;
 }
 
 /* ---- Add bar ---------------------------------------------------------- */
@@ -96,9 +94,12 @@
   align-items: center;
   gap: 10px;
   background: #fff;
-  border-radius: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 8px 8px 8px 18px;
-  box-shadow: var(--sh-md);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
+
+  &:focus-within { outline: 3px solid var(--brand-strong); outline-offset: 2px; }
 }
 
 .add input {
@@ -108,6 +109,7 @@
   background: transparent;
   font-size: 16px;
   font-family: var(--font-body);
+  min-width: 0;
 
   &::placeholder { color: var(--ink-3); }
 }
@@ -119,12 +121,18 @@
   gap: 9px;
   height: 46px;
   padding: 0 20px;
-  border-radius: 999px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 16px;
   background: var(--teal);
-  color: #fff;
+  color: #000;
+  flex: none;
+  transition: transform var(--t-micro) var(--snap), box-shadow var(--t-micro) var(--snap);
+
+  &:active { transform: translate(2px, 2px); box-shadow: 0 1px 2px rgb(38 33 26 / .06); }
 }
 
 /* ---- Loading / error / empty states ----------------------------------- */
@@ -140,12 +148,14 @@
 }
 
 .retry {
-  height: 42px;
+  height: 44px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 15px;
   background: var(--teal);
-  color: #fff;
+  color: #000;
 }

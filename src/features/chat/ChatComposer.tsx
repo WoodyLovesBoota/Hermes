@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
-import { Container } from '@/components/Container/Container';
 import { Chip } from '@/components/Chip/Chip';
 import { Icon } from '@/components/Icon/Icon';
 import type { IconName } from '@/components/icons';
@@ -40,33 +39,31 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
 
   return (
     <div className={styles.composer}>
-      <Container width={760}>
-        <div className={styles.chips}>
-          {QUICK_ACTIONS.map((a) => (
-            <Chip key={a.label} icon={a.icon} iconColor={a.color} onClick={() => setValue(a.prompt)}>
-              {a.label}
-            </Chip>
-          ))}
-        </div>
-        <div className={styles.cbox}>
-          <input
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder="차를로스에게 물어보세요…"
-            aria-label="메시지 입력"
-          />
-          <button
-            type="button"
-            className={cx(styles.send, disabled && styles.sendDisabled)}
-            onClick={submit}
-            disabled={disabled}
-            aria-label="보내기"
-          >
-            <Icon name="send" />
-          </button>
-        </div>
-      </Container>
+      <div className={styles.chips}>
+        {QUICK_ACTIONS.map((a) => (
+          <Chip key={a.label} icon={a.icon} iconColor={a.color} onClick={() => setValue(a.prompt)}>
+            {a.label}
+          </Chip>
+        ))}
+      </div>
+      <div className={styles.cbox}>
+        <input
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder="차를로스에게 물어보세요…"
+          aria-label="메시지 입력"
+        />
+        <button
+          type="button"
+          className={cx(styles.send, disabled && styles.sendDisabled)}
+          onClick={submit}
+          disabled={disabled}
+          aria-label="보내기"
+        >
+          <Icon name="send" />
+        </button>
+      </div>
     </div>
   );
 }

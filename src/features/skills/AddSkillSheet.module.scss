@@ -1,0 +1,156 @@
+@use '@/styles/mixins' as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 18, 14, .42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-std) var(--snap);
+
+  &.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 110;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-radius: 24px 24px 0 0;
+  padding: 10px 22px calc(28px + env(safe-area-inset-bottom));
+  transform: translateY(102%);
+  transition: transform var(--t-page) var(--snap);
+  max-height: 84vh;
+  overflow-y: auto;
+  @include hide-scrollbar;
+
+  &.open { transform: none; }
+}
+
+.grab {
+  width: 46px;
+  height: 5px;
+  border-radius: 999px;
+  background: #000;
+  margin: 6px auto 16px;
+  opacity: .85;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -.02em;
+  margin-right: auto;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* ---- Option rows (skcard look) ---------------------------------------- */
+.opt {
+  --soft: var(--brand-soft);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  color: var(--ink);
+  @include press;
+}
+
+.coral { --soft: var(--coral-soft); }
+.grape { --soft: var(--grape-soft); }
+.amber { --soft: var(--amber-soft); }
+
+.emoji {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  background: var(--soft);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -.02em;
+}
+
+.sub {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+.go {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  flex: none;
+}
+
+/* Desktop: centered popup with hard shadow instead of a bottom sheet. */
+@include respond-above($bp-md) {
+  .sheet {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translate(-50%, -46%) scale(.96);
+    opacity: 0;
+    width: 460px;
+    max-width: calc(100vw - 48px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgb(38 33 26 / .10);
+    transition: transform var(--t-page) var(--snap), opacity var(--t-std) var(--snap);
+
+    &.open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+  }
+  .grab { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .backdrop { transition: none; }
+}

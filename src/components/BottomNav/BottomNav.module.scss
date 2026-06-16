@@ -1,31 +1,31 @@
+@use '@/styles/mixins' as *;
+
 .navbar {
   position: fixed;
-  bottom: calc(22px + env(safe-area-inset-bottom));
+  bottom: calc(16px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  z-index: 100;
+  z-index: 80;
   display: flex;
   align-items: center;
   gap: 4px;
   background: #fff;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 8px;
-  box-shadow: var(--sh-nav);
+  padding: 7px;
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
 
   a {
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
     border-radius: 999px;
     display: grid;
     place-items: center;
-    color: var(--ink-3);
+    color: var(--ink);
     position: relative;
-  }
+    transition: width var(--t-std) var(--snap), background var(--t-std) var(--snap);
 
-  a.active {
-    background: var(--brand);
-    color: #fff;
-    width: 64px;
+    &:active { transform: scale(.92); }
   }
 
   a.center {
@@ -33,7 +33,19 @@
     color: #fff;
   }
 
+  a.active {
+    background: var(--brand);
+    color: #000;
+    border: 1px solid var(--border);
+    width: 60px;
+  }
+
   a.center.active {
     background: var(--brand);
+    color: #000;
   }
+}
+
+@include respond-above($bp-md) {
+  .navbar { display: none; }
 }

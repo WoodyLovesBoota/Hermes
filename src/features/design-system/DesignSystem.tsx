@@ -11,26 +11,27 @@ import { cx } from '@/lib/cx';
 import styles from './DesignSystem.module.scss';
 
 const NEUTRALS = [
-  { name: 'Background', hex: '#FBF6EE', color: 'var(--bg)', border: false },
+  { name: 'Background', hex: '#F4F4F0', color: 'var(--bg)', border: true },
   { name: 'Surface', hex: '#FFFFFF', color: 'var(--surface)', border: true },
-  { name: 'Ink', hex: '#2E2A22', color: 'var(--ink)', border: false },
-  { name: 'Ink-2', hex: '#6E665A', color: 'var(--ink-2)', border: false },
+  { name: 'Ink', hex: '#000000', color: 'var(--ink)', border: false },
+  { name: 'Ink-2', hex: '#57534E', color: 'var(--ink-2)', border: false },
 ];
 
 const ACCENTS = [
-  { name: 'Brand · Charlos', hex: '#FF8A3D', base: 'var(--brand)', soft: 'var(--brand-soft)', tint: 'var(--brand-tint)', ink: 'var(--brand-ink)' },
-  { name: 'Coral · 맛집', hex: '#F4715A', base: 'var(--coral)', soft: 'var(--coral-soft)', tint: 'var(--coral-tint)', ink: 'var(--coral-ink)' },
-  { name: 'Blue · 가볼 곳', hex: '#3D7BD9', base: 'var(--blue)', soft: 'var(--blue-soft)', tint: 'var(--blue-tint)', ink: 'var(--blue-ink)' },
-  { name: 'Green · 식단', hex: '#46B083', base: 'var(--green)', soft: 'var(--green-soft)', tint: 'var(--green-tint)', ink: 'var(--green-ink)' },
-  { name: 'Amber · 장바구니', hex: '#F4A92E', base: 'var(--amber)', soft: 'var(--amber-soft)', tint: 'var(--amber-tint)', ink: 'var(--amber-ink)' },
-  { name: 'Grape · 메일', hex: '#7C6BE0', base: 'var(--grape)', soft: 'var(--grape-soft)', tint: 'var(--grape-tint)', ink: 'var(--grape-ink)' },
+  { name: 'Brand · Charlos', hex: '#FF90E8', base: 'var(--brand)', soft: 'var(--brand-soft)', tint: 'var(--brand-tint)', ink: 'var(--brand-ink)' },
+  { name: 'Coral · 맛집', hex: '#E2442F', base: 'var(--coral)', soft: 'var(--coral-soft)', tint: 'var(--coral-tint)', ink: 'var(--coral-ink)' },
+  { name: 'Blue · 가볼 곳', hex: '#90A8ED', base: 'var(--blue)', soft: 'var(--blue-soft)', tint: 'var(--blue-tint)', ink: 'var(--blue-ink)' },
+  { name: 'Green · 식단', hex: '#23A094', base: 'var(--green)', soft: 'var(--green-soft)', tint: 'var(--green-tint)', ink: 'var(--green-ink)' },
+  { name: 'Amber · 장바구니', hex: '#F1F333', base: 'var(--yellow)', soft: 'var(--amber-soft)', tint: 'var(--amber-tint)', ink: 'var(--amber-ink)' },
+  { name: 'Teal · 냉장고', hex: '#00C2B8', base: 'var(--teal)', soft: 'var(--teal-soft)', tint: 'var(--teal-tint)', ink: 'var(--teal-ink)' },
+  { name: 'Grape · 메일', hex: '#B58CFF', base: 'var(--grape)', soft: 'var(--grape-soft)', tint: 'var(--grape-tint)', ink: 'var(--grape-ink)' },
 ];
 
 const NAV: Array<{ icon: IconName; active?: boolean; center?: boolean }> = [
   { icon: 'home', active: true },
   { icon: 'chat', center: true },
   { icon: 'grid' },
-  { icon: 'mail' },
+  { icon: 'report' },
 ];
 
 /** Design system reference — principles, tokens, component showcase (handoff Design System.html). */
@@ -44,9 +45,10 @@ export function DesignSystem() {
           <div className={styles.eyebrow}>Charlos · Hermes Agent</div>
           <h1 className={styles.heroH1}>Design System</h1>
           <p className={styles.heroP}>
-            A Headspace-inspired mobile assistant — illustration-led, full-bleed color, big friendly
-            type, one signature hue per skill. Tokens ship as CSS custom properties
-            (<code>tokens.css</code>); mobile components in <code>mobile.css</code>.
+            A bold-flat / neobrutalist assistant — flat color blocks, true-black borders, hard offset
+            shadows, big grotesque type, one signature hue per skill. Fully responsive (phone →
+            sidebar desktop) with snappy, tactile motion. Tokens ship as CSS custom properties in
+            <code> globals.scss</code>; primitives live under <code>src/components</code>.
           </p>
         </div>
       </header>
@@ -56,24 +58,24 @@ export function DesignSystem() {
         <div className={styles.note}>
           <ul className={styles.principles}>
             <li>
-              <b>Illustration first.</b> The Charlos olive character, clouds and blobs lead each
-              screen — not data. Photo/art zones are striped slots to drop real illustration in later.
+              <b>Everything is a bordered box.</b> True-black 2–2.5px borders and hard offset shadows
+              (no blur) are the only elevation. Cards press into the page on hover/active.
             </li>
             <li>
-              <b>Full-bleed color, no chrome.</b> Each screen is one bold color with a cream content
-              sheet sliding up. Navigation is a floating bottom tab bar — no sidebar.
+              <b>Flat color blocks.</b> No gradients, no glass. A warm cream dot-grid canvas; each
+              skill carries one bold flat hue on its hero block.
             </li>
             <li>
-              <b>One hue per skill.</b> Brand coral-orange for Charlos; Restaurants coral, Places blue,
-              Diet green, Groceries yellow, Mail purple.
+              <b>Responsive, not just rescaled.</b> Phone = single-column stack + floating bottom nav;
+              desktop = persistent left sidebar + centered multi-column board (~1200px).
             </li>
             <li>
-              <b>Big friendly voice.</b> Large Poppins headings, rounded pill buttons, soft shadows,
-              the mascot speaking in rounded bubbles.
+              <b>Big confident voice.</b> Hanken Grotesk at 800 weight, blocky radii, the mascot
+              speaking in bordered bubbles.
             </li>
             <li>
-              <b>Chat is the trigger, dashboards are the state.</b> Inline result tiles in chat link to
-              skill screens; skills link back to chat.
+              <b>Tactile motion.</b> Snappy <code>cubic-bezier(.2,0,0,1)</code> — directional route
+              slides, staggered card entrances, blocky skeletons, toasts. Honors reduced-motion.
             </li>
           </ul>
         </div>
@@ -140,22 +142,22 @@ export function DesignSystem() {
         <h2>Typography</h2>
         <div className={styles.note}>
           <p className={styles.typeIntro}>
-            <b>Poppins</b> (rounded) headings · <b>Nunito</b> body · <b>Pretendard</b> Korean.
+            <b>Hanken Grotesk</b> headings &amp; body · <b>Pretendard</b> Korean.
           </p>
           <div className={styles.typeRow}>
             <span className={styles.ts}>Display · 42 / 800</span>
             <span className={styles.tDisplay}>좋은 아침이에요 ☀</span>
           </div>
           <div className={styles.typeRow}>
-            <span className={styles.ts}>Title · 18 / 700</span>
+            <span className={styles.ts}>Title · 18 / 800</span>
             <span className={styles.tTitle}>소문난성수감자탕</span>
           </div>
           <div className={styles.typeRow}>
-            <span className={styles.ts}>Body · 15 / 400</span>
+            <span className={styles.ts}>Body · 15 / 600</span>
             <span className={styles.tBody}>미팅 장소에서 도보 4분, 줄이 짧아요.</span>
           </div>
           <div className={styles.typeRow}>
-            <span className={styles.ts}>Sub · 13 / 400</span>
+            <span className={styles.ts}>Sub · 13 / 600</span>
             <span className={styles.tSub}>한식 · ★ 4.6 · 도보 4분</span>
           </div>
         </div>

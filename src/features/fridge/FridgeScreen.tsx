@@ -1,15 +1,14 @@
 'use client';
 
-import { Fragment, useEffect, useState, type KeyboardEvent } from 'react';
-import { AppScreen } from '@/components/AppScreen/AppScreen';
-import { Container } from '@/components/Container/Container';
+import { useEffect, useState, type KeyboardEvent } from 'react';
+import { AppScreen, RouteBody, Board, SpanAll } from '@/components/AppScreen/AppScreen';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { Display } from '@/components/Display/Display';
 import { Icon } from '@/components/Icon/Icon';
 import { GroupHeader } from '@/components/GroupHeader/GroupHeader';
 import { SpeechBubble } from '@/components/SpeechBubble/SpeechBubble';
-import { BottomNav } from '@/components/BottomNav/BottomNav';
 import { cx } from '@/lib/cx';
+import { toast } from '@/lib/toast';
 import { createFridgeItem, listFridge } from '@/lib/hermes/fridge';
 import type { FridgeItem } from '@/lib/hermes/types';
 import styles from './FridgeScreen.module.scss';
@@ -18,11 +17,6 @@ type Status = 'loading' | 'ready' | 'error';
 
 /** "곧 먹어야 해요" threshold — items expiring within this many days. */
 const URGENT_DAYS = 3;
-
-// ---------------------------------------------------------------------------
-// Freshness is derived client-side from the real record; the per-item icon now
-// comes straight from the DB (`item.icon`). Items are grouped by `category`.
-// ---------------------------------------------------------------------------
 
 /**
  * Calendar days until expiry, relative to `todayUtc` (a UTC-midnight timestamp
@@ -139,6 +133,7 @@ export function FridgeScreen() {
       setItems((prev) => [created, ...prev]); // backend lists newest-first
       // Clear only if the user hasn't typed something new while the POST was in flight.
       setDraft((cur) => (cur.trim() === name ? '' : cur));
+      toast(`**${name}** 담았어요 ❄️`);
     } catch {
       // Leave the draft untouched so the user can retry without losing input.
     }
@@ -179,8 +174,8 @@ export function FridgeScreen() {
   const urgentNames = urgent.slice(0, 2).map((x) => x.it.name).join('·');
 
   return (
-    <AppScreen screenBackground="var(--bg)">
-      <SkillHeader gradient="var(--grad-fridge)" title="냉장고" rightIcon="search" rightLabel="검색" paddingBottom={22} width={720}>
+    <AppScreen accent="teal">
+      <SkillHeader title="냉장고" rightIcon="search" rightLabel="검색">
         <Display>
           {status === 'ready' ? (
             <>
@@ -198,73 +193,71 @@ export function FridgeScreen() {
         </Display>
       </SkillHeader>
 
-      <Container width={720} className={styles.body}>
-        {status === 'loading' && <p className={styles.state}>냉장고를 불러오는 중… 🫒</p>}
+      <RouteBody>
+        <Board cols={2}>
+          {status === 'loading' && <SpanAll className={styles.state}><p>냉장고를 불러오는 중… 🫒</p></SpanAll>}
 
-        {status === 'error' && (
-          <div className={styles.state}>
-            <p>{error}</p>
-            <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
-              다시 시도
-            </button>
-          </div>
-        )}
-
-        {status === 'ready' && (
-          <>
-            {total === 0 && <p className={styles.state}>냉장고가 비어 있어요. 아래에서 담아보세요 ❄️</p>}
-
-            {urgent.length > 0 && (
-              <>
-                <GroupHeader title="⏰ 곧 먹어야 해요" count={`${urgent.length}개`} />
-                <div className={cx(styles.grp, styles.urgent)}>
-                  {urgent.map(({ it, d }) => (
-                    <Row key={it.id} item={it} d={d} />
-                  ))}
-                </div>
-              </>
-            )}
-
-            {groups.map((g, i) => (
-              <Fragment key={g.name}>
-                <GroupHeader
-                  title={`${categoryEmoji(g.name)} ${g.name}`}
-                  count={`${g.list.length}개`}
-                  spaced={urgent.length > 0 || i > 0}
-                />
-                <div className={styles.grp}>
-                  {g.list.map(({ it, d }) => (
-                    <Row key={it.id} item={it} d={d} />
-                  ))}
-                </div>
-              </Fragment>
-            ))}
-
-            {urgent.length > 0 && (
-              <SpeechBubble className={styles.say}>
-                <strong>{urgentNames}</strong>
-                {urgent.length > 2 ? ' 등이' : subjectParticle(urgentNames)} 곧 상해요. 오늘 요리에 먼저 쓰면 딱 좋아요 — 식단에 넣어둘까요?
-              </SpeechBubble>
-            )}
-
-            <div className={styles.add}>
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={onKeyDown}
-                placeholder="냉장고에 넣기… (예: 우유 1L)"
-                aria-label="냉장고에 넣기"
-              />
-              <button type="button" className={styles.addBtn} onClick={addItem}>
-                <Icon name="plus" />
-                담기
+          {status === 'error' && (
+            <SpanAll className={styles.state}>
+              <p>{error}</p>
+              <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
+                다시 시도
               </button>
-            </div>
-          </>
-        )}
-      </Container>
+            </SpanAll>
+          )}
 
-      <BottomNav active="grid" />
+          {status === 'ready' && (
+            <>
+              {total === 0 && <SpanAll className={styles.state}><p>냉장고가 비어 있어요. 아래에서 담아보세요 ❄️</p></SpanAll>}
+
+              {urgent.length > 0 && (
+                <SpanAll className={styles.groupBlock}>
+                  <GroupHeader title="⏰ 곧 먹어야 해요" count={`${urgent.length}개`} />
+                  <div className={cx(styles.grp, styles.urgent)}>
+                    {urgent.map(({ it, d }) => (
+                      <Row key={it.id} item={it} d={d} />
+                    ))}
+                  </div>
+                </SpanAll>
+              )}
+
+              {groups.map((g) => (
+                <div key={g.name} className={styles.groupBlock}>
+                  <GroupHeader title={`${categoryEmoji(g.name)} ${g.name}`} count={`${g.list.length}개`} />
+                  <div className={styles.grp}>
+                    {g.list.map(({ it, d }) => (
+                      <Row key={it.id} item={it} d={d} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+              {urgent.length > 0 && (
+                <SpanAll>
+                  <SpeechBubble>
+                    <strong>{urgentNames}</strong>
+                    {urgent.length > 2 ? ' 등이' : subjectParticle(urgentNames)} 곧 상해요. 오늘 요리에 먼저 쓰면 딱 좋아요 — 식단에 넣어둘까요?
+                  </SpeechBubble>
+                </SpanAll>
+              )}
+
+              <SpanAll className={styles.add}>
+                <input
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={onKeyDown}
+                  placeholder="냉장고에 넣기… (예: 우유 1L)"
+                  aria-label="냉장고에 넣기"
+                />
+                <button type="button" className={styles.addBtn} onClick={addItem}>
+                  <Icon name="plus" />
+                  담기
+                </button>
+              </SpanAll>
+            </>
+          )}
+        </Board>
+      </RouteBody>
     </AppScreen>
   );
 }

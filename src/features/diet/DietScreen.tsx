@@ -1,13 +1,11 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
-import { AppScreen } from '@/components/AppScreen/AppScreen';
-import { Container } from '@/components/Container/Container';
+import { AppScreen, RouteBody, Board, SpanAll } from '@/components/AppScreen/AppScreen';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { Display } from '@/components/Display/Display';
 import { SheetHeader } from '@/components/SheetHeader/SheetHeader';
 import { SpeechBubble } from '@/components/SpeechBubble/SpeechBubble';
-import { BottomNav } from '@/components/BottomNav/BottomNav';
 import { cx } from '@/lib/cx';
 import { listFoodLogs } from '@/lib/hermes/food-logs';
 import type { FoodLog } from '@/lib/hermes/types';
@@ -97,8 +95,8 @@ export function DietScreen() {
   const remaining = DAILY_GOAL.kcal - kcal;
 
   return (
-    <AppScreen screenBackground="var(--bg)">
-      <SkillHeader gradient="var(--grad-diet)" title="식단 관리" rightIcon="plus" rightLabel="기록 추가" paddingBottom={22} width={720}>
+    <AppScreen accent="green">
+      <SkillHeader title="식단 관리" rightIcon="plus" rightLabel="기록 추가">
         <Display>
           오늘도 가볍게,
           <br />
@@ -126,24 +124,26 @@ export function DietScreen() {
         </div>
       </SkillHeader>
 
-      <Container width={720} className={styles.body}>
-        {status === 'loading' && <p className={styles.state}>식단 기록을 불러오는 중… 🫒</p>}
+      <RouteBody>
+        <Board cols={2}>
+          {status === 'loading' && <SpanAll className={styles.state}><p>식단 기록을 불러오는 중… 🫒</p></SpanAll>}
 
-        {status === 'error' && (
-          <div className={styles.state}>
-            <p>{error}</p>
-            <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
-              다시 시도
-            </button>
-          </div>
-        )}
+          {status === 'error' && (
+            <SpanAll className={styles.state}>
+              <p>{error}</p>
+              <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
+                다시 시도
+              </button>
+            </SpanAll>
+          )}
 
-        {status === 'ready' && (
-          <>
-            <SheetHeader title="오늘 식단" more={`${todayLogs.length}끼 기록`} />
-            {todayLogs.length > 0 ? (
-              <div className={styles.meals}>
-                {todayLogs.map((log) => {
+          {status === 'ready' && (
+            <>
+              <SpanAll>
+                <SheetHeader title="오늘 식단" more={`${todayLogs.length}끼 기록`} />
+              </SpanAll>
+              {todayLogs.length > 0 ? (
+                todayLogs.map((log) => {
                   const { badge, title } = parseMeal(log.food);
                   const sub = (['protein', 'carbs', 'fat'] as const)
                     .map((k) => (log[k] != null ? `${{ protein: '단백질', carbs: '탄수', fat: '지방' }[k]} ${round(log[k])}g` : null))
@@ -162,48 +162,50 @@ export function DietScreen() {
                       </div>
                     </div>
                   );
-                })}
-              </div>
-            ) : (
-              <p className={styles.state}>오늘 기록이 아직 없어요 🥗</p>
-            )}
+                })
+              ) : (
+                <SpanAll className={styles.state}><p>오늘 기록이 아직 없어요 🥗</p></SpanAll>
+              )}
 
-            {weekDays.length > 0 && (
-              <>
-                <SheetHeader title="이번 주" more={weekMore} className={styles.extra8} />
-                <div className={styles.weekScroll}>
-                  {weekDays.map((date) => {
-                    const dayLogs = byDate.get(date) ?? [];
-                    const isToday = date === today;
-                    const label = `${WEEKDAY[new Date(date).getDay()]}${isToday ? ' · 오늘' : ''}`;
-                    return (
-                      <div key={date} className={cx(styles.day, isToday && styles.today)}>
-                        <div className={styles.dl}>{label}</div>
-                        {dayLogs.map((l) => (
-                          <div key={l.id} className={styles.dm}>
-                            {parseMeal(l.food).title}
-                            <small>{l.kcal != null ? round(l.kcal) : '—'}</small>
-                          </div>
-                        ))}
-                      </div>
-                    );
-                  })}
-                </div>
-              </>
-            )}
+              {weekDays.length > 0 && (
+                <>
+                  <SpanAll>
+                    <SheetHeader title="이번 주" more={weekMore} />
+                  </SpanAll>
+                  <SpanAll className={styles.weekScroll}>
+                    {weekDays.map((date) => {
+                      const dayLogs = byDate.get(date) ?? [];
+                      const isToday = date === today;
+                      const label = `${WEEKDAY[new Date(date).getDay()]}${isToday ? ' · 오늘' : ''}`;
+                      return (
+                        <div key={date} className={cx(styles.day, isToday && styles.today)}>
+                          <div className={styles.dl}>{label}</div>
+                          {dayLogs.map((l) => (
+                            <div key={l.id} className={styles.dm}>
+                              {parseMeal(l.food).title}
+                              <small>{l.kcal != null ? round(l.kcal) : '—'}</small>
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    })}
+                  </SpanAll>
+                </>
+              )}
 
-            {todayLogs.length > 0 && (
-              <SpeechBubble className={styles.extra6}>
-                {remaining > 0
-                  ? `오늘 ${remaining.toLocaleString()}kcal 남았어요. 단백질은 ${protein}g 채웠어요 🙂`
-                  : `오늘 목표를 ${Math.abs(remaining).toLocaleString()}kcal 넘었어요. 내일 가볍게 가요 🙂`}
-              </SpeechBubble>
-            )}
-          </>
-        )}
-      </Container>
-
-      <BottomNav active="grid" />
+              {todayLogs.length > 0 && (
+                <SpanAll>
+                  <SpeechBubble>
+                    {remaining > 0
+                      ? `오늘 ${remaining.toLocaleString()}kcal 남았어요. 단백질은 ${protein}g 채웠어요 🙂`
+                      : `오늘 목표를 ${Math.abs(remaining).toLocaleString()}kcal 넘었어요. 내일 가볍게 가요 🙂`}
+                  </SpeechBubble>
+                </SpanAll>
+              )}
+            </>
+          )}
+        </Board>
+      </RouteBody>
     </AppScreen>
   );
 }

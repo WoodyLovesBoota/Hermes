@@ -1,37 +1,34 @@
 import type { Metadata, Viewport } from 'next';
-import { Poppins, Nunito } from 'next/font/google';
+import { Hanken_Grotesk } from 'next/font/google';
 import { IconSprite } from '@/components/IconSprite/IconSprite';
+import { Shell } from '@/components/Shell/Shell';
+import { BottomNav } from '@/components/BottomNav/BottomNav';
+import { Toaster } from '@/components/Toast/Toaster';
 import './globals.scss';
 
-const poppins = Poppins({
+const hanken = Hanken_Grotesk({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-poppins',
-  display: 'swap',
-});
-
-const nunito = Nunito({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  variable: '--font-nunito',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-hanken',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   title: 'Charlos · Hermes Agent',
-  description: '개인 AI 어시스턴트 차를로스의 모바일 웹 클라이언트.',
+  description: '개인 AI 어시스턴트 차를로스의 반응형 웹 클라이언트.',
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${poppins.variable} ${nunito.variable}`}>
+    <html lang="ko" className={hanken.variable}>
       <head>
-        {/* Korean glyphs — Pretendard (handoff loads this CDN stylesheet) */}
+        {/* Korean glyphs — Pretendard (CDN, falls back from Hanken Grotesk) */}
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"
@@ -39,7 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <IconSprite />
-        {children}
+        <Shell>{children}</Shell>
+        <BottomNav />
+        <Toaster />
       </body>
     </html>
   );

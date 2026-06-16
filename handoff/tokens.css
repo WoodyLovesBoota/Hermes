@@ -1,68 +1,70 @@
 /* =========================================================================
    Charlos · Hermes Agent — Design Tokens
-   Headspace-inspired warm, friendly, calming personal-assistant system.
-   Frontend handoff: consume these CSS custom properties directly.
+   CALM / SOFT system (2026). Same friendly concept — bordered cards, mascot,
+   colored skill dashboards — but dialed WAY down: muted harmonious accents,
+   warm neutrals, hairline borders, soft low-alpha elevation, lighter type.
+   60-30-10 colour: neutral surface dominates, soft tint supports,
+   one muted accent points. Accessible contrast held throughout.
    ========================================================================= */
 
 /* ---- Fonts -------------------------------------------------------------- */
-/* Latin headings: Poppins (rounded geometric) · Body: Nunito
-   Korean glyphs fall back to Pretendard automatically (loaded in <head>).  */
+/* Latin: Hanken Grotesk. Korean glyphs fall back to Pretendard (loaded in <head>). */
 
 :root {
-  /* ===== Neutrals — warm cream, never pure white/black ==================== */
-  --bg:            #FBF6EE;  /* app background, warm cream            */
-  --bg-sunk:       #F4EDE1;  /* sidebar / sunken rails                */
-  --surface:       #FFFFFF;  /* primary card surface                  */
-  --surface-warm:  #FFFBF4;  /* tinted card surface                   */
-  --surface-2:     #FAF4EA;  /* nested / secondary surface            */
-  --border:        #EFE7D9;  /* hairline                              */
-  --border-strong: #E4D9C6;  /* stronger divider                      */
+  /* ===== Neutrals — warm off-white base ================================= */
+  --bg:            #F6F5F1;  /* page / screen background, warm off-white     */
+  --bg-sunk:       #EEEDE7;  /* sunken rails                                 */
+  --surface:       #FFFFFF;  /* primary card surface                        */
+  --surface-warm:  #FFFFFF;
+  --surface-2:     #F6F5F1;  /* nested / secondary surface                  */
+  --border:        #E7E3DA;  /* hairline warm border (default)             */
+  --border-strong: #D7D2C7;  /* slightly stronger divider                  */
 
-  /* ===== Ink ============================================================= */
-  --ink:    #2E2A22;  /* primary text — warm near-black               */
-  --ink-2:  #6E665A;  /* secondary text                              */
-  --ink-3:  #A39A8A;  /* tertiary / placeholder                      */
-  --ink-on-color: #FFFFFF;
+  /* ===== Ink — warm near-black, never pure #000 ======================== */
+  --ink:    #232019;  /* primary text                                      */
+  --ink-2:  #6C665C;  /* secondary muted text                              */
+  --ink-3:  #9A9388;  /* tertiary / placeholder                            */
+  --ink-on-color: #232019;
 
-  /* ===== Brand — Charlos coral-orange (signature / primary action) ====== */
-  --brand:        #FF8A3D;
-  --brand-strong: #F2682A;
-  --brand-soft:   #FFEAD7;
-  --brand-tint:   #FFF3E8;
-  --brand-ink:    #B14D1B;
+  /* ===== Brand — muted dusty rose (signature / primary action) ========= */
+  --brand:        oklch(0.83 0.062 350);   /* soft rose, full-bleed-safe   */
+  --brand-strong: oklch(0.66 0.12 350);    /* clearer rose — focus/emphasis */
+  --brand-soft:   oklch(0.93 0.030 350);
+  --brand-tint:   oklch(0.967 0.016 350);
+  --brand-ink:    oklch(0.50 0.105 350);
 
-  /* ===== Skill accents — one signature hue per skill ===================== */
-  /* Restaurants — coral */
-  --coral:      #F4715A;
-  --coral-soft: #FCE3DC;
-  --coral-tint: #FEF0EC;
-  --coral-ink:  #C0432E;
-  /* Places — soft blue */
-  --blue:       #3D7BD9;
-  --blue-soft:  #DEEAFB;
-  --blue-tint:  #EFF5FD;
-  --blue-ink:   #2B57A1;
+  /* ===== Skill accents — all share ~L0.82 C0.06 (harmonious, calm) ===== */
+  /* Restaurants — soft terracotta */
+  --coral:      oklch(0.79 0.072 42);
+  --coral-soft: oklch(0.93 0.032 42);
+  --coral-tint: oklch(0.966 0.018 42);
+  --coral-ink:  oklch(0.52 0.110 42);
+  /* Places — dusty blue */
+  --blue:       oklch(0.82 0.055 252);
+  --blue-soft:  oklch(0.93 0.028 252);
+  --blue-tint:  oklch(0.966 0.016 252);
+  --blue-ink:   oklch(0.50 0.095 252);
   /* Diet — sage green */
-  --green:      #46B083;
-  --green-soft: #D8F1E6;
-  --green-tint: #EBF8F2;
-  --green-ink:  #2A7A58;
-  /* Groceries — sunshine yellow / amber */
-  --amber:      #F4A92E;
-  --yellow:     #FFC94B;
-  --amber-soft: #FCEAC6;
-  --amber-tint: #FDF4E1;
-  --amber-ink:  #A9741A;
-  /* Mail — grape purple */
-  --grape:      #7C6BE0;
-  --grape-soft: #E7E3FA;
-  --grape-tint: #F2EFFC;
-  --grape-ink:  #54469F;
-  /* Fridge — fresh teal */
-  --teal:       #16B5AC;
-  --teal-soft:  #CFF1EE;
-  --teal-tint:  #E8F8F6;
-  --teal-ink:   #0C7A72;
+  --green:      oklch(0.82 0.058 158);
+  --green-soft: oklch(0.93 0.030 158);
+  --green-tint: oklch(0.966 0.018 158);
+  --green-ink:  oklch(0.48 0.090 158);
+  /* Groceries — muted amber / gold */
+  --amber:      oklch(0.85 0.075 92);
+  --yellow:     oklch(0.88 0.085 98);          /* signature soft gold       */
+  --amber-soft: oklch(0.94 0.040 92);
+  --amber-tint: oklch(0.968 0.022 92);
+  --amber-ink:  oklch(0.52 0.085 80);
+  /* Mail — soft lavender */
+  --grape:      oklch(0.81 0.058 300);
+  --grape-soft: oklch(0.93 0.030 300);
+  --grape-tint: oklch(0.966 0.018 300);
+  --grape-ink:  oklch(0.51 0.105 300);
+  /* Fridge — soft teal */
+  --teal:       oklch(0.83 0.052 192);
+  --teal-soft:  oklch(0.93 0.028 192);
+  --teal-tint:  oklch(0.966 0.016 192);
+  --teal-ink:   oklch(0.49 0.080 192);
 
   /* ===== Semantic tag colors ============================================= */
   --tag-important: var(--coral);
@@ -70,53 +72,54 @@
   --tag-read:      var(--ink-3);
   --tag-done:      var(--green);
   --tag-upcoming:  var(--blue);
-  --gold:          #E5A92B;     /* Charlos PICK */
-  --gold-soft:     #FBEDC9;
-  --gold-ink:      #9A6E12;
+  --gold:          oklch(0.88 0.085 95);     /* Charlos PICK — soft gold    */
+  --gold-soft:     oklch(0.94 0.040 95);
+  --gold-ink:      oklch(0.52 0.085 80);
 
   /* ===== Typography ===================================================== */
-  --font-head: 'Poppins', 'Pretendard', system-ui, sans-serif;
-  --font-body: 'Nunito', 'Pretendard', system-ui, sans-serif;
+  --font-head: 'Hanken Grotesk', 'Pretendard', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', 'Pretendard', system-ui, sans-serif;
 
-  --fs-display: 40px;  --lh-display: 1.12;
-  --fs-h1:      30px;  --lh-h1:      1.18;
-  --fs-h2:      23px;  --lh-h2:      1.24;
-  --fs-h3:      18px;  --lh-h3:      1.34;
-  --fs-title:   16px;  --lh-title:   1.4;
+  --fs-display: 40px;  --lh-display: 1.06;
+  --fs-h1:      30px;  --lh-h1:      1.12;
+  --fs-h2:      22px;  --lh-h2:      1.2;
+  --fs-h3:      18px;  --lh-h3:      1.3;
+  --fs-title:   16px;  --lh-title:   1.38;
   --fs-body:    15px;  --lh-body:    1.55;
-  --fs-sm:      13px;  --lh-sm:      1.5;
-  --fs-xs:      12px;  --lh-xs:      1.45;
+  --fs-sm:      13px;  --lh-sm:      1.48;
+  --fs-xs:      12px;  --lh-xs:      1.4;
 
-  --fw-reg: 400;
-  --fw-med: 600;
+  --fw-reg:  400;
+  --fw-med:  500;
   --fw-bold: 700;
-  --fw-head: 600;   /* Poppins semibold reads as the Headspace heading weight */
-  --fw-black: 700;
+  --fw-head: 700;   /* headings carry hierarchy with size, not just weight  */
+  --fw-black: 800;
 
   /* ===== Spacing scale (4px base) ======================================= */
   --s-1: 4px;   --s-2: 8px;   --s-3: 12px;  --s-4: 16px;
   --s-5: 20px;  --s-6: 24px;  --s-7: 32px;  --s-8: 40px;
   --s-9: 48px;  --s-10: 64px; --s-11: 80px;
 
-  /* ===== Radius — generous, pill-forward ================================ */
-  --r-sm:    12px;
-  --r-input: 16px;
-  --r-card:  24px;
-  --r-card-lg: 28px;
+  /* ===== Radius — soft, friendly ====================================== */
+  --r-sm:    8px;
+  --r-input: 14px;
+  --r-card:  16px;
+  --r-card-lg: 20px;
   --r-pill:  999px;
 
-  /* ===== Shadow — soft, low opacity, large blur ======================== */
-  --sh-sm: 0 1px 2px rgba(58,44,26,.04), 0 2px 8px rgba(58,44,26,.05);
-  --sh-md: 0 4px 12px rgba(58,44,26,.05), 0 14px 30px rgba(58,44,26,.07);
-  --sh-lg: 0 10px 26px rgba(58,44,26,.07), 0 28px 56px rgba(58,44,26,.10);
-  --sh-brand: 0 8px 20px rgba(242,104,42,.30);
+  /* ===== Shadow — soft, diffuse, warm low-alpha (gentle elevation) ===== */
+  --sh-color: 38 33 26;
+  --sh-sm:   0 1px 2px rgb(var(--sh-color) / .05), 0 2px 6px rgb(var(--sh-color) / .05);
+  --sh-md:   0 2px 4px rgb(var(--sh-color) / .05), 0 6px 16px rgb(var(--sh-color) / .06);
+  --sh-lg:   0 6px 14px rgb(var(--sh-color) / .07), 0 16px 36px rgb(var(--sh-color) / .08);
+  --sh-brand: 0 4px 14px rgb(var(--sh-color) / .08);
   --sh-inset: inset 0 0 0 1px var(--border);
 
   /* ===== Motion ========================================================= */
   --ease: cubic-bezier(.22,.61,.36,1);
   --dur-fast: 140ms;
-  --dur: 240ms;
-  --dur-slow: 420ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
 
   /* ===== Layout ========================================================= */
   --sidebar-w: 264px;

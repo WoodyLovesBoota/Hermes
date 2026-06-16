@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { AppScreen } from '@/components/AppScreen/AppScreen';
-import { Container } from '@/components/Container/Container';
+import { AppScreen, RouteBody, Board, SpanAll } from '@/components/AppScreen/AppScreen';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { SkillScene } from '@/components/SkillScene/SkillScene';
 import { Display } from '@/components/Display/Display';
@@ -11,7 +10,6 @@ import { PlaceCard } from '@/components/PlaceCard/PlaceCard';
 import { Tag, type TagVariant } from '@/components/Tag/Tag';
 import { Icon } from '@/components/Icon/Icon';
 import { CharlosFace } from '@/components/CharlosFace/CharlosFace';
-import { BottomNav } from '@/components/BottomNav/BottomNav';
 import styles from './RestaurantsScreen.module.scss';
 
 type Category = '한식' | '양식' | '일식' | '카페';
@@ -89,20 +87,20 @@ export function RestaurantsScreen() {
   const list = RESTAURANTS.filter(FILTERS[active].match);
 
   return (
-    <AppScreen screenBackground="var(--bg)">
-      <SkillHeader gradient="var(--grad-restaurants)" title="맛집 · 12곳" rightIcon="search" rightLabel="검색">
+    <AppScreen accent="coral">
+      <SkillHeader title="맛집 · 12곳" rightIcon="search" rightLabel="검색">
         <SkillScene emojiLarge="🍜" emojiSmall="🍲" />
-        <Display className={styles.display}>어디서 먹을까요?</Display>
+        <Display>어디서 먹을까요?</Display>
       </SkillHeader>
 
-      <Container width={1080} className={styles.body}>
-        <div className={styles.chipsWrap}>
-          <FilterChips items={FILTERS.map((f) => f.label)} value={active} onChange={setActive} />
-        </div>
+      <RouteBody>
+        <Board>
+          <SpanAll className={styles.chipsWrap}>
+            <FilterChips items={FILTERS.map((f) => f.label)} value={active} onChange={setActive} />
+          </SpanAll>
 
-        {list.length > 0 ? (
-          <div className={styles.cards}>
-            {list.map((r) => (
+          {list.length > 0 ? (
+            list.map((r) => (
               <PlaceCard
                 key={r.name}
                 photo={{
@@ -131,17 +129,15 @@ export function RestaurantsScreen() {
                 footerLeft={<Tag variant="neutral">{r.price}</Tag>}
                 mapsQuery={r.name}
               />
-            ))}
-          </div>
-        ) : (
-          <div className={styles.empty}>
-            <CharlosFace variant="simple" size={72} />
-            <p>이 카테고리엔 아직 추천이 없어요 🫒</p>
-          </div>
-        )}
-      </Container>
-
-      <BottomNav active="grid" />
+            ))
+          ) : (
+            <SpanAll className={styles.empty}>
+              <CharlosFace variant="simple" size={72} />
+              <p>이 카테고리엔 아직 추천이 없어요 🫒</p>
+            </SpanAll>
+          )}
+        </Board>
+      </RouteBody>
     </AppScreen>
   );
 }

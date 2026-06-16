@@ -1,64 +1,49 @@
+@use '@/styles/mixins' as *;
+
 .statStrip {
   display: flex;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 4px;
 }
 
 .statMini {
   flex: 1;
-  background: rgba(255, 255, 255, .16);
-  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 12px 8px;
   text-align: center;
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
 }
 
 .n {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 22px;
   line-height: 1;
+  color: var(--ink);
 }
 
 .l {
   font-size: 11px;
-  opacity: .9;
+  color: var(--ink-2);
   margin-top: 4px;
   font-weight: 700;
 }
 
 .hot {
-  background: #fff;
-  color: var(--grape-ink);
-}
+  background: var(--brand);
 
-/* ---- Body + grid ------------------------------------------------------ */
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 18px;
-  padding-bottom: var(--nav-clear);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 14px;
-  align-items: start;
+  .n, .l { color: #000; }
 }
 
 /* ---- Mail cards ------------------------------------------------------- */
 .mcard {
   background: var(--surface);
-  border-radius: 22px;
-  padding: 16px;
-  box-shadow: var(--sh-sm);
-  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--sh-md);
-  }
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  @include press;
 }
 
 .mtop {
@@ -70,11 +55,12 @@
 .mav {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
   display: grid;
   place-items: center;
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 16px;
   flex: none;
   background: var(--av-bg);
@@ -87,7 +73,7 @@
 
 .msender {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 15px;
   white-space: nowrap;
 }
@@ -113,16 +99,18 @@
   gap: 9px;
   margin-top: 11px;
   background: var(--grape-tint);
-  border-radius: 7px 15px 15px 15px;
+  border: 1px solid var(--border);
+  border-radius: 4px 14px 14px 14px;
   padding: 11px 13px;
   font-size: 13px;
+  font-weight: 600;
   color: var(--grape-ink);
   line-height: 1.45;
 
   mark {
-    background: color-mix(in srgb, var(--grape) 24%, transparent);
+    background: color-mix(in srgb, var(--grape) 32%, transparent);
     color: var(--grape-ink);
-    font-weight: 800;
+    font-weight: 700;
     padding: 0 4px;
     border-radius: 5px;
   }

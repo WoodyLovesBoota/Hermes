@@ -1,8 +1,7 @@
 'use client';
 
-import { Fragment, useEffect, useState } from 'react';
-import { AppScreen } from '@/components/AppScreen/AppScreen';
-import { Container } from '@/components/Container/Container';
+import { useEffect, useRef, useState } from 'react';
+import { AppScreen, RouteBody, Board, SpanAll } from '@/components/AppScreen/AppScreen';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { Cloud } from '@/components/Cloud/Cloud';
 import { Icon } from '@/components/Icon/Icon';
@@ -11,8 +10,8 @@ import { CharlosFace } from '@/components/CharlosFace/CharlosFace';
 import { ListRow } from '@/components/ListRow/ListRow';
 import { Tag } from '@/components/Tag/Tag';
 import type { TagVariant } from '@/components/Tag/Tag';
-import { BottomNav } from '@/components/BottomNav/BottomNav';
 import { cx } from '@/lib/cx';
+import { toast } from '@/lib/toast';
 import { getBriefing } from '@/lib/hermes/briefing';
 import type { Briefing, BriefingRecord, BriefTone } from '@/lib/hermes/types';
 import styles from './BriefingScreen.module.scss';
@@ -78,6 +77,7 @@ function BriefingBody({ data }: { data: Briefing }) {
   return (
     <>
       {/* ===== 날씨 ===== */}
+      <SpanAll className={styles.briefBlock}>
       <Sec icon="weather" tone="coral" title="오늘 날씨" more={`${weather.region} · 종일`} />
       <div className={styles.wxCard}>
         <Cloud className={styles.w1} />
@@ -130,9 +130,11 @@ function BriefingBody({ data }: { data: Briefing }) {
           </div>
         </div>
       </div>
+      </SpanAll>
 
       {/* ===== 오늘 일정 ===== */}
-      <Sec icon="calendar" tone="blue" title="오늘 일정" more={`${schedule.length}개`} className={styles.secTight} />
+      <div className={styles.briefBlock}>
+      <Sec icon="calendar" tone="blue" title="오늘 일정" more={`${schedule.length}개`} />
       {schedule.length > 0 ? (
         <div className={styles.rowList}>
           {schedule.map((s) => (
@@ -155,9 +157,11 @@ function BriefingBody({ data }: { data: Briefing }) {
           </div>
         </div>
       )}
+      </div>
 
       {/* ===== 단백질 현황 ===== */}
-      <Sec icon="protein" tone="green" title="단백질 현황" more={`오늘 목표 ${protein.goal}g`} className={styles.secTight} />
+      <div className={styles.briefBlock}>
+      <Sec icon="protein" tone="green" title="단백질 현황" more={`오늘 목표 ${protein.goal}g`} />
       <div className={styles.proCard}>
         <div className={styles.proTop}>
           <div className={styles.proNow}>
@@ -182,14 +186,15 @@ function BriefingBody({ data }: { data: Briefing }) {
           <div className={styles.proSayTxt}>{protein.coaching}</div>
         </div>
       </div>
+      </div>
 
       {/* ===== 환율 ===== */}
+      <div className={styles.briefBlock}>
       <Sec
         icon="report"
         tone="amber"
         title="환율"
         more={`${fx.base === 'KRW' ? '원화' : fx.base} 기준 · ${fx.updatedAt ? localTime(fx.updatedAt) : '갱신 정보 없음'}`}
-        className={styles.secTight}
       />
       <div className={styles.fxList}>
         {fx.rates.map((f) => (
@@ -212,28 +217,33 @@ function BriefingBody({ data }: { data: Briefing }) {
           </div>
         ))}
       </div>
+      </div>
 
       {/* ===== 뉴스 ===== */}
-      <Sec icon="newspaper" tone="grape" title="오늘의 뉴스" more={`${newsTotal}개`} className={styles.secNews} />
-      {news.map((g) => (
-        <Fragment key={g.label}>
-          <div className={styles.regH}>
-            <Tag variant={NEWS_TAG[g.tone]}>{g.label}</Tag>
-            <span className={styles.line} />
-          </div>
-          <div className={styles.newsList}>
-            {g.items.map((n, i) => (
-              <a key={n.url} href={n.url} target="_blank" rel="noreferrer" className={styles.ncard}>
-                <div className={cx(styles.nrank, RANK_CLASS[g.tone])}>{i + 1}</div>
-                <div className={styles.nhead}>
-                  {n.headline}
-                  <Icon name="external" size={14} color="var(--ink-3)" className={styles.nheadIco} />
-                </div>
-              </a>
-            ))}
-          </div>
-        </Fragment>
-      ))}
+      <SpanAll className={styles.briefBlock}>
+        <Sec icon="newspaper" tone="grape" title="오늘의 뉴스" more={`${newsTotal}개`} />
+        <div className={styles.newsRegions}>
+          {news.map((g) => (
+            <div key={g.label} className={styles.newsCol}>
+              <div className={styles.regH}>
+                <Tag variant={NEWS_TAG[g.tone]}>{g.label}</Tag>
+                <span className={styles.line} />
+              </div>
+              <div className={styles.newsList}>
+                {g.items.map((n, i) => (
+                  <a key={n.url} href={n.url} target="_blank" rel="noreferrer" className={styles.ncard}>
+                    <div className={cx(styles.nrank, RANK_CLASS[g.tone])}>{i + 1}</div>
+                    <div className={styles.nhead}>
+                      {n.headline}
+                      <Icon name="external" size={14} color="var(--ink-3)" className={styles.nheadIco} />
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </SpanAll>
     </>
   );
 }
@@ -244,14 +254,16 @@ export function BriefingScreen() {
   const [status, setStatus] = useState<Status>('loading');
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const hasData = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
-    setStatus('loading');
+    if (!hasData.current) setStatus('loading'); // keep stale data visible during a refresh
     setError(null);
     getBriefing(controller.signal)
       .then((b) => {
         setData(b);
+        hasData.current = true;
         setStatus('ready');
       })
       .catch((err: unknown) => {
@@ -262,9 +274,14 @@ export function BriefingScreen() {
     return () => controller.abort();
   }, [reloadKey]);
 
+  function refresh() {
+    toast('브리핑을 **새로고침**했어요 ☀️');
+    setReloadKey((k) => k + 1);
+  }
+
   return (
-    <AppScreen screenBackground="var(--bg)">
-      <SkillHeader gradient="var(--grad-briefing)" title="오늘 브리핑" rightIcon="refresh" rightLabel="새로고침" backHref="/home" paddingBottom={22} width={720}>
+    <AppScreen accent="brand">
+      <SkillHeader title="오늘 브리핑" rightIcon="refresh" rightLabel="새로고침" onRight={refresh} backHref="/home">
         <div className={styles.headInner}>
           <Cloud className={styles.hc1} />
           <Cloud className={styles.hc2} />
@@ -282,22 +299,26 @@ export function BriefingScreen() {
         </div>
       </SkillHeader>
 
-      <Container width={720} className={styles.body}>
-        {status === 'loading' && <p className={styles.state}>하루 요약을 불러오는 중… ☁️</p>}
+      <RouteBody>
+        <Board cols={2}>
+          {status === 'loading' && (
+            <SpanAll className={styles.state}>
+              <p>하루 요약을 불러오는 중… ☁️</p>
+            </SpanAll>
+          )}
 
-        {status === 'error' && (
-          <div className={styles.state}>
-            <p>{error}</p>
-            <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
-              다시 시도
-            </button>
-          </div>
-        )}
+          {status === 'error' && (
+            <SpanAll className={styles.state}>
+              <p>{error}</p>
+              <button type="button" className={styles.retry} onClick={() => setReloadKey((k) => k + 1)}>
+                다시 시도
+              </button>
+            </SpanAll>
+          )}
 
-        {status === 'ready' && data && <BriefingBody data={data} />}
-      </Container>
-
-      <BottomNav active="home" />
+          {status === 'ready' && data && <BriefingBody data={data} />}
+        </Board>
+      </RouteBody>
     </AppScreen>
   );
 }

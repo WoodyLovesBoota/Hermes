@@ -1,12 +1,22 @@
 // =========================================================================
 // Charlos · Hermes Agent — SCSS compile-time tokens
 //
-// The full design palette (colors, spacing, radius, shadow, type) lives as
-// CSS custom properties in src/app/globals.scss and is consumed in modules
-// via var(--token). This partial holds the values SCSS needs at compile time
-// — currently the responsive breakpoints from the handoff (<900px mobile,
-// <760px narrow). Import with `@use '@/styles/tokens' as *;`.
+// The full design palette (colors, spacing, radius, shadow, type, motion)
+// lives as CSS custom properties in src/app/globals.scss and is consumed in
+// modules via var(--token). This partial holds the values SCSS needs at
+// compile time — the responsive breakpoints. Import with
+// `@use '@/styles/tokens' as *;`.
+//
+// Responsive system (mobile-first, scale UP):
+//   sm ≥ 640px   large phone / small tablet
+//   md ≥ 1024px  tablet landscape / desktop (sidebar appears here)
+//   lg ≥ 1280px  wide desktop (third column for dense boards)
 // =========================================================================
 
-$bp-mobile: 900px; // handoff: desktop ≥900, mobile <900
-$bp-narrow: 760px; // handoff design-system / gallery narrow break
+$bp-sm: 640px;
+$bp-md: 1024px;
+$bp-lg: 1280px;
+
+// Legacy aliases (older modules referenced these phone-mockup breaks).
+$bp-mobile: 1024px;
+$bp-narrow: 640px;

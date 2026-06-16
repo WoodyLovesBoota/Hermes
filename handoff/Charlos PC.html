@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Charlos · 차를로스 (PC)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="app-screens.css">
+<link rel="stylesheet" href="app-shell.css">
+<style>
+  /* ---- composition glue specific to this single-page app -------------- */
+  .group-block { display: flex; flex-direction: column; gap: 10px; }
+  .brief-block { display: flex; flex-direction: column; gap: 12px; }
+  .news-regions { display: flex; flex-direction: column; gap: 16px; }
+  .news-col { display: flex; flex-direction: column; gap: 10px; }
+  @media (min-width: 1024px) {
+    .news-regions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .brief-block.span-2 { grid-column: span 2; }
+  }
+  .view-switch { display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 12px; padding: 11px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    font-family: var(--font-head); font-weight: 700; font-size: 13px;
+    box-shadow: var(--sh-sm); transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+  .view-switch .ico { width: 18px; height: 18px; }
+  .view-switch:hover { color: var(--ink); border-color: var(--border-strong); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR (desktop) ===================== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="mark">C</div>
+      <div>
+        <div class="wm">Charlos</div>
+        <div class="sub">차를로스 · Hermes Agent</div>
+      </div>
+    </div>
+
+    <nav class="nav-group">
+      <div class="nav-item" data-go="home"><svg class="ico"><use href="#ic-home"></use></svg>홈</div>
+      <div class="nav-item" data-go="chat"><svg class="ico"><use href="#ic-chat"></use></svg>채팅<span class="nav-count">1</span></div>
+      <div class="nav-item" data-go="skills"><svg class="ico"><use href="#ic-grid"></use></svg>스킬<span class="nav-count">4</span></div>
+      <div class="nav-item" data-go="briefing"><svg class="ico"><use href="#ic-report"></use></svg>오늘 브리핑</div>
+    </nav>
+
+    <div class="nav-group">
+      <div class="nav-label">내 스킬</div>
+      <div class="nav-item" data-go="places" data-accent="blue"><span class="nav-dot" style="background:var(--blue)"></span>가볼 곳<span class="nav-count">7</span></div>
+      <div class="nav-item" data-go="diet" data-accent="green"><span class="nav-dot" style="background:var(--green)"></span>식단 관리<span class="nav-count">68%</span></div>
+      <div class="nav-item" data-go="groceries" data-accent="amber"><span class="nav-dot" style="background:var(--yellow)"></span>장바구니<span class="nav-count">9</span></div>
+      <div class="nav-item" data-go="fridge" data-accent="teal"><span class="nav-dot" style="background:var(--teal)"></span>냉장고<span class="nav-count">23</span></div>
+    </div>
+
+    <div class="sidebar-foot">
+      <a class="view-switch" href="Charlos Mobile.html"><svg class="ico"><use href="#ic-grid"></use></svg>모바일로 보기</a>
+      <div class="sidebar-card">
+        <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+        <div>
+          <div class="sc-t">● 온라인</div>
+          <div class="sc-s">Mac mini · 차를로스</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="app-main">
+    <div class="viewport">
+
+      <!-- ====================================================== HOME -->
+      <section class="route" id="route-home" data-accent="brand" data-screen-label="Home">
+        <div class="statusbar on-color"><span>9:41</span><span class="sb-dots"><span></span><svg class="ico" style="width:18px;height:14px" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9a10 10 0 0 1 20 0"/></svg><i></i></span></div>
+        <div class="hero accent">
+          <div class="topbar">
+            <div class="kicker">토요일 · 6월 7일</div>
+            <div style="margin-left:auto;display:flex;gap:10px">
+              <button class="icon-btn ghost"><svg class="ico"><use href="#ic-bell"></use></svg></button>
+              <button class="icon-btn ghost"><svg class="ico"><use href="#ic-user"></use></svg></button>
+            </div>
+          </div>
+          <div class="hero-content">
+            <div class="scene home-scene">
+              <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+              <div class="dot-deco d1"></div><div class="dot-deco d2"></div>
+              <svg class="charlos-face" width="168" height="168" viewBox="0 0 168 168" aria-label="Charlos">
+                <path d="M84 30 q0 -12 11 -17" stroke="#3f8f44" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M95 11 q12 -3 16 4 q-9 7 -16 -4 Z" fill="#7BC95E"/>
+                <ellipse cx="84" cy="92" rx="58" ry="60" fill="#7BC95E"/>
+                <ellipse cx="84" cy="92" rx="58" ry="60" fill="none" stroke="#5fae46" stroke-width="3"/>
+                <ellipse cx="62" cy="66" rx="17" ry="12" fill="#fff" opacity=".22"/>
+                <path d="M55 88 q10 13 20 0" stroke="#2f5e2c" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+                <path d="M93 88 q10 13 20 0" stroke="#2f5e2c" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+                <circle cx="53" cy="108" r="8" fill="#FF8A5B" opacity=".45"/>
+                <circle cx="115" cy="108" r="8" fill="#FF8A5B" opacity=".45"/>
+                <path d="M66 110 q18 18 36 0" stroke="#2f5e2c" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="display display-xl">좋은 아침이에요,<br>찰리님 ☀️</div>
+              <div class="lede" style="margin-top:12px">오늘 일정 3개 · 확인할 메일 3통.<br>어제보다 2도 따뜻해요.</div>
+            </div>
+            <button class="m-btn m-btn-light m-btn-full" data-go="briefing"><svg class="ico"><use href="#ic-play"></use></svg>오늘 브리핑 보기</button>
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="board">
+            <div class="sheet-h span-all"><span class="t">바로가기</span><span class="more" data-go="skills" style="cursor:pointer">전체 스킬</span></div>
+            <div class="home-shortcuts span-all">
+              <button class="m-tile link t-blue" data-go="places"><span class="t-emoji">🌿</span><span class="t-name">가볼 곳</span><span class="t-sub">주말 나들이 3곳</span></button>
+              <button class="m-tile link t-green" data-go="diet"><span class="t-emoji">🥗</span><span class="t-name">오늘 식단</span><span class="t-sub">1,420 / 2,100 kcal</span></button>
+              <button class="m-tile link t-amber" data-go="groceries"><span class="t-emoji">🧺</span><span class="t-name">장바구니</span><span class="t-sub">이번 주 장 볼 거</span></button>
+              <button class="m-tile link t-teal" data-go="fridge"><span class="t-emoji">🧊</span><span class="t-name">냉장고</span><span class="t-sub">곧 먹어야 할 것 3개</span></button>
+            </div>
+
+            <div class="sheet-h span-all"><span class="t">오늘 일정</span><span class="more">3개</span></div>
+            <div class="lrow"><div class="lead" style="background:var(--brand-soft)">🗓️</div><div class="lbody"><div class="ltitle">성수 점심 미팅</div><div class="lsub">12:30 · 서울숲 보울샐러드</div></div><div class="lmeta"><span class="tag tag-amber">곧</span></div></div>
+            <div class="lrow"><div class="lead" style="background:var(--grape-soft)">🧘</div><div class="lbody"><div class="ltitle">요가 클래스</div><div class="lsub">19:00 · 성수 필라테스</div></div></div>
+
+            <div class="say-row span-all">
+              <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+              <div class="say">날씨 좋아요! 저녁 요가 전에 <strong>서울숲 산책</strong> 어때요? 미팅 장소 바로 옆이에요 🙂</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== CHAT -->
+      <section class="route" id="route-chat" data-screen-label="Chat">
+        <div class="statusbar on-light"><span>9:41</span><span class="sb-dots"><span></span><i></i></span></div>
+        <div class="hero">
+          <div class="topbar chat-head">
+            <button class="icon-btn backbtn" style="background:#fff" data-go="home" data-dir="back"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+            <div class="av"><svg viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg></div>
+            <div><div class="h-title">차를로스</div><div class="chat-presence">● 온라인 · Mac mini</div></div>
+            <button class="icon-btn" style="background:#fff;margin-left:auto"><svg class="ico"><use href="#ic-plus"></use></svg></button>
+          </div>
+        </div>
+
+        <div class="thread" id="chat-thread">
+          <div class="msg bot">
+            <div class="av-sm"><svg viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="bubble bot">좋은 아침이에요 ☀️ 오늘 뭐부터 도와드릴까요?</div>
+          </div>
+          <div class="msg user"><div class="bubble me">오후에 성수에서 점심 미팅 있는데, 근처 맛집 추천해줘. 칼로리도 너무 높지 않게!</div></div>
+          <div class="msg bot">
+            <div class="av-sm"><svg viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg></div>
+            <div style="display:flex;flex-direction:column;gap:9px;width:100%">
+              <div class="bubble bot">성수역 도보 10분 안쪽으로 3곳 골라봤어요 👇</div>
+              <div class="m-tile t-coral result">
+                <div style="display:flex;align-items:center"><span class="t-name">성수 점심 맛집</span><span class="tag tag-gold" style="margin-left:auto"><svg class="ico" style="width:11px;height:11px"><use href="#ic-star"></use></svg>PICK 포함</span></div>
+                <div style="margin-top:10px">
+                  <div class="r-row"><span class="r-emoji">🍲</span><div style="flex:1"><div class="r-name">소문난성수감자탕</div><div class="r-sub">한식 · ★ 4.6 · 도보 4분</div></div></div>
+                  <div class="r-row"><span class="r-emoji">🥗</span><div style="flex:1"><div class="r-name">서울숲 보울샐러드</div><div class="r-sub">샐러드 · ★ 4.4 · ~480kcal</div></div></div>
+                  <div class="r-row"><span class="r-emoji">🍜</span><div style="flex:1"><div class="r-name">성수동 우동가게</div><div class="r-sub">일식 · ★ 4.5 · 도보 8분</div></div></div>
+                </div>
+              </div>
+              <div class="bubble bot"><strong style="color:var(--coral-ink)">보울샐러드</strong>가 칼로리 부담 적고 동선에도 딱이에요 🙂</div>
+            </div>
+          </div>
+          <div class="msg user"><div class="bubble me">좋아, 보울샐러드로 가자!</div></div>
+        </div>
+
+        <div class="composer">
+          <div class="chips" id="chat-chips">
+            <button class="chip" data-q="오늘 리포트 보여줘"><svg class="ico" style="width:16px;height:16px;color:var(--brand)"><use href="#ic-report"></use></svg>오늘 리포트</button>
+            <button class="chip" data-q="이번 주 식단 짜줘"><svg class="ico" style="width:16px;height:16px;color:var(--green)"><use href="#ic-diet"></use></svg>주간 식단</button>
+            <button class="chip" data-q="장바구니에 추가해줘"><svg class="ico" style="width:16px;height:16px;color:var(--amber)"><use href="#ic-cart"></use></svg>장바구니</button>
+          </div>
+          <div class="cbox">
+            <input id="chat-input" placeholder="차를로스에게 물어보세요…">
+            <button class="send" id="chat-send"><svg class="ico"><use href="#ic-send"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== SKILLS -->
+      <section class="route" id="route-skills" data-accent="brand" data-screen-label="Skills">
+        <div class="statusbar on-color"><span>9:41</span><span class="sb-dots"><span></span><svg class="ico" style="width:18px;height:14px" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9a10 10 0 0 1 20 0"></path></svg><i></i></span></div>
+        <div class="hero accent">
+          <div class="topbar">
+            <div class="h-title" style="color:#000">스킬</div>
+            <button class="icon-btn ghost" style="margin-left:auto"><svg class="ico"><use href="#ic-search"></use></svg></button>
+          </div>
+          <div class="hero-content">
+            <div class="skill-scene">
+              <div class="cloud c1"></div><div class="cloud c2"></div>
+              <div class="bubble-emoji be1">🌿</div>
+              <div class="bubble-emoji be2">🥗</div>
+              <div class="bubble-emoji be3">🧺</div>
+              <div class="bubble-emoji be4">🧊</div>
+            </div>
+            <div class="display">무엇을<br>도와드릴까요?</div>
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="board">
+            <div class="sheet-h span-all"><span class="t">내 스킬</span><span class="more">4개 활성화</span></div>
+
+            <div class="skcard t-blue" data-go="places">
+              <div class="sk-emoji">🌿</div>
+              <div class="sk-body"><div class="sk-name">가볼 곳</div><div class="sk-sub">주말 나들이 코스 7곳</div></div>
+              <div class="sk-meta"><span class="sk-count">7곳</span><span class="sk-go"><svg class="ico"><use href="#ic-chevron-right"></use></svg></span></div>
+            </div>
+            <div class="skcard t-green" data-go="diet">
+              <div class="sk-emoji">🥗</div>
+              <div class="sk-body"><div class="sk-name">식단 관리</div><div class="sk-sub">오늘 1,420 / 2,100 kcal</div></div>
+              <div class="sk-meta"><span class="sk-count">68%</span><span class="sk-go"><svg class="ico"><use href="#ic-chevron-right"></use></svg></span></div>
+            </div>
+            <div class="skcard t-amber" data-go="groceries">
+              <div class="sk-emoji">🧺</div>
+              <div class="sk-body"><div class="sk-name">장바구니</div><div class="sk-sub">이번 주 장 볼 거 · 자동 4건</div></div>
+              <div class="sk-meta"><span class="sk-count">9개</span><span class="sk-go"><svg class="ico"><use href="#ic-chevron-right"></use></svg></span></div>
+            </div>
+            <div class="skcard t-teal" data-go="fridge">
+              <div class="sk-emoji">🧊</div>
+              <div class="sk-body"><div class="sk-name">냉장고 <span class="live" style="color:var(--coral-ink);background:var(--coral-soft)"><span class="d"></span>D-1</span></div><div class="sk-sub">총 23개 · 곧 먹어야 할 것 3개</div></div>
+              <div class="sk-meta"><span class="sk-count">23개</span><span class="sk-go"><svg class="ico"><use href="#ic-chevron-right"></use></svg></span></div>
+            </div>
+
+            <div class="say-row span-all">
+              <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"></ellipse><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"></path><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"></path></svg>
+              <div class="say">필요한 스킬이 더 있나요? <strong>채팅으로 말</strong>해주시면 새 스킬을 추가해드릴게요 🙂</div>
+            </div>
+            <button class="m-btn m-btn-light m-btn-full span-all" data-open-skill><svg class="ico"><use href="#ic-plus"></use></svg>스킬 추가하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== PLACES -->
+      <section class="route" id="route-places" data-accent="blue" data-screen-label="Places">
+        <div class="statusbar on-color"><span>9:41</span><span class="sb-dots"><span></span><i></i></span></div>
+        <div class="hero accent">
+          <div class="topbar">
+            <button class="icon-btn ghost backbtn" data-go="skills" data-dir="back"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+            <div class="h-title" style="color:#000">가볼 곳 · 7곳</div>
+            <button class="icon-btn ghost searchbtn" style="margin-left:auto"><svg class="ico"><use href="#ic-search"></use></svg></button>
+          </div>
+          <div class="hero-content">
+            <div class="skill-scene" style="height:70px">
+              <div class="cloud c1"></div>
+              <div class="bubble-emoji be2">🌿</div>
+              <div class="bubble-emoji be1">🌅</div>
+            </div>
+            <div class="display">주말, 어디 가볼까요?</div>
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="chips-wrap span-all" style="padding:0 0 14px">
+            <div class="chip-row" data-filter-group="#places-cards">
+              <button class="chip active" data-filter="all">전체</button>
+              <button class="chip" data-filter="todo">가볼 예정</button>
+              <button class="chip" data-filter="done">다녀옴</button>
+            </div>
+          </div>
+          <div class="board" id="places-cards">
+            <article class="rcard" data-tags="todo">
+              <div class="photo-slot" style="--a:var(--green)">사진<span class="tag tag-blue status"><span class="dot"></span>가볼 예정</span><span class="mood">🌿</span></div>
+              <div><span class="tag" style="background:var(--surface-2)">식물원 · 산책</span></div>
+              <div class="rname">서울식물원</div>
+              <div class="raddr"><svg class="ico"><use href="#ic-pin"></use></svg>강서구 마곡동로 161</div>
+              <div class="rnote"><svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div>주말 오전이 한산해요. 온실은 입장권 미리 예매 추천!</div></div>
+              <div class="rfoot"><span class="tag" style="background:var(--surface-2)">반나절 코스</span><button class="maps"><svg class="ico"><use href="#ic-external"></use></svg>구글맵 열기</button></div>
+            </article>
+
+            <article class="rcard" data-tags="todo">
+              <div class="photo-slot" style="--a:var(--amber)">사진<span class="tag tag-blue status"><span class="dot"></span>가볼 예정</span><span class="mood">🌅</span></div>
+              <div><span class="tag" style="background:var(--surface-2)">전망 · 야경</span></div>
+              <div class="rname">노들섬</div>
+              <div class="raddr"><svg class="ico"><use href="#ic-pin"></use></svg>용산구 양녕로 445</div>
+              <div class="rnote"><svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div>해질녘 라이브 공연 자주 있어요. 노을 명당!</div></div>
+              <div class="rfoot"><span class="tag" style="background:var(--surface-2)">저녁 코스</span><button class="maps"><svg class="ico"><use href="#ic-external"></use></svg>구글맵 열기</button></div>
+            </article>
+
+            <article class="rcard" data-tags="done">
+              <div class="photo-slot" style="--a:var(--coral);filter:saturate(.8)">사진<span class="tag tag-green status"><svg class="ico" style="width:11px;height:11px"><use href="#ic-check"></use></svg>다녀옴</span><span class="mood">☕️</span></div>
+              <div><span class="tag" style="background:var(--surface-2)">카페거리 · 산책</span></div>
+              <div class="rname">성수 연무장길</div>
+              <div class="raddr"><svg class="ico"><use href="#ic-pin"></use></svg>성동구 연무장길 일대</div>
+              <div class="rnote"><svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div>지난주 다녀왔죠! 팝업 많아서 또 가도 새로울 거예요.</div></div>
+              <div class="rfoot"><span class="tag tag-green"><svg class="ico" style="width:12px;height:12px"><use href="#ic-check"></use></svg>5월 31일 방문</span><button class="maps"><svg class="ico"><use href="#ic-external"></use></svg>구글맵 열기</button></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== DIET -->
+      <section class="route" id="route-diet" data-accent="green" data-screen-label="Diet">
+        <div class="statusbar on-color"><span>9:41</span><span class="sb-dots"><span></span><i></i></span></div>
+        <div class="hero accent">
+          <div class="topbar">
+            <button class="icon-btn ghost backbtn" data-go="skills" data-dir="back"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+            <div class="h-title" style="color:#000">식단 관리</div>
+            <button class="icon-btn ghost searchbtn" style="margin-left:auto"><svg class="ico"><use href="#ic-plus"></use></svg></button>
+          </div>
+          <div class="hero-content">
+            <div class="display">오늘도 가볍게,<br>잘 먹고 있어요 🥗</div>
+            <div class="nutri-card">
+              <div class="ring" style="--p:68"><div class="ring-in"><div class="n">1,420</div><div class="u">/ 2,100 kcal</div></div></div>
+              <div class="macros">
+                <div class="macro"><span class="nm">단백질</span><div class="bar"><span style="width:72%"></span></div><span class="vl">86g</span></div>
+                <div class="macro"><span class="nm">탄수</span><div class="bar"><span style="width:54%"></span></div><span class="vl">142g</span></div>
+                <div class="macro"><span class="nm">지방</span><div class="bar"><span style="width:40%"></span></div><span class="vl">38g</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="board" data-cols="2">
+            <div class="sheet-h span-all"><span class="t">오늘 식단</span><span class="more">2/3 기록</span></div>
+            <div class="meal"><div class="mb">아침</div><div class="mi"><div class="mt">그릭요거트 볼 + 그래놀라</div><div class="ms">단백질 18g · 완료</div></div><div class="mc">320<small> kcal</small></div></div>
+            <div class="meal"><div class="mb">점심</div><div class="mi"><div class="mt">서울숲 보울샐러드</div><div class="ms">단백질 38g · 완료</div></div><div class="mc">480<small> kcal</small></div></div>
+            <div class="meal" style="opacity:.7"><div class="mb" style="background:var(--surface-2);color:var(--ink-3)">저녁</div><div class="mi"><div class="mt">두부김치 + 현미밥</div><div class="ms">예정 · 단백질 22g</div></div><div class="mc" style="color:var(--ink-3)">~520<small> kcal</small></div></div>
+
+            <div class="sheet-h span-all" style="margin-top:8px"><span class="t">이번 주</span><span class="more">6월 2 – 8일</span></div>
+            <div class="week-scroll span-all">
+              <div class="day"><div class="dl">목</div><div class="dm">요거트 볼<small>310</small></div><div class="dm">소바 정식<small>470</small></div><div class="dm">고구마+계란<small>390</small></div></div>
+              <div class="day"><div class="dl">금</div><div class="dm">아보카도 토스트<small>360</small></div><div class="dm">쌀국수<small>500</small></div><div class="dm">연두부 샐러드<small>360</small></div></div>
+              <div class="day today"><div class="dl">토 · 오늘</div><div class="dm">그릭요거트 볼<small>320</small></div><div class="dm">보울샐러드<small>480</small></div><div class="dm">두부김치<small>520</small></div></div>
+              <div class="day"><div class="dl">일</div><div class="dm">미정<small>—</small></div><div class="dm">외식 예정<small>—</small></div><div class="dm">미정<small>—</small></div></div>
+            </div>
+
+            <div class="say-row span-all">
+              <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+              <div class="say">단백질은 순조로워요. 저녁에 탄수만 조금 더 채우면 딱 맞아요 🙂</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== GROCERIES -->
+      <section class="route" id="route-groceries" data-accent="amber" data-screen-label="Groceries">
+        <div class="statusbar on-color"><span>9:41</span><span class="sb-dots"><span></span><i></i></span></div>
+        <div class="hero accent">
+          <div class="topbar">
+            <button class="icon-btn ghost backbtn" data-go="skills" data-dir="back"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+            <div class="h-title" style="color:#000">장바구니</div>
+            <button class="icon-btn ghost searchbtn" style="margin-left:auto"><svg class="ico"><use href="#ic-refresh"></use></svg></button>
+          </div>
+          <div class="hero-content">
+            <div class="display">이번 주 장 볼 거 🧺</div>
+            <div class="prog-card">
+              <div class="basket">🧺</div>
+              <div class="pinfo"><div class="pn" id="groceries-count">2 <small>/ 5 담음</small></div><div class="bar"><span id="groceries-bar" style="width:40%"></span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="board" data-cols="2">
+            <div class="group-block">
+              <div class="grp-h"><span class="t">🥬 신선식품</span><span class="c">2개 남음</span></div>
+              <div class="grp">
+                <div class="crow done"><div class="cb"><svg class="ico"><use href="#ic-check"></use></svg></div><span class="cn">대파 1단</span><span class="src auto">🫒 자동</span><span class="qty">1</span></div>
+                <div class="crow"><div class="cb"><svg class="ico"><use href="#ic-check"></use></svg></div><span class="cn">두부 (찌개용)</span><span class="src auto">🫒 자동</span><span class="qty">2</span></div>
+                <div class="crow"><div class="cb"><svg class="ico"><use href="#ic-check"></use></svg></div><span class="cn">애호박</span><span class="src self">직접</span><span class="qty">1</span></div>
+              </div>
+            </div>
+            <div class="group-block">
+              <div class="grp-h"><span class="t">🥚 유제품 · 기타</span><span class="c">1개 남음</span></div>
+              <div class="grp">
+                <div class="crow done"><div class="cb"><svg class="ico"><use href="#ic-check"></use></svg></div><span class="cn">그릭요거트</span><span class="src auto">🫒 자동</span><span class="qty">2</span></div>
+                <div class="crow"><div class="cb"><svg class="ico"><use href="#ic-check"></use></svg></div><span class="cn">계란 한 판</span><span class="src self">직접</span><span class="qty">1</span></div>
+              </div>
+            </div>
+
+            <div class="say-row span-all">
+              <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+              <div class="say">저녁 메뉴(두부김치) 기준으로 <strong>대파·두부</strong>를 자동으로 담아뒀어요!</div>
+            </div>
+            <div class="add span-all" data-add-bar>
+              <input placeholder="항목 추가… (예: 사과 3개)">
+              <button class="m-btn m-btn-brand" style="height:46px;padding:0 20px"><svg class="ico"><use href="#ic-plus"></use></svg>추가</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== FRIDGE -->
+      <section class="route" id="route-fridge" data-accent="teal" data-screen-label="Fridge">
+        <div class="statusbar on-color"><span>9:41</span><span class="sb-dots"><span></span><i></i></span></div>
+        <div class="hero accent">
+          <div class="topbar">
+            <button class="icon-btn ghost backbtn" data-go="skills" data-dir="back"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+            <div class="h-title" style="color:#000">냉장고</div>
+            <button class="icon-btn ghost searchbtn" style="margin-left:auto"><svg class="ico"><use href="#ic-search"></use></svg></button>
+          </div>
+          <div class="hero-content">
+            <div class="display">냉장고 안에 23개,<br>대부분 신선해요 ❄️</div>
+            <div class="zone-card">
+              <div class="zone"><div class="ze">🧊</div><div class="zn">14</div><div class="zl">냉장실</div></div>
+              <div class="zone"><div class="ze">❄️</div><div class="zn">6</div><div class="zl">냉동실</div></div>
+              <div class="zone"><div class="ze">🚪</div><div class="zn">3</div><div class="zl">문칸</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="board" data-cols="2">
+            <div class="group-block span-all">
+              <div class="grp-h"><span class="t">⏰ 곧 먹어야 해요</span><span class="c">3개</span></div>
+              <div class="grp urgent">
+                <div class="frow"><div class="fe">🥬</div><div class="fi"><div class="fn">대파 1단</div><div class="fs"><span class="qty">반 단</span> · 냉장실 · 5일 전 구매</div></div><span class="fr warn">D-1</span></div>
+                <div class="frow"><div class="fe">🥛</div><div class="fi"><div class="fn">서울우유 1L</div><div class="fs"><span class="qty">1개</span> · 문칸 · 개봉함</div></div><span class="fr warn">D-2</span></div>
+                <div class="frow"><div class="fe">🥚</div><div class="fi"><div class="fn">계란</div><div class="fs"><span class="qty">4알</span> · 냉장실</div></div><span class="fr warn">D-3</span></div>
+              </div>
+            </div>
+            <div class="group-block">
+              <div class="grp-h"><span class="t">🥦 채소 · 과일</span><span class="c">7개</span></div>
+              <div class="grp">
+                <div class="frow"><div class="fe">🍲</div><div class="fi"><div class="fn">두부 (찌개용)</div><div class="fs"><span class="qty">2모</span> · 냉장실</div></div><span class="fr fresh">신선</span></div>
+                <div class="frow"><div class="fe">🥒</div><div class="fi"><div class="fn">애호박</div><div class="fs"><span class="qty">1개</span> · 냉장실</div></div><span class="fr fresh">신선</span></div>
+                <div class="frow"><div class="fe">🍎</div><div class="fi"><div class="fn">사과</div><div class="fs"><span class="qty">5개</span> · 냉장실</div></div><span class="fr ok">넉넉</span></div>
+                <div class="frow"><div class="fe">🥑</div><div class="fi"><div class="fn">아보카도</div><div class="fs"><span class="qty">2개</span> · 문칸 · 후숙 중</div></div><span class="fr fresh">신선</span></div>
+              </div>
+            </div>
+            <div class="group-block">
+              <div class="grp-h"><span class="t">🍖 고기 · 냉동</span><span class="c">5개</span></div>
+              <div class="grp">
+                <div class="frow"><div class="fe">🍗</div><div class="fi"><div class="fn">닭가슴살</div><div class="fs"><span class="qty">3팩</span> · 냉동실</div></div><span class="fr ok">넉넉</span></div>
+                <div class="frow"><div class="fe">🥟</div><div class="fi"><div class="fn">손만두</div><div class="fs"><span class="qty">1봉</span> · 냉동실</div></div><span class="fr ok">넉넉</span></div>
+                <div class="frow"><div class="fe">🍤</div><div class="fi"><div class="fn">새우 (냉동)</div><div class="fs"><span class="qty">반 봉</span> · 냉동실</div></div><span class="fr fresh">신선</span></div>
+              </div>
+            </div>
+
+            <div class="say-row span-all">
+              <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"></ellipse><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"></path><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"></path></svg>
+              <div class="say"><strong>대파·계란</strong>이 곧 상해요. 오늘 저녁 <strong>두부김치</strong>에 딱 쓰기 좋아요 — 식단에 넣어둘까요?</div>
+            </div>
+            <div class="add span-all" data-add-bar>
+              <input placeholder="냉장고에 넣기… (예: 우유 1L)">
+              <button class="m-btn" style="background:var(--teal);color:#000;height:46px;padding:0 20px"><svg class="ico"><use href="#ic-plus"></use></svg>담기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== BRIEFING -->
+      <section class="route" id="route-briefing" data-accent="brand" data-screen-label="Daily Briefing">
+        <div class="statusbar on-color"><span>9:41</span><span class="sb-dots"><span></span><svg class="ico" style="width:18px;height:14px" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9a10 10 0 0 1 20 0"/></svg><i></i></span></div>
+        <div class="hero accent" style="position:relative">
+          <div class="cloud c1" style="position:absolute"></div><div class="cloud c2" style="position:absolute"></div>
+          <div class="topbar">
+            <button class="icon-btn ghost backbtn" data-go="home" data-dir="back"><svg class="ico"><use href="#ic-chevron-left"></use></svg></button>
+            <div class="h-title" style="color:#000">오늘 브리핑</div>
+            <button class="icon-btn ghost searchbtn" id="briefing-refresh" style="margin-left:auto"><svg class="ico"><use href="#ic-refresh"></use></svg></button>
+          </div>
+          <div class="hero-content brief-head">
+            <div class="kicker">토요일 · 6월 7일 · 오전 9:41</div>
+            <div class="display" style="font-size:33px">하루 요약을<br>준비했어요 ☀️</div>
+            <div class="lede">날씨·일정·식단부터 환율·뉴스까지,<br>찰리님께 필요한 것만 모았어요.</div>
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="board" data-cols="2">
+
+            <!-- 날씨 -->
+            <div class="brief-block span-all">
+              <div class="b-sec"><div class="ic-wrap" style="background:var(--brand-soft);color:var(--brand-ink)"><svg class="ico"><use href="#ic-weather"></use></svg></div><div class="t">오늘 날씨</div><span class="more">싱가포르 · 종일</span></div>
+              <div class="wx-card" id="wx-card">
+                <div class="cloud w1"></div><div class="cloud w2"></div>
+                <div class="wx-top">
+                  <div class="wx-temp">29<sup>°</sup></div>
+                  <div class="wx-meta"><div class="wx-cond">오후 한때 소나기</div><div class="wx-hilo">최고 32° · 최저 26° · 습도 84%</div></div>
+                  <svg class="wx-sun ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-sun"></use></svg>
+                </div>
+                <div class="wx-hours">
+                  <div class="wx-h"><div class="hh">오전 10시</div><div class="he">☀️</div><div class="hd">29°</div><div class="hp">10%</div></div>
+                  <div class="wx-h"><div class="hh">정오</div><div class="he">⛅</div><div class="hd">31°</div><div class="hp">20%</div></div>
+                  <div class="wx-h rain"><div class="hh">오후 3시</div><div class="he">🌧️</div><div class="hd">28°</div><div class="hp">80%</div></div>
+                  <div class="wx-h rain"><div class="hh">오후 5시</div><div class="he">🌧️</div><div class="hd">27°</div><div class="hp">70%</div></div>
+                  <div class="wx-h"><div class="hh">저녁 7시</div><div class="he">🌤️</div><div class="hd">27°</div><div class="hp">30%</div></div>
+                </div>
+              </div>
+              <div class="note note-rain">
+                <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+                <div>
+                  <div class="ntitle">비 / 외출 참고 <span class="nbadge"><svg class="ico" style="width:12px;height:12px"><use href="#ic-weather"></use></svg>강수 80%</span></div>
+                  <div class="ntxt"><strong>오후 3~5시 소나기</strong>가 강해요. 이 시간 외출은 줄이고, 일정은 <strong>오전이나 저녁 7시 이후</strong>로 옮기는 게 좋겠어요. 나가실 땐 <strong>우산</strong> 꼭 챙기세요 ☔️</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 오늘 일정 -->
+            <div class="brief-block">
+              <div class="b-sec"><div class="ic-wrap" style="background:var(--blue-soft);color:var(--blue-ink)"><svg class="ico"><use href="#ic-calendar"></use></svg></div><div class="t">오늘 일정</div><span class="more">3개</span></div>
+              <div class="row-list">
+                <div class="lrow"><div class="lead" style="background:var(--brand-soft)">🍽️</div><div class="lbody"><div class="ltitle">성수 점심 미팅</div><div class="lsub">12:30 · 서울숲 보울샐러드</div></div><div class="lmeta"><span class="tag tag-amber">곧</span></div></div>
+                <div class="lrow"><div class="lead" style="background:var(--coral-soft)">💼</div><div class="lbody"><div class="ltitle">팀 리뷰 콜</div><div class="lsub">15:00 · 화상 · 비 시간대 ☔️</div></div><div class="lmeta"><span class="tag tag-blue">실내</span></div></div>
+                <div class="lrow"><div class="lead" style="background:var(--grape-soft)">🧘</div><div class="lbody"><div class="ltitle">요가 클래스</div><div class="lsub">19:00 · 성수 필라테스</div></div></div>
+              </div>
+            </div>
+
+            <!-- 단백질 -->
+            <div class="brief-block">
+              <div class="b-sec"><div class="ic-wrap" style="background:var(--green-soft);color:var(--green-ink)"><svg class="ico"><use href="#ic-protein"></use></svg></div><div class="t">단백질 현황</div><span class="more">목표 120g</span></div>
+              <div class="pro-card">
+                <div class="pro-top"><div class="pro-now">84<span style="font-size:18px">g</span></div><div class="pro-goal">/ 120g 목표</div><span class="pro-state"><svg class="ico"><use href="#ic-flame"></use></svg>36g 남음</span></div>
+                <div class="pro-bar"><span style="width:70%"></span></div>
+                <div class="pro-foot"><span>70% 달성</span><span>저녁 한 끼면 충분해요</span></div>
+                <div class="pro-say">
+                  <svg class="mini-face" viewBox="0 0 168 168"><ellipse cx="84" cy="88" rx="64" ry="66" fill="#7BC95E"/><path d="M52 84 q11 14 22 0M94 84 q11 14 22 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 110 q20 18 40 0" stroke="#2f5e2c" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+                  <div class="txt">목표까지 <strong>36g</strong> 남았어요. 저녁에 <strong>닭가슴살 한 팩(30g)</strong>이나 <strong>그릭요거트 + 계란 2개</strong>면 딱 채워요 💪</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 환율 -->
+            <div class="brief-block">
+              <div class="b-sec"><div class="ic-wrap" style="background:var(--amber-soft);color:var(--amber-ink)"><svg class="ico"><use href="#ic-report"></use></svg></div><div class="t">환율</div><span class="more">원화 기준 · 09:30</span></div>
+              <div class="fx-list">
+                <div class="fx-row"><div class="fx-flag">🇺🇸</div><div><div class="fx-cur">미국 USD</div><div class="fx-sub">달러 / 원</div></div><div class="fx-val"><div class="fx-rate">1,376.5</div><div class="fx-chg fx-up">▲ 4.2 (0.31%)</div></div></div>
+                <div class="fx-row"><div class="fx-flag">🇸🇬</div><div><div class="fx-cur">싱가포르 SGD</div><div class="fx-sub">달러 / 원</div></div><div class="fx-val"><div class="fx-rate">1,018.2</div><div class="fx-chg fx-up">▲ 2.1 (0.21%)</div></div></div>
+                <div class="fx-row"><div class="fx-flag">🇯🇵</div><div><div class="fx-cur">일본 JPY</div><div class="fx-sub">100엔 / 원</div></div><div class="fx-val"><div class="fx-rate">882.4</div><div class="fx-chg fx-down">▼ 3.6 (0.41%)</div></div></div>
+              </div>
+            </div>
+
+            <!-- 뉴스 -->
+            <div class="brief-block span-all">
+              <div class="b-sec"><div class="ic-wrap" style="background:var(--grape-soft);color:var(--grape-ink)"><svg class="ico"><use href="#ic-newspaper"></use></svg></div><div class="t">오늘의 뉴스</div><span class="more">9개</span></div>
+              <div class="news-regions">
+                <div class="news-col">
+                  <div class="reg-h"><span class="tag tag-coral">🇰🇷 한국</span><span class="line"></span></div>
+                  <a class="ncard"><div class="nrank" style="background:var(--coral-soft);color:var(--coral-ink)">1</div><div class="nbody"><div class="nsrc">연합뉴스<span class="ndot"></span>1시간 전</div><div class="nhead">정부 '민생회복 소비쿠폰' 6월 첫 지급 시작…1인당 최대 25만 원<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                  <a class="ncard"><div class="nrank" style="background:var(--coral-soft);color:var(--coral-ink)">2</div><div class="nbody"><div class="nsrc">조선일보<span class="ndot"></span>2시간 전</div><div class="nhead">서울 지하철 9호선 4단계 연장 개통…강동권 출근길 12분 단축<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                  <a class="ncard"><div class="nrank" style="background:var(--coral-soft);color:var(--coral-ink)">3</div><div class="nbody"><div class="nsrc">한국경제<span class="ndot"></span>3시간 전</div><div class="nhead">코스피, 외국인 매수에 2,800선 회복…반도체株 강세<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                </div>
+                <div class="news-col">
+                  <div class="reg-h"><span class="tag tag-blue">🌐 글로벌</span><span class="line"></span></div>
+                  <a class="ncard"><div class="nrank" style="background:var(--blue-soft);color:var(--blue-ink)">1</div><div class="nbody"><div class="nsrc">Reuters<span class="ndot"></span>1시간 전</div><div class="nhead">미 연준, 금리 동결 시사…"인플레이션 둔화 더 지켜볼 것"<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                  <a class="ncard"><div class="nrank" style="background:var(--blue-soft);color:var(--blue-ink)">2</div><div class="nbody"><div class="nsrc">The Verge<span class="ndot"></span>4시간 전</div><div class="nhead">OpenAI, 차세대 멀티모달 모델 공개…음성·영상 실시간 처리<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                  <a class="ncard"><div class="nrank" style="background:var(--blue-soft);color:var(--blue-ink)">3</div><div class="nbody"><div class="nsrc">Bloomberg<span class="ndot"></span>5시간 전</div><div class="nhead">국제 유가 배럴당 80달러 돌파…중동 공급 우려 재점화<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                </div>
+                <div class="news-col">
+                  <div class="reg-h"><span class="tag tag-green">🇸🇬 싱가포르</span><span class="line"></span></div>
+                  <a class="ncard"><div class="nrank" style="background:var(--green-soft);color:var(--green-ink)">1</div><div class="nbody"><div class="nsrc">The Straits Times<span class="ndot"></span>2시간 전</div><div class="nhead">MAS, 통화정책 현행 유지…올해 성장률 전망 2.5%로 상향<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                  <a class="ncard"><div class="nrank" style="background:var(--green-soft);color:var(--green-ink)">2</div><div class="nbody"><div class="nsrc">CNA<span class="ndot"></span>3시간 전</div><div class="nhead">창이공항 제5터미널 착공…2030년대 중반 개항 목표<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                  <a class="ncard"><div class="nrank" style="background:var(--green-soft);color:var(--green-ink)">3</div><div class="nbody"><div class="nsrc">TODAY<span class="ndot"></span>6시간 전</div><div class="nhead">MRT 톰슨–이스트코스트선 막바지 구간 연내 개통 예정<svg class="ico"><use href="#ic-external"></use></svg></div></div></a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /viewport -->
+  </div><!-- /app-main -->
+</div><!-- /app -->
+
+<!-- ===================== BOTTOM NAV (mobile) ===================== -->
+<nav class="bottomnav">
+  <a data-go="home"><svg class="ico"><use href="#ic-home"></use></svg></a>
+  <a class="center" data-go="chat"><svg class="ico"><use href="#ic-chat"></use></svg></a>
+  <a data-go="skills"><svg class="ico"><use href="#ic-grid"></use></svg></a>
+  <a data-go="briefing"><svg class="ico"><use href="#ic-report"></use></svg></a>
+</nav>
+
+<!-- ===================== ADD-SKILL MODAL ===================== -->
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet-modal" id="skill-sheet">
+  <div class="grab"></div>
+  <div class="sheet-h" style="margin-bottom:16px"><span class="t" style="font-size:20px">스킬 추가하기</span><button class="icon-btn" style="background:#fff;margin-left:auto" data-close-sheet><svg class="ico"><use href="#ic-close"></use></svg></button></div>
+  <div class="sk-list">
+    <div class="skcard t-coral add-skill-opt" data-name="맛집"><div class="sk-emoji">🍜</div><div class="sk-body"><div class="sk-name">맛집</div><div class="sk-sub">주변 추천 맛집을 모아드려요</div></div><div class="sk-meta"><span class="sk-go"><svg class="ico"><use href="#ic-plus"></use></svg></span></div></div>
+    <div class="skcard t-grape add-skill-opt" data-name="메일 정리"><div class="sk-emoji">✉️</div><div class="sk-body"><div class="sk-name">메일 정리</div><div class="sk-sub">중요 메일만 골라 요약해요</div></div><div class="sk-meta"><span class="sk-go"><svg class="ico"><use href="#ic-plus"></use></svg></span></div></div>
+    <div class="skcard t-amber add-skill-opt" data-name="가계부"><div class="sk-emoji">💰</div><div class="sk-body"><div class="sk-name">가계부</div><div class="sk-sub">지출을 자동으로 분류해요</div></div><div class="sk-meta"><span class="sk-go"><svg class="ico"><use href="#ic-plus"></use></svg></span></div></div>
+  </div>
+</div>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,14 +1,12 @@
 'use client';
 
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import { AppScreen } from '@/components/AppScreen/AppScreen';
-import { Container } from '@/components/Container/Container';
+import { AppScreen, RouteBody, Board, SpanAll } from '@/components/AppScreen/AppScreen';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { Display } from '@/components/Display/Display';
 import { FilterChips } from '@/components/FilterChips/FilterChips';
 import { CharlosFace } from '@/components/CharlosFace/CharlosFace';
 import { Tag } from '@/components/Tag/Tag';
-import { BottomNav } from '@/components/BottomNav/BottomNav';
 import { cx } from '@/lib/cx';
 import styles from './MailScreen.module.scss';
 
@@ -85,8 +83,8 @@ export function MailScreen() {
   const list = MAILS.filter(FILTERS[active].match);
 
   return (
-    <AppScreen screenBackground="var(--bg)">
-      <SkillHeader gradient="var(--grad-mail)" title="메일 정리" rightIcon="refresh" rightLabel="새로고침" paddingBottom={20}>
+    <AppScreen accent="grape">
+      <SkillHeader title="메일 정리" rightIcon="refresh" rightLabel="새로고침">
         <Display>
           중요한 것만
           <br />
@@ -102,10 +100,12 @@ export function MailScreen() {
         </div>
       </SkillHeader>
 
-      <Container width={1080} className={styles.body}>
-        <FilterChips items={FILTERS.map((f) => f.label)} value={active} onChange={setActive} layout="tabs" />
+      <RouteBody>
+        <Board>
+          <SpanAll>
+            <FilterChips items={FILTERS.map((f) => f.label)} value={active} onChange={setActive} layout="tabs" />
+          </SpanAll>
 
-        <div className={styles.cards}>
           {list.map((mail) => (
             <article key={mail.sender} className={styles.mcard}>
               <div className={styles.mtop}>
@@ -128,10 +128,8 @@ export function MailScreen() {
               </div>
             </article>
           ))}
-        </div>
-      </Container>
-
-      <BottomNav active="mail" />
+        </Board>
+      </RouteBody>
     </AppScreen>
   );
 }

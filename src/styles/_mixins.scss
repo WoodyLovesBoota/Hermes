@@ -4,6 +4,7 @@
 // =========================================================================
 
 @use 'tokens' as *;
+@forward 'tokens';  // re-export $bp-* so `@use 'mixins'` brings breakpoints too
 
 // Hide scrollbars while keeping scroll (used by threads, chip rows, sheets).
 @mixin hide-scrollbar {
@@ -11,9 +12,58 @@
   &::-webkit-scrollbar { display: none; }
 }
 
-// Apply styles below a breakpoint (handoff is mobile-first phone mockups).
+// ---- Responsive helpers -------------------------------------------------
+// Apply styles below a breakpoint.
 @mixin respond-below($bp) {
-  @media (max-width: $bp) {
-    @content;
+  @media (max-width: $bp - 0.02px) { @content; }
+}
+// Apply styles at/above a breakpoint (mobile-first; prefer this).
+@mixin respond-above($bp) {
+  @media (min-width: $bp) { @content; }
+}
+// Tablet/large-phone band only (centered column, no sidebar yet).
+@mixin sm-only {
+  @media (min-width: $bp-sm) and (max-width: $bp-md - 0.02px) { @content; }
+}
+
+// ---- Tactile "press into the page" physics ------------------------------
+// Cards/buttons in the calm system. On hover lift toward the pointer and
+// deepen a soft diffuse shadow; on active press into the page and shrink it.
+// Hover travel is gated to fine pointers so touch devices stay flat.
+//
+// $rest:  shadow at rest      (soft card elevation)
+// $hover: shadow on hover     (deeper soft lift)
+// $down:  shadow when pressed (shallow soft)
+@mixin press(
+  $rest: (0 2px 8px rgb(38 33 26 / .08)),
+  $hover: (0 6px 16px rgb(38 33 26 / .09)),
+  $down: (0 1px 2px rgb(38 33 26 / .06))
+) {
+  box-shadow: $rest;
+  transition: transform var(--t-micro) var(--snap), box-shadow var(--t-micro) var(--snap), background var(--t-micro) var(--snap);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { transform: translate(-2px, -2px); box-shadow: $hover; }
   }
+  &:active { transform: translate(2px, 2px); box-shadow: $down; }
+}
+
+// Lighter press for small controls (chips, icon buttons, pills).
+@mixin press-soft(
+  $rest: (0 1px 3px rgb(38 33 26 / .07)),
+  $hover: (0 1px 3px rgb(38 33 26 / .07)),
+  $down: none
+) {
+  box-shadow: $rest;
+  transition: transform var(--t-micro) var(--snap), box-shadow var(--t-micro) var(--snap), background var(--t-micro) var(--snap);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { transform: translate(-1px, -1px); box-shadow: $hover; }
+  }
+  &:active { transform: translate(2px, 2px); box-shadow: $down; }
+}
+
+// Crisp state-change pop (toggles, chips becoming active).
+@mixin tap-pop {
+  animation: charlosTap var(--t-micro) var(--snap);
 }

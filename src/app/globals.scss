@@ -1,68 +1,73 @@
 /* =========================================================================
    Charlos · Hermes Agent — global base
    Loaded once via app/layout.tsx. Holds: CSS reset, the design tokens as
-   :root custom properties (extracted verbatim from handoff/tokens.css plus
-   the per-screen gradient/shadow values found in the handoff screens), and
-   the base element styles from handoff/mobile.css.
+   :root custom properties (CALM / SOFT system 2026 — warm neutral surfaces,
+   muted harmonious oklch accents, warm hairline borders, soft low-alpha
+   diffuse elevation, lighter grotesque type), the dot-grid page canvas, and
+   the global motion system (route/entrance animation, skeleton, focus,
+   reduced-motion).
 
-   Component .module.scss files MUST reference these via var(--token) and the
-   SCSS breakpoints in src/styles/_tokens.scss — never hardcode raw values.
+   Component .module.scss files reference these via var(--token) and the
+   press()/tap() mixins in src/styles/_mixins.scss — never hardcode raw motion.
+   Breakpoints (src/styles/_tokens.scss): sm 640 · md 1024 · lg 1280.
    ========================================================================= */
 
 :root {
-  /* ===== Neutrals — warm cream, never pure white/black ==================== */
-  --bg:            #FBF6EE;
-  --bg-sunk:       #F4EDE1;
+  /* ===== Neutrals — warm off-white base, NEVER pure white as page bg ===== */
+  --bg:            #F6F5F1;
+  --bg-sunk:       #EEEDE7;
   --surface:       #FFFFFF;
-  --surface-warm:  #FFFBF4;
-  --surface-2:     #FAF4EA;
-  --border:        #EFE7D9;
-  --border-strong: #E4D9C6;
+  --surface-warm:  #FFFFFF;
+  --surface-2:     #F6F5F1;
+  --border:        #E7E3DA;   /* warm hairline border (default) */
+  --border-strong: #D7D2C7;   /* slightly stronger divider */
 
-  /* ===== Ink ============================================================= */
-  --ink:    #2E2A22;
-  --ink-2:  #6E665A;
-  --ink-3:  #A39A8A;
-  --ink-on-color: #FFFFFF;
+  /* ===== Ink — warm near-black, never pure #000 ========================= */
+  --ink:    #232019;
+  --ink-2:  #6C665C;
+  --ink-3:  #9A9388;
+  --ink-on-color: #232019;
 
-  /* ===== Brand — Charlos coral-orange =================================== */
-  --brand:        #FF8A3D;
-  --brand-strong: #F2682A;
-  --brand-soft:   #FFEAD7;
-  --brand-tint:   #FFF3E8;
-  --brand-ink:    #B14D1B;
+  /* ===== Brand — muted dusty rose (signature / primary action) ========= */
+  --brand:        oklch(0.83 0.062 350);
+  --brand-strong: oklch(0.66 0.12 350);
+  --brand-soft:   oklch(0.93 0.030 350);
+  --brand-tint:   oklch(0.967 0.016 350);
+  --brand-ink:    oklch(0.50 0.105 350);
 
-  /* ===== Skill accents — one signature hue per skill ===================== */
-  --coral:      #F4715A;
-  --coral-soft: #FCE3DC;
-  --coral-tint: #FEF0EC;
-  --coral-ink:  #C0432E;
-
-  --blue:       #3D7BD9;
-  --blue-soft:  #DEEAFB;
-  --blue-tint:  #EFF5FD;
-  --blue-ink:   #2B57A1;
-
-  --green:      #46B083;
-  --green-soft: #D8F1E6;
-  --green-tint: #EBF8F2;
-  --green-ink:  #2A7A58;
-
-  --amber:      #F4A92E;
-  --yellow:     #FFC94B;
-  --amber-soft: #FCEAC6;
-  --amber-tint: #FDF4E1;
-  --amber-ink:  #A9741A;
-
-  --grape:      #7C6BE0;
-  --grape-soft: #E7E3FA;
-  --grape-tint: #F2EFFC;
-  --grape-ink:  #54469F;
-
-  --teal:       #16B5AC;
-  --teal-soft:  #CFF1EE;
-  --teal-tint:  #E8F8F6;
-  --teal-ink:   #0C7A72;
+  /* ===== Skill accents — all share ~L0.82 C0.06 (harmonious, calm) ===== */
+  /* Restaurants — soft terracotta */
+  --coral:      oklch(0.79 0.072 42);
+  --coral-soft: oklch(0.93 0.032 42);
+  --coral-tint: oklch(0.966 0.018 42);
+  --coral-ink:  oklch(0.52 0.110 42);
+  /* Places — dusty blue */
+  --blue:       oklch(0.82 0.055 252);
+  --blue-soft:  oklch(0.93 0.028 252);
+  --blue-tint:  oklch(0.966 0.016 252);
+  --blue-ink:   oklch(0.50 0.095 252);
+  --blue-ink-2: #3C5D88;       /* note-rain body text */
+  /* Diet — sage green */
+  --green:      oklch(0.82 0.058 158);
+  --green-soft: oklch(0.93 0.030 158);
+  --green-tint: oklch(0.966 0.018 158);
+  --green-ink:  oklch(0.48 0.090 158);
+  /* Groceries — muted amber / gold */
+  --amber:      oklch(0.85 0.075 92);
+  --yellow:     oklch(0.88 0.085 98);          /* signature soft gold */
+  --amber-soft: oklch(0.94 0.040 92);
+  --amber-tint: oklch(0.968 0.022 92);
+  --amber-ink:  oklch(0.52 0.085 80);
+  /* Mail — soft lavender */
+  --grape:      oklch(0.81 0.058 300);
+  --grape-soft: oklch(0.93 0.030 300);
+  --grape-tint: oklch(0.966 0.018 300);
+  --grape-ink:  oklch(0.51 0.105 300);
+  /* Fridge — soft teal */
+  --teal:       oklch(0.83 0.052 192);
+  --teal-soft:  oklch(0.93 0.028 192);
+  --teal-tint:  oklch(0.966 0.016 192);
+  --teal-ink:   oklch(0.49 0.080 192);
 
   /* ===== Semantic tag colors ============================================= */
   --tag-important: var(--coral);
@@ -70,9 +75,10 @@
   --tag-read:      var(--ink-3);
   --tag-done:      var(--green);
   --tag-upcoming:  var(--blue);
-  --gold:          #E5A92B;
-  --gold-soft:     #FBEDC9;
-  --gold-ink:      #9A6E12;
+  --gold:          oklch(0.88 0.085 95);     /* Charlos PICK — soft gold */
+  --gold-soft:     oklch(0.94 0.040 95);
+  --gold-ink:      oklch(0.52 0.085 80);
+  --coral-line:    var(--border);            /* urgent group divider */
 
   /* ===== Illustration — Charlos olive character ========================= */
   --olive:        #7BC95E;
@@ -81,87 +87,87 @@
   --olive-stem:   #3f8f44;
   --olive-blush:  #FF8A5B;
 
-  /* ===== Device frame =================================================== */
-  --stage-bg: #ECE3D4;
-  --bezel:    #211f1b;
-  --bezel-2:  #34302a;
+  /* ===== Device frame (legacy — bezel removed in the flat redesign) ===== */
+  --stage-bg: #F4F4F0;
+  --bezel:    var(--border);
+  --bezel-2:  var(--border);
 
-  /* ===== Per-screen full-bleed backgrounds / header gradients =========== */
-  --scr-home:        radial-gradient(120% 70% at 70% 8%, #FF9F4D, var(--brand) 52%, var(--brand-strong) 100%);
-  --grad-skills:     radial-gradient(125% 75% at 72% 6%, #FF9F4D, var(--brand) 54%, var(--brand-strong) 100%);
-  --grad-restaurants: linear-gradient(160deg, #F4715A, #E85B43);
-  --grad-places:      linear-gradient(160deg, #4E88E0, var(--blue));
-  --grad-diet:        linear-gradient(160deg, #54C193, var(--green));
-  --grad-groceries:   linear-gradient(160deg, var(--yellow), var(--amber));
-  --grad-mail:        linear-gradient(160deg, #897BE8, var(--grape));
-  --grad-fridge:      linear-gradient(160deg, #4FD0C6, var(--teal));
-  --grad-briefing:    radial-gradient(120% 72% at 72% 6%, #FF9F4D, var(--brand) 52%, var(--brand-strong) 100%);
-  --grad-charlos:     linear-gradient(150deg, #FF9F4D, var(--brand));
-  --grad-brand-mark:  linear-gradient(140deg, var(--brand), var(--brand-strong));
+  /* ===== Per-screen accents — soft tint hero blocks ===================== */
+  --scr-home:         var(--brand);
+  --grad-skills:      var(--brand);
+  --grad-restaurants: var(--coral);
+  --grad-places:      var(--blue);
+  --grad-diet:        var(--green);
+  --grad-groceries:   var(--yellow);
+  --grad-mail:        var(--grape);
+  --grad-fridge:      var(--teal);
+  --grad-briefing:    var(--brand);
+  --grad-charlos:     var(--brand);
+  --grad-brand-mark:  var(--brand);
 
-  /* ===== Daily Briefing card surfaces (from Daily Briefing.html) ======== */
-  --grad-wx:          linear-gradient(155deg, #FFB36A, var(--brand-strong));
-  --sh-wx:            0 16px 32px rgba(242, 104, 42, .28);
-  --grad-protein-bar: linear-gradient(90deg, #5BC79A, var(--green));
-  --blue-ink-2:       #3C5D88;  /* rain-note body text */
+  /* ===== Daily Briefing card surfaces =================================== */
+  --grad-wx:          var(--blue);
+  --grad-protein-bar: var(--green);
 
-  /* ===== Fridge (from 08 Fridge.html) =================================== */
-  --coral-line:       #F4D4CB;  /* urgent group divider */
+  /* ===== Typography — Hanken Grotesk (Latin) + Pretendard (Korean) ====== */
+  --font-head: var(--font-hanken), 'Pretendard', system-ui, sans-serif;
+  --font-body: var(--font-hanken), 'Pretendard', system-ui, sans-serif;
 
-  /* ===== Typography ===================================================== */
-  /* Latin headings via next/font (Poppins) + body (Nunito); Korean → Pretendard */
-  --font-head: var(--font-poppins), 'Pretendard', system-ui, sans-serif;
-  --font-body: var(--font-nunito), 'Pretendard', system-ui, sans-serif;
-
-  --fs-display: 40px;  --lh-display: 1.12;
-  --fs-h1:      30px;  --lh-h1:      1.18;
-  --fs-h2:      23px;  --lh-h2:      1.24;
-  --fs-h3:      18px;  --lh-h3:      1.34;
-  --fs-title:   16px;  --lh-title:   1.4;
+  --fs-display: 40px;  --lh-display: 1.06;
+  --fs-h1:      30px;  --lh-h1:      1.12;
+  --fs-h2:      22px;  --lh-h2:      1.2;
+  --fs-h3:      18px;  --lh-h3:      1.3;
+  --fs-title:   16px;  --lh-title:   1.38;
   --fs-body:    15px;  --lh-body:    1.55;
-  --fs-sm:      13px;  --lh-sm:      1.5;
-  --fs-xs:      12px;  --lh-xs:      1.45;
+  --fs-sm:      13px;  --lh-sm:      1.48;
+  --fs-xs:      12px;  --lh-xs:      1.4;
 
-  --fw-reg: 400;
-  --fw-med: 600;
-  --fw-bold: 700;
-  --fw-head: 600;
-  --fw-black: 700;
+  --fw-reg:   400;
+  --fw-med:   500;
+  --fw-bold:  700;   /* headings carry hierarchy with size, not just weight */
+  --fw-head:  700;
+  --fw-black: 800;
 
   /* ===== Spacing scale (4px base) ======================================= */
   --s-1: 4px;   --s-2: 8px;   --s-3: 12px;  --s-4: 16px;
   --s-5: 20px;  --s-6: 24px;  --s-7: 32px;  --s-8: 40px;
   --s-9: 48px;  --s-10: 64px; --s-11: 80px;
 
-  /* ===== Radius — generous, pill-forward ================================ */
-  --r-sm:    12px;
-  --r-input: 16px;
-  --r-card:  24px;
-  --r-card-lg: 28px;
+  /* ===== Radius — soft, friendly ======================================= */
+  --r-sm:    8px;
+  --r-input: 14px;
+  --r-card:  16px;
+  --r-card-lg: 20px;
   --r-pill:  999px;
 
-  /* ===== Shadow — soft, low opacity, large blur ======================== */
-  --sh-sm: 0 1px 2px rgba(58,44,26,.04), 0 2px 8px rgba(58,44,26,.05);
-  --sh-md: 0 4px 12px rgba(58,44,26,.05), 0 14px 30px rgba(58,44,26,.07);
-  --sh-lg: 0 10px 26px rgba(58,44,26,.07), 0 28px 56px rgba(58,44,26,.10);
-  --sh-brand: 0 8px 20px rgba(242,104,42,.30);
+  /* ===== Shadow — soft, diffuse, warm low-alpha (gentle elevation) ====== */
+  --sh-color: 38 33 26;
+  --sh-sm:    0 1px 2px rgb(var(--sh-color) / .05), 0 2px 6px rgb(var(--sh-color) / .05);
+  --sh-md:    0 2px 4px rgb(var(--sh-color) / .05), 0 6px 16px rgb(var(--sh-color) / .06);
+  --sh-lg:    0 6px 14px rgb(var(--sh-color) / .07), 0 16px 36px rgb(var(--sh-color) / .08);
+  --sh-brand: 0 4px 14px rgb(var(--sh-color) / .08);
   --sh-inset: inset 0 0 0 1px var(--border);
 
-  /* Mobile layer shadows (extracted from handoff/mobile.css + screens) */
-  --phone-shadow:  0 40px 90px rgba(60,42,20,.28), 0 0 0 12px var(--bezel), 0 0 0 13px var(--bezel-2);
-  --sh-sheet:      0 -10px 30px rgba(40,28,10,.06);
-  --sh-btn-light:  0 10px 24px rgba(40,28,10,.16);
-  --sh-nav:        0 14px 34px rgba(40,28,10,.20);
-  --sh-feature:    0 16px 34px rgba(40,28,10,.14);
-  --sh-emoji:      0 8px 18px rgba(40,28,10,.16);
-  --sh-me:         0 8px 18px color-mix(in srgb, var(--brand) 28%, transparent);
-  --face-shadow:   drop-shadow(0 12px 22px rgba(40,28,10,.18));
+  /* Component-level shadows (soft diffuse elevation) */
+  --phone-shadow:  0 10px 28px rgb(var(--sh-color) / .10);
+  --sh-sheet:      0 2px 8px rgb(var(--sh-color) / .08);
+  --sh-btn-light:  0 2px 8px rgb(var(--sh-color) / .08);
+  --sh-nav:        0 2px 8px rgb(var(--sh-color) / .08);
+  --sh-feature:    0 6px 16px rgb(var(--sh-color) / .09);
+  --sh-emoji:      0 1px 3px rgb(var(--sh-color) / .07);
+  --sh-me:         0 1px 3px rgb(var(--sh-color) / .07);
+  --sh-wx:         0 2px 8px rgb(var(--sh-color) / .08);
+  --face-shadow:   none;
 
   /* ===== Motion ========================================================= */
-  --ease: cubic-bezier(.22,.61,.36,1);
+  --snap:   cubic-bezier(.2, 0, 0, 1);     /* fast-out, tactile */
+  --ease:   cubic-bezier(.22, .61, .36, 1);
+  --t-micro: 120ms;
+  --t-std:   180ms;
+  --t-page:  280ms;
   --dur-fast: 140ms;
-  --dur: 240ms;
-  --dur-slow: 420ms;
+  --dur:      220ms;
+  --dur-slow: 380ms;
 
   /* ===== Layout ========================================================= */
   --sidebar-w: 264px;
@@ -171,14 +177,18 @@
   --nav-clear: calc(110px + env(safe-area-inset-bottom));
 }
 
-/* ---- Reset + base (from handoff/mobile.css) --------------------------- */
+/* ---- Reset + base ----------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html { scroll-behavior: auto; }
 
 body {
+  min-height: 100dvh;
   font-family: var(--font-body);
   color: var(--ink);
-  background: var(--stage-bg);
+  background-color: #F4F4F0;
+  background-image: radial-gradient(rgba(60, 54, 44, .05) 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -192,3 +202,68 @@ h1, h2, h3, h4 {
 p { margin: 0; }
 a { text-decoration: none; color: inherit; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* =========================================================================
+   GLOBAL MOTION — entrance stagger, pop, skeleton, focus
+   Component press/hover physics live in src/styles/_mixins.scss.
+   ========================================================================= */
+@keyframes charlosRise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+@keyframes charlosPage  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes charlosPop   { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes charlosTap    { 0% { transform: scale(1); } 45% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes charlosShimmer { to { transform: translateX(100%); } }
+@keyframes charlosBlink  { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+
+/* Per-route entrance wrapper (mounted by app/template.tsx). */
+.routeIn { animation: charlosPage var(--t-page) var(--snap) backwards; }
+
+/* Staggered entrance — apply `gStagger` to a container; each direct child
+   rises with a +34ms offset (capped). */
+.gStagger > * { animation: charlosRise 320ms var(--snap) backwards; }
+.gStagger > *:nth-child(1)  { animation-delay: 0ms; }
+.gStagger > *:nth-child(2)  { animation-delay: 34ms; }
+.gStagger > *:nth-child(3)  { animation-delay: 68ms; }
+.gStagger > *:nth-child(4)  { animation-delay: 102ms; }
+.gStagger > *:nth-child(5)  { animation-delay: 136ms; }
+.gStagger > *:nth-child(6)  { animation-delay: 170ms; }
+.gStagger > *:nth-child(7)  { animation-delay: 204ms; }
+.gStagger > *:nth-child(8)  { animation-delay: 238ms; }
+.gStagger > *:nth-child(9)  { animation-delay: 272ms; }
+.gStagger > *:nth-child(10) { animation-delay: 306ms; }
+.gStagger > *:nth-child(n+11) { animation-delay: 340ms; }
+
+.gPop { animation: charlosPop 220ms var(--snap); }
+
+/* Blocky skeleton loaders (bordered gray blocks — no spinners). */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #ECEAE2;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: charlosShimmer 1.1s var(--snap) infinite;
+}
+
+/* Focus: 2px accent outline snaps instantly. */
+:focus-visible { outline: 3px solid var(--brand-strong); outline-offset: 2px; }
+
+/* =========================================================================
+   REDUCED MOTION — keep state changes, drop travel
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .routeIn, .gStagger > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .skeleton::after { display: none; }
+}

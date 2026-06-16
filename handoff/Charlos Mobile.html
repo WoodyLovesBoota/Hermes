@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Charlos · 차를로스 (Mobile)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--font-body); color: var(--ink);
+    background-color: #F1F0EB;
+    background-image: radial-gradient(rgba(60,54,44,.05) 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    display: grid; place-items: center; overflow: hidden;
+  }
+
+  /* discreet view switcher, top-left */
+  .view-switch {
+    position: fixed; top: 22px; left: 22px; z-index: 10;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 15px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    font-family: var(--font-head); font-weight: 700; font-size: 13px;
+    box-shadow: var(--sh-sm); text-decoration: none;
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+  .view-switch svg { width: 16px; height: 16px; }
+  .view-switch:hover { color: var(--ink); border-color: var(--border-strong); }
+
+  /* scaling wrapper keeps the device centered + fitting any viewport */
+  .device-wrap { transform-origin: center center; }
+
+  .device {
+    position: relative;
+    width: 390px; height: 844px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 46px;
+    box-shadow: var(--sh-lg), 0 40px 80px rgb(38 33 26 / .10);
+    padding: 0;
+    overflow: hidden;
+  }
+  .device .notch {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 26px; background: var(--ink);
+    border-radius: 0 0 16px 16px; z-index: 5;
+  }
+  .device iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0; border-radius: 46px;
+    background: var(--bg);
+  }
+</style>
+</head>
+<body>
+  <a class="view-switch" href="Charlos PC.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 18v3"></path></svg>
+    데스크톱으로 보기
+  </a>
+
+  <div class="device-wrap" id="wrap">
+    <div class="device">
+      <div class="notch"></div>
+      <iframe src="Charlos PC.html" title="Charlos 모바일 앱" loading="eager"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var wrap = document.getElementById('wrap');
+      var DW = 390, DH = 844, MARGIN = 40;
+      function fit() {
+        var sw = (window.innerWidth - MARGIN) / DW;
+        var sh = (window.innerHeight - MARGIN) / DH;
+        var s = Math.min(1.05, sw, sh);
+        wrap.style.transform = 'scale(' + s + ')';
+      }
+      window.addEventListener('resize', fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>

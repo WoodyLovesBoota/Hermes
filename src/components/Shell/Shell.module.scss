@@ -1,0 +1,24 @@
+@use '@/styles/mixins' as *;
+
+.app {
+  display: block;
+}
+
+.main {
+  min-width: 0;
+}
+
+.viewport {
+  position: relative;
+}
+
+@include respond-above($bp-md) {
+  .app {
+    display: flex;
+    align-items: flex-start;
+  }
+  .main {
+    flex: 1;
+    min-width: 0;
+  }
+}

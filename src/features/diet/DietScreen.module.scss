@@ -1,44 +1,32 @@
 @use '@/styles/mixins' as *;
 
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 18px;
-  padding-bottom: var(--nav-clear);
-}
-
-.meals {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 10px;
-}
-
 .nutriCard {
   background: #fff;
-  border-radius: 26px;
-  padding: 22px;
-  margin-top: 14px;
-  box-shadow: var(--sh-feature);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 4px;
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
 .ring {
-  width: 116px;
-  height: 116px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
   flex: none;
   display: grid;
   place-items: center;
   position: relative;
+  border: 1px solid var(--border);
   background: conic-gradient(var(--green) calc(var(--p) * 1%), var(--green-soft) 0);
 
   &::after {
     content: "";
     position: absolute;
-    inset: 13px;
+    inset: 12px;
     border-radius: 50%;
     background: #fff;
   }
@@ -52,8 +40,8 @@
 
 .n {
   font-family: var(--font-head);
-  font-weight: 800;
-  font-size: 22px;
+  font-weight: 700;
+  font-size: 21px;
   line-height: 1;
   color: var(--ink);
 }
@@ -86,17 +74,18 @@
 }
 
 .bar {
-  height: 8px;
+  height: 10px;
   border-radius: 999px;
-  background: var(--green-soft);
+  border: 1px solid var(--border);
+  background: #fff;
   overflow: hidden;
 
   > span {
     display: block;
     height: 100%;
-    border-radius: 999px;
     background: var(--green);
     width: var(--w);
+    transition: width 520ms var(--snap);
   }
 }
 
@@ -112,30 +101,25 @@
   align-items: center;
   gap: 13px;
   background: var(--surface);
-  border-radius: 20px;
-  padding: 13px;
-  box-shadow: var(--sh-sm);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgb(38 33 26 / .07);
 }
-
-.mealMuted { opacity: .7; }
 
 .mb {
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
   flex: none;
   display: grid;
   place-items: center;
-  background: var(--green-tint);
+  background: var(--green-soft);
   color: var(--green-ink);
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
-}
-
-.mbMuted {
-  background: var(--surface-2);
-  color: var(--ink-3);
 }
 
 .mi {
@@ -157,7 +141,7 @@
 
 .mc {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 16px;
   flex: none;
 
@@ -167,8 +151,6 @@
     color: var(--ink-2);
   }
 }
-
-.mcMuted { color: var(--ink-3); }
 
 /* ---- Weekly strip ----------------------------------------------------- */
 .weekScroll {
@@ -183,19 +165,20 @@
   flex: none;
   width: 92px;
   background: var(--surface);
-  border-radius: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 12px;
-  box-shadow: var(--sh-sm);
+  box-shadow: 0 1px 3px rgb(38 33 26 / .07);
 }
 
 .today {
   background: var(--green);
-  color: #fff;
+  color: var(--ink);
 }
 
 .dl {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
   text-align: center;
   padding-bottom: 8px;
@@ -216,9 +199,6 @@
   }
 }
 
-.extra8 { margin-top: 8px; }
-.extra6 { margin-top: 6px; }
-
 /* ---- Loading / error / empty states ----------------------------------- */
 .state {
   display: flex;
@@ -232,12 +212,14 @@
 }
 
 .retry {
-  height: 42px;
+  height: 44px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 15px;
   background: var(--green);
-  color: #fff;
+  color: #000;
 }

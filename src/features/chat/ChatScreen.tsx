@@ -1,9 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { AppScreen } from '@/components/AppScreen/AppScreen';
-import { Container } from '@/components/Container/Container';
 import { IconButton } from '@/components/IconButton/IconButton';
 import { CharlosFace } from '@/components/CharlosFace/CharlosFace';
 import { Icon } from '@/components/Icon/Icon';
@@ -37,14 +34,14 @@ function BotAvatar() {
 function MessageView({ message }: { message: ChatMessage }) {
   if (message.role === 'user') {
     return (
-      <div className={cx(styles.msg, styles.user)}>
+      <div className={cx(styles.msg, styles.user, 'gPop')}>
         <div className={cx(styles.bubble, styles.bubbleMe)}>{message.text}</div>
       </div>
     );
   }
 
   return (
-    <div className={cx(styles.msg, styles.bot)}>
+    <div className={cx(styles.msg, styles.bot, 'gPop')}>
       <BotAvatar />
       <div className={styles.botCol}>
         <div className={cx(styles.bubble, styles.bubbleBot)}>{message.text}</div>
@@ -69,9 +66,9 @@ function MessageView({ message }: { message: ChatMessage }) {
                 </div>
               ))}
             </div>
-            <Link className={styles.go} href={message.result.href}>
+            <a className={styles.go} href={message.result.href}>
               {message.result.ctaLabel} <Icon name="arrow-right" size={14} />
-            </Link>
+            </a>
           </Tile>
         )}
       </div>
@@ -110,28 +107,20 @@ export function ChatScreen() {
   }
 
   return (
-    <AppScreen screenBackground="var(--bg)">
-      <div className={styles.chatHeadBar}>
-        <Container width={760} className={styles.chatHead}>
-          <IconButton icon="chevron-left" variant="solid" label="뒤로" href="/home" />
-          <div className={styles.av}>
-            <CharlosFace variant="simple" size={34} />
-          </div>
-          <div>
-            <div className={styles.hTitle}>차를로스</div>
-            <div className={styles.status}>● 온라인 · Mac mini</div>
-          </div>
-          <IconButton
-            icon="plus"
-            variant="solid"
-            label="새 대화"
-            onClick={() => setMessages(SEED)}
-            className={styles.headEnd}
-          />
-        </Container>
+    <section className={styles.chatRoute}>
+      <div className={styles.head}>
+        <IconButton icon="chevron-left" variant="solid" label="뒤로" href="/home" className={styles.backbtn} />
+        <div className={styles.av}>
+          <CharlosFace variant="simple" size={34} />
+        </div>
+        <div className={styles.headInfo}>
+          <div className={styles.hTitle}>차를로스</div>
+          <div className={styles.status}>● 온라인 · Mac mini</div>
+        </div>
+        <IconButton icon="plus" variant="solid" label="새 대화" onClick={() => setMessages(SEED)} className={styles.headEnd} />
       </div>
 
-      <Container width={760} className={styles.thread}>
+      <div className={styles.thread}>
         {messages.map((message) => (
           <MessageView key={message.id} message={message} />
         ))}
@@ -146,9 +135,9 @@ export function ChatScreen() {
           </div>
         )}
         <div ref={endRef} />
-      </Container>
+      </div>
 
       <ChatComposer onSend={handleSend} disabled={pending} />
-    </AppScreen>
+    </section>
   );
 }

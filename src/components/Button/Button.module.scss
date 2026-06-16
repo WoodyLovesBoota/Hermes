@@ -1,28 +1,39 @@
+@use '@/styles/mixins' as *;
+
 .mBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
   height: 54px;
-  padding: 0 26px;
-  border-radius: 999px;
+  padding: 0 24px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--border);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 16px;
-  transition: transform var(--dur-fast) var(--ease);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
+  transition: transform var(--t-micro) var(--snap), box-shadow var(--t-micro) var(--snap), background var(--t-micro) var(--snap);
 
-  &:active { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { transform: translate(-2px, -2px); box-shadow: 0 6px 16px rgb(38 33 26 / .09); }
+  }
+  &:active { transform: translate(2px, 2px); box-shadow: 0 1px 2px rgb(38 33 26 / .06); }
 }
 
-.light {
-  background: #fff;
-  color: var(--ink);
-  box-shadow: var(--sh-btn-light);
-}
+.light { background: #fff; color: #000; }
+
+.brand { background: var(--brand); color: #000; }
 
 .dark {
   background: var(--ink);
   color: #fff;
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { box-shadow: 0 6px 16px rgb(38 33 26 / .09); }
+  }
+  &:active { box-shadow: 0 1px 2px rgb(38 33 26 / .06); }
 }
 
 .full {

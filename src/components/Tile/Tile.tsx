@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { cx } from '@/lib/cx';
 import styles from './Tile.module.scss';
 
-export type TileColor = 'coral' | 'blue' | 'green' | 'amber' | 'grape' | 'brand';
+export type TileColor = 'coral' | 'blue' | 'green' | 'amber' | 'grape' | 'teal' | 'brand';
 
 type TileProps = {
   color: TileColor;
-  /** Solid fill with white text (handoff `.t-solid`). */
+  /** Solid accent fill (handoff `.t-solid`). */
   solid?: boolean;
   /** Soft radial glow in the corner (handoff `.m-glow`). */
   glow?: boolean;
@@ -23,6 +23,7 @@ const COLOR_CLASS: Record<TileColor, string> = {
   green: styles.green,
   amber: styles.amber,
   grape: styles.grape,
+  teal: styles.teal,
   brand: styles.brand,
 };
 

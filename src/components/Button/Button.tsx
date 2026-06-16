@@ -6,7 +6,7 @@ import { cx } from '@/lib/cx';
 import styles from './Button.module.scss';
 
 type ButtonProps = {
-  variant: 'light' | 'dark';
+  variant: 'light' | 'dark' | 'brand';
   /** Full-width (handoff `.m-btn-full`). */
   block?: boolean;
   icon?: IconName;
@@ -17,11 +17,17 @@ type ButtonProps = {
   className?: string;
 };
 
-/** Rounded pill button (handoff `.m-btn` + `.m-btn-light` / `.m-btn-dark`). */
+const VARIANT_CLASS = {
+  light: 'light',
+  dark: 'dark',
+  brand: 'brand',
+} as const;
+
+/** Bordered block button with hard shadow + press (handoff `.m-btn` + `.m-btn-*`). */
 export function Button({ variant, block, icon, children, onClick, href, className }: ButtonProps) {
   const classNames = cx(
     styles.mBtn,
-    variant === 'light' ? styles.light : styles.dark,
+    styles[VARIANT_CLASS[variant]],
     block && styles.full,
     className,
   );

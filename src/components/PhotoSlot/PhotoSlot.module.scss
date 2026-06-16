@@ -1,14 +1,15 @@
 .photoSlot {
-  height: var(--ph-h, 150px);
-  border-radius: 18px;
+  height: var(--ph-h, 156px);
+  border-radius: 10px;
+  border: 1px solid var(--border);
   position: relative;
   overflow: hidden;
   display: grid;
   place-items: center;
   background:
-    repeating-linear-gradient(46deg, transparent 0 9px, color-mix(in srgb, var(--a) 13%, transparent) 9px 10px),
-    color-mix(in srgb, var(--a) 9%, #fff);
-  color: color-mix(in srgb, var(--a) 58%, #000);
+    repeating-linear-gradient(46deg, transparent 0 9px, color-mix(in srgb, var(--a) 22%, transparent) 9px 11px),
+    color-mix(in srgb, var(--a) 14%, #fff);
+  color: color-mix(in srgb, var(--a) 60%, #000);
   font-family: ui-monospace, monospace;
   font-size: 10px;
 }

@@ -1,9 +1,10 @@
-.body {
+@use '@/styles/mixins' as *;
+
+/* ---- Board blocks ----------------------------------------------------- */
+.briefBlock {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-top: 20px;
-  padding-bottom: var(--nav-clear);
+  gap: 12px;
 }
 
 /* ---- Loading / error states ------------------------------------------- */
@@ -19,14 +20,16 @@
 }
 
 .retry {
-  height: 42px;
+  height: 44px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgb(38 33 26 / .07);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 15px;
-  background: var(--amber);
-  color: #fff;
+  background: var(--brand);
+  color: #000;
 }
 
 /* ---- Header content (brief-head) -------------------------------------- */
@@ -36,18 +39,19 @@
 
 .kicker {
   font-family: var(--font-head);
-  font-weight: 600;
-  font-size: 14px;
-  opacity: .85;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
   white-space: nowrap;
 }
 
 .briefTitle {
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: 31px;
-  line-height: 1.08;
-  letter-spacing: -.025em;
+  font-size: 33px;
+  line-height: 1.04;
+  letter-spacing: -.03em;
   text-wrap: balance;
   margin-top: 14px;
 }
@@ -55,7 +59,7 @@
 .lede {
   font-size: 15px;
   line-height: 1.5;
-  opacity: .9;
+  font-weight: 600;
   margin-top: 11px;
 }
 
@@ -67,16 +71,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 8px;
 }
 
-.secTight { margin-top: 4px; }
-.secNews { margin-top: 6px; }
-
 .icWrap {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
   display: grid;
   place-items: center;
   flex: none;
@@ -98,19 +99,20 @@
 .more {
   margin-left: auto;
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
 /* ---- Weather feature card --------------------------------------------- */
 .wxCard {
-  background: var(--grad-wx);
-  color: #fff;
-  border-radius: 26px;
-  padding: 21px 22px;
-  box-shadow: var(--sh-wx);
+  background: var(--blue);
+  color: #000;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
   position: relative;
   overflow: hidden;
 }
@@ -128,7 +130,7 @@
 
 .wxTemp {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 54px;
   line-height: .9;
   letter-spacing: -.04em;
@@ -155,35 +157,36 @@
   position: relative;
   z-index: 1;
   overflow-x: auto;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar { display: none; }
+  @include hide-scrollbar;
 }
 
 .wxH {
-  flex: 1 0 48px; // 적으면 늘어나 꽉 채우고, 많으면 48px 유지하며 가로 스크롤
-  background: rgba(255, 255, 255, .18);
-  border-radius: 16px;
+  flex: 1 0 48px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   padding: 11px 4px 10px;
   text-align: center;
 }
 
 .wxRain {
-  background: #fff;
-  color: var(--brand-ink);
+  background: var(--brand);
+  color: #000;
 }
 
-.hh { font-size: 11px; font-weight: 800; opacity: .92; }
+.hh { font-size: 11px; font-weight: 700; opacity: .92; }
 .he { font-size: 18px; margin: 6px 0 5px; line-height: 1; }
-.hd { font-size: 13px; font-weight: 800; font-family: var(--font-head); }
-.hp { font-size: 10px; font-weight: 800; margin-top: 3px; opacity: .9; }
+.hd { font-size: 13px; font-weight: 700; font-family: var(--font-head); }
+.hp { font-size: 10px; font-weight: 700; margin-top: 3px; opacity: .9; }
 
 /* ---- Rain / outing callout note --------------------------------------- */
 .note {
   display: flex;
   gap: 12px;
-  border-radius: 8px 22px 22px 22px;
+  border: 1px solid var(--border);
+  border-radius: 4px 16px 16px 16px;
   padding: 15px 17px;
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
 }
 
 .noteRain {
@@ -197,19 +200,21 @@
 
 .ntitle {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .ntxt {
   font-size: 13.5px;
+  font-weight: 600;
   line-height: 1.5;
   margin-top: 5px;
 
-  strong { font-weight: 800; }
+  strong { font-weight: 700; }
 }
 
 .nbadge {
@@ -219,11 +224,12 @@
   height: 22px;
   padding: 0 10px;
   border-radius: 999px;
+  border: 1px solid var(--border);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   font-family: var(--font-head);
   background: var(--blue);
-  color: #fff;
+  color: #000;
 }
 
 /* ---- Schedule list ---------------------------------------------------- */
@@ -233,20 +239,20 @@
   gap: 10px;
 }
 
-/* ---- Schedule empty state (일정 0개) ---------------------------------- */
 .emptyCard {
   display: flex;
   align-items: center;
   gap: 12px;
   background: var(--surface);
-  border-radius: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 15px 17px;
-  box-shadow: var(--sh-sm);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
 }
 
 .emptyT {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14.5px;
 }
 
@@ -260,9 +266,10 @@
 /* ---- Protein status card ---------------------------------------------- */
 .proCard {
   background: #fff;
-  border-radius: 26px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
   padding: 20px 22px;
-  box-shadow: var(--sh-md);
+  box-shadow: 0 2px 8px rgb(38 33 26 / .08);
 }
 
 .proTop {
@@ -273,7 +280,7 @@
 
 .proNow {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 36px;
   line-height: 1;
   color: var(--green-ink);
@@ -299,8 +306,9 @@
   height: 30px;
   padding: 0 13px;
   border-radius: 999px;
+  border: 1px solid var(--border);
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   background: var(--green-soft);
   color: var(--green-ink);
@@ -309,16 +317,16 @@
 .proBar {
   height: 14px;
   border-radius: 999px;
-  background: var(--green-soft);
+  border: 1px solid var(--border);
+  background: #fff;
   overflow: hidden;
   margin-top: 16px;
 
   > span {
     display: block;
     height: 100%;
-    width: 70%;
-    border-radius: 999px;
-    background: var(--grad-protein-bar);
+    background: var(--green);
+    transition: width 520ms var(--snap);
   }
 }
 
@@ -327,8 +335,8 @@
   justify-content: space-between;
   margin-top: 9px;
   font-size: 12px;
-  font-weight: 800;
-  color: var(--ink-3);
+  font-weight: 700;
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -347,7 +355,7 @@
   line-height: 1.5;
   color: var(--ink-2);
 
-  strong { color: var(--green-ink); font-weight: 800; }
+  strong { color: var(--green-ink); font-weight: 700; }
 }
 
 /* ---- FX / exchange ---------------------------------------------------- */
@@ -362,25 +370,27 @@
   align-items: center;
   gap: 13px;
   background: var(--surface);
-  border-radius: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 13px 16px;
-  box-shadow: var(--sh-sm);
+  @include press-soft();
 }
 
 .fxFlag {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
   flex: none;
   display: grid;
   place-items: center;
   font-size: 21px;
-  background: var(--surface-2);
+  background: #fff;
 }
 
 .fxCur {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
   white-space: nowrap;
 }
@@ -399,14 +409,14 @@
 
 .fxRate {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
 
 .fxChg {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
   display: flex;
@@ -427,11 +437,28 @@
 }
 
 /* ---- News ------------------------------------------------------------- */
+.newsRegions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @include respond-above($bp-md) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+.newsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .regH {
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-top: 6px;
 }
 
 .line {
@@ -450,28 +477,28 @@
 .ncard {
   display: flex;
   gap: 13px;
-  align-items: center;
+  align-items: flex-start;
   background: var(--surface);
-  border-radius: 20px;
-  padding: 14px 16px;
-  box-shadow: var(--sh-sm);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
   color: var(--ink);
   text-decoration: none;
-  transition: transform var(--dur-fast) var(--ease);
-
-  &:active { transform: scale(.985); }
+  @include press-soft();
 }
 
 .nrank {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
-  width: 22px;
-  height: 22px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
   flex: none;
   display: grid;
   place-items: center;
+  margin-top: 1px;
 }
 
 .rankCoral { background: var(--coral-soft); color: var(--coral-ink); }
