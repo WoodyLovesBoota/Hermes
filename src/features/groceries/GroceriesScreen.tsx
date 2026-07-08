@@ -14,12 +14,55 @@ import styles from './GroceriesScreen.module.scss';
 
 type Status = 'loading' | 'ready' | 'error';
 
+/**
+ * Add-item bar. Owns the draft locally so typing re-renders only this small
+ * component — not the whole checklist above it.
+ */
+function AddBar({ onCreated }: { onCreated: (item: CartItem) => void }) {
+  const [draft, setDraft] = useState('');
+
+  async function addItem() {
+    const name = draft.trim();
+    if (!name) return;
+    setDraft('');
+    try {
+      const created = await createCartItem({ name });
+      onCreated(created);
+      toast(`**${name}** 추가했어요 ✓`);
+    } catch {
+      setDraft(name); // restore so the user can retry
+    }
+  }
+
+  function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addItem();
+    }
+  }
+
+  return (
+    <div className={styles.add}>
+      <input
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={onKeyDown}
+        placeholder="항목 추가… (예: 사과 3개)"
+        aria-label="항목 추가"
+      />
+      <button type="button" className={styles.addBtn} onClick={addItem}>
+        <Icon name="plus" />
+        추가
+      </button>
+    </div>
+  );
+}
+
 /** Groceries (amber) — live checklist backed by the Hermes `/cart` API. */
 export function GroceriesScreen() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [status, setStatus] = useState<Status>('loading');
   const [error, setError] = useState<string | null>(null);
-  const [draft, setDraft] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const [saving, setSaving] = useState(false);
 
@@ -52,19 +95,6 @@ export function GroceriesScreen() {
     }
   }
 
-  async function addItem() {
-    const name = draft.trim();
-    if (!name) return;
-    setDraft('');
-    try {
-      const created = await createCartItem({ name });
-      setItems((prev) => [created, ...prev]); // backend lists newest-first
-      toast(`**${name}** 추가했어요 ✓`);
-    } catch {
-      setDraft(name); // restore so the user can retry
-    }
-  }
-
   // Save = clear the checked items from the cart (optimistic; revert on failure).
   async function saveChecked() {
     const targets = items.filter((i) => i.checked);
@@ -78,13 +108,6 @@ export function GroceriesScreen() {
       setItems(prev); // restore so nothing is silently lost
     } finally {
       setSaving(false);
-    }
-  }
-
-  function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      addItem();
     }
   }
 
@@ -160,19 +183,8 @@ export function GroceriesScreen() {
                 <p className={styles.state}>아직 담은 게 없어요. 아래에서 추가해보세요 🧺</p>
               )}
 
-              <div className={styles.add}>
-                <input
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  onKeyDown={onKeyDown}
-                  placeholder="항목 추가… (예: 사과 3개)"
-                  aria-label="항목 추가"
-                />
-                <button type="button" className={styles.addBtn} onClick={addItem}>
-                  <Icon name="plus" />
-                  추가
-                </button>
-              </div>
+              {/* backend lists newest-first, so prepend */}
+              <AddBar onCreated={(created) => setItems((prev) => [created, ...prev])} />
             </>
           )}
         </Board>

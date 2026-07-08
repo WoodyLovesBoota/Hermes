@@ -100,12 +100,56 @@ function Row({ item, d }: { item: FridgeItem; d: number | null }) {
   );
 }
 
+/**
+ * Add-item bar. Owns the draft locally so typing re-renders only this small
+ * component — not the whole inventory (rows, expiry math, grouping) above it.
+ */
+function AddBar({ onCreated }: { onCreated: (item: FridgeItem) => void }) {
+  const [draft, setDraft] = useState('');
+
+  async function addItem() {
+    const name = draft.trim();
+    if (!name) return;
+    try {
+      const created = await createFridgeItem({ name });
+      onCreated(created);
+      // Clear only if the user hasn't typed something new while the POST was in flight.
+      setDraft((cur) => (cur.trim() === name ? '' : cur));
+      toast(`**${name}** 담았어요 ❄️`);
+    } catch {
+      // Leave the draft untouched so the user can retry without losing input.
+    }
+  }
+
+  function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addItem();
+    }
+  }
+
+  return (
+    <SpanAll className={styles.add}>
+      <input
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={onKeyDown}
+        placeholder="냉장고에 넣기… (예: 우유 1L)"
+        aria-label="냉장고에 넣기"
+      />
+      <button type="button" className={styles.addBtn} onClick={addItem}>
+        <Icon name="plus" />
+        담기
+      </button>
+    </SpanAll>
+  );
+}
+
 /** Fridge (teal) — inventory backed by the Hermes `/fridge-items` API. */
 export function FridgeScreen() {
   const [items, setItems] = useState<FridgeItem[]>([]);
   const [status, setStatus] = useState<Status>('loading');
   const [error, setError] = useState<string | null>(null);
-  const [draft, setDraft] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
@@ -124,27 +168,6 @@ export function FridgeScreen() {
       });
     return () => controller.abort();
   }, [reloadKey]);
-
-  async function addItem() {
-    const name = draft.trim();
-    if (!name) return;
-    try {
-      const created = await createFridgeItem({ name });
-      setItems((prev) => [created, ...prev]); // backend lists newest-first
-      // Clear only if the user hasn't typed something new while the POST was in flight.
-      setDraft((cur) => (cur.trim() === name ? '' : cur));
-      toast(`**${name}** 담았어요 ❄️`);
-    } catch {
-      // Leave the draft untouched so the user can retry without losing input.
-    }
-  }
-
-  function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      addItem();
-    }
-  }
 
   const total = items.length;
 
@@ -241,19 +264,8 @@ export function FridgeScreen() {
                 </SpanAll>
               )}
 
-              <SpanAll className={styles.add}>
-                <input
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  onKeyDown={onKeyDown}
-                  placeholder="냉장고에 넣기… (예: 우유 1L)"
-                  aria-label="냉장고에 넣기"
-                />
-                <button type="button" className={styles.addBtn} onClick={addItem}>
-                  <Icon name="plus" />
-                  담기
-                </button>
-              </SpanAll>
+              {/* backend lists newest-first, so prepend */}
+              <AddBar onCreated={(created) => setItems((prev) => [created, ...prev])} />
             </>
           )}
         </Board>

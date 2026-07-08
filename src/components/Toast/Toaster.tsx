@@ -21,19 +21,30 @@ export function Toaster() {
   const nextId = useRef(1);
 
   useEffect(() => {
+    // Timers outliving the component would fire setState after unmount — track
+    // every pending id so cleanup can cancel them all.
+    const pending = new Set<number>();
+    function schedule(fn: () => void, ms: number) {
+      const t = window.setTimeout(() => {
+        pending.delete(t);
+        fn();
+      }, ms);
+      pending.add(t);
+    }
     function onToast(e: Event) {
       const { message, duration = 2600 } = (e as CustomEvent<ToastDetail>).detail;
       const id = nextId.current++;
       setItems((prev) => [...prev, { id, message, leaving: false }]);
-      window.setTimeout(() => {
+      schedule(() => {
         setItems((prev) => prev.map((t) => (t.id === id ? { ...t, leaving: true } : t)));
-        window.setTimeout(() => {
-          setItems((prev) => prev.filter((t) => t.id !== id));
-        }, 220);
+        schedule(() => setItems((prev) => prev.filter((t) => t.id !== id)), 220);
       }, duration);
     }
     window.addEventListener('charlos:toast', onToast);
-    return () => window.removeEventListener('charlos:toast', onToast);
+    return () => {
+      window.removeEventListener('charlos:toast', onToast);
+      for (const t of pending) window.clearTimeout(t);
+    };
   }, []);
 
   if (items.length === 0) return null;
