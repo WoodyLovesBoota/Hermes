@@ -11,7 +11,7 @@ import type { HermesRequest, HermesResponse, ChatResult } from '@/lib/hermes/typ
 const RESTAURANTS: ChatResult = {
   title: '성수 점심 맛집',
   tag: 'PICK 포함',
-  href: '/restaurants',
+  href: '/skills',
   ctaLabel: '맛집 리스트에서 전체 보기',
   items: [
     { emoji: '🍲', name: '소문난성수감자탕', sub: '한식 · ★ 4.6 · 도보 4분' },
@@ -22,7 +22,7 @@ const RESTAURANTS: ChatResult = {
 
 const DIET: ChatResult = {
   title: '오늘 식단',
-  href: '/diet',
+  href: '/skills',
   ctaLabel: '식단 관리에서 자세히 보기',
   items: [
     { emoji: '🥣', name: '아침 · 그릭요거트 볼', sub: '320 kcal · 단백질 18g' },
@@ -33,7 +33,7 @@ const DIET: ChatResult = {
 
 const MAIL: ChatResult = {
   title: '중요 · 액션 메일',
-  href: '/mail',
+  href: '/skills',
   ctaLabel: '메일 정리에서 전체 보기',
   items: [
     { emoji: '🏢', name: '우아한형제들', sub: '6월 정산 회신 · 6/10까지' },
@@ -44,7 +44,7 @@ const MAIL: ChatResult = {
 
 const GROCERIES: ChatResult = {
   title: '이번 주 장바구니',
-  href: '/groceries',
+  href: '/skills',
   ctaLabel: '장바구니에서 전체 보기',
   items: [
     { emoji: '🥬', name: '신선식품', sub: '대파 · 두부 · 애호박' },
@@ -54,7 +54,7 @@ const GROCERIES: ChatResult = {
 
 const PLACES: ChatResult = {
   title: '주말 가볼 곳',
-  href: '/places',
+  href: '/skills',
   ctaLabel: '가볼 곳에서 전체 보기',
   items: [
     { emoji: '🌿', name: '서울식물원', sub: '반나절 코스 · 오전 한산' },

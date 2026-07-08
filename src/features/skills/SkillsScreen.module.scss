@@ -21,3 +21,10 @@
 
 .c1 { left: 0; top: 16px; transform: scale(.82); }
 .c2 { left: 78px; top: 48px; transform: scale(.6); }
+
+.state {
+  padding: 20px 8px;
+  text-align: center;
+  color: var(--ink-2);
+  font-weight: 600;
+}

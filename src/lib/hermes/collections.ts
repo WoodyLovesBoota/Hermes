@@ -1,0 +1,111 @@
+import { buildQuery, parseJson } from './http';
+
+/**
+ * 제네릭 컬렉션 계약 타입 + 브라우저 클라이언트.
+ *
+ * 백엔드(NestJS)의 /api/collections 를 same-origin `/api/collections` 프록시
+ * (Route Handler, API 키는 서버 전용)를 통해 호출한다. 와이어 포맷은 백엔드
+ * 규약을 따라 snake_case (`display_name`, `created_at`, `default_view`).
+ *
+ * 필드 type 화이트리스트는 백엔드가 강제하므로, 프론트는 어떤 컬렉션이 와도
+ * 아래 FieldType 만 렌더하면 된다 (모르는 값은 text 폴백 — FieldValue 참고).
+ */
+
+export const FIELD_TYPES = ['text', 'link', 'image', 'tag', 'date', 'number', 'boolean'] as const;
+export type FieldType = (typeof FIELD_TYPES)[number];
+
+export type CollectionField = {
+  key: string;
+  /** 백엔드 화이트리스트를 통과한 값. 방어적으로 string 도 허용해 폴백한다. */
+  type: FieldType | (string & {});
+  label: string;
+};
+
+export type CollectionSchema = {
+  fields: CollectionField[];
+  default_view: 'table' | 'card';
+};
+
+export type Collection = {
+  name: string;
+  display_name: string;
+  /** 이모지 아이콘 문자열 (스킬 규약). 없을 수 있다. */
+  icon: string | null;
+  schema: CollectionSchema;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CollectionItem = {
+  id: string;
+  collection: string;
+  data: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ItemsPage = {
+  total: number;
+  limit: number;
+  offset: number;
+  items: CollectionItem[];
+};
+
+export type ItemsQuery = {
+  limit?: number;
+  offset?: number;
+  /** `created_at` / `updated_at` / 스키마 key */
+  sort?: string;
+  order?: 'asc' | 'desc';
+  /** data 전체 텍스트 검색 */
+  q?: string;
+};
+
+/** SSE `/api/events` 로 push 되는 변경 이벤트 (백엔드 규약). */
+export type ChangeEvent = {
+  type:
+    | 'collection_created'
+    | 'collection_updated'
+    | 'collection_deleted'
+    | 'items_created'
+    | 'item_updated'
+    | 'item_deleted';
+  collection: string;
+  count?: number;
+  id?: string;
+};
+
+export async function listCollections(signal?: AbortSignal): Promise<Collection[]> {
+  return parseJson(await fetch('/api/collections', { signal, cache: 'no-store' }));
+}
+
+export async function listItems(
+  name: string,
+  query: ItemsQuery = {},
+  signal?: AbortSignal,
+): Promise<ItemsPage> {
+  const qs = buildQuery({
+    limit: query.limit,
+    offset: query.offset,
+    sort: query.sort,
+    order: query.order,
+    q: query.q,
+  });
+  return parseJson(
+    await fetch(`/api/collections/${encodeURIComponent(name)}/items${qs}`, {
+      signal,
+      cache: 'no-store',
+    }),
+  );
+}
+
+export async function deleteItem(
+  name: string,
+  id: string,
+): Promise<{ id: string; deleted: true }> {
+  return parseJson(
+    await fetch(`/api/collections/${encodeURIComponent(name)}/items/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+  );
+}

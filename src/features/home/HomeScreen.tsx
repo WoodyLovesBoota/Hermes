@@ -16,20 +16,12 @@ import { CharlosFace } from '@/components/CharlosFace/CharlosFace';
 import { Display } from '@/components/Display/Display';
 import { Button } from '@/components/Button/Button';
 import { SheetHeader } from '@/components/SheetHeader/SheetHeader';
-import { SkillTile } from '@/components/SkillTile/SkillTile';
 import { ListRow } from '@/components/ListRow/ListRow';
 import { Tag } from '@/components/Tag/Tag';
 import { SpeechBubble } from '@/components/SpeechBubble/SpeechBubble';
-import type { TileColor } from '@/components/Tile/Tile';
+import { HomeShortcuts } from './HomeShortcuts';
 import { cx } from '@/lib/cx';
 import styles from './HomeScreen.module.scss';
-
-const SHORTCUTS: Array<{ color: TileColor; emoji: string; name: string; sub: string; href: string }> = [
-  { color: 'blue', emoji: '🌿', name: '가볼 곳', sub: '주말 나들이 3곳', href: '/places' },
-  { color: 'green', emoji: '🥗', name: '오늘 식단', sub: '1,420 / 2,100 kcal', href: '/diet' },
-  { color: 'amber', emoji: '🧺', name: '장바구니', sub: '이번 주 장 볼 거', href: '/groceries' },
-  { color: 'teal', emoji: '🧊', name: '냉장고', sub: '곧 먹어야 할 것 3개', href: '/fridge' },
-];
 
 const SCHEDULE = [
   { lead: '🗓️', bg: 'var(--brand-soft)', title: '성수 점심 미팅', sub: '12:30 · 서울숲 보울샐러드', soon: true },
@@ -72,8 +64,8 @@ export function HomeScreen() {
             </Lede>
           </div>
 
-          <Button variant="light" block icon="play" href="/briefing">
-            오늘 브리핑 보기
+          <Button variant="light" block icon="play" href="/skills">
+            내 스킬 보기
           </Button>
         </HeroContent>
       </Hero>
@@ -84,9 +76,7 @@ export function HomeScreen() {
             <SheetHeader title="바로가기" more={<Link href="/skills">전체 스킬</Link>} />
           </SpanAll>
           <SpanAll className={styles.shortcuts}>
-            {SHORTCUTS.map((s) => (
-              <SkillTile key={s.name} color={s.color} emoji={s.emoji} name={s.name} sub={s.sub} href={s.href} />
-            ))}
+            <HomeShortcuts />
           </SpanAll>
 
           <SpanAll>

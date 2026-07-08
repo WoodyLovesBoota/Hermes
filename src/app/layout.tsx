@@ -4,6 +4,7 @@ import { IconSprite } from '@/components/IconSprite/IconSprite';
 import { Shell } from '@/components/Shell/Shell';
 import { BottomNav } from '@/components/BottomNav/BottomNav';
 import { Toaster } from '@/components/Toast/Toaster';
+import { CollectionsProvider } from '@/features/collections/CollectionsProvider';
 import './globals.scss';
 
 const hanken = Hanken_Grotesk({
@@ -40,8 +41,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <IconSprite />
-        <Shell>{children}</Shell>
-        <BottomNav />
+        {/* 컬렉션 목록 + SSE 구독을 앱 전역에 공급 (사이드바·스킬 허브·동적 탭 공유) */}
+        <CollectionsProvider>
+          <Shell>{children}</Shell>
+          <BottomNav />
+        </CollectionsProvider>
         <Toaster />
       </body>
     </html>

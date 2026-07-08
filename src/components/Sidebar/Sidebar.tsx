@@ -5,29 +5,22 @@ import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/Icon/Icon';
 import { CharlosFace } from '@/components/CharlosFace/CharlosFace';
 import type { IconName } from '@/components/icons';
+import { collectionAccent, useCollections } from '@/features/collections/CollectionsProvider';
 import { cx } from '@/lib/cx';
 import styles from './Sidebar.module.scss';
 
-type Primary = { href: string; label: string; icon: IconName; count?: string };
-type Skill = { href: string; label: string; accent: string; count: string };
+type Primary = { href: string; label: string; icon: IconName };
 
 const PRIMARY: Primary[] = [
   { href: '/home', label: '홈', icon: 'home' },
-  { href: '/chat', label: '채팅', icon: 'chat', count: '1' },
-  { href: '/skills', label: '스킬', icon: 'grid', count: '4' },
-  { href: '/briefing', label: '오늘 브리핑', icon: 'report' },
-];
-
-const SKILLS: Skill[] = [
-  { href: '/places', label: '가볼 곳', accent: 'blue', count: '7' },
-  { href: '/diet', label: '식단 관리', accent: 'green', count: '68%' },
-  { href: '/groceries', label: '장바구니', accent: 'amber', count: '9' },
-  { href: '/fridge', label: '냉장고', accent: 'teal', count: '23' },
+  { href: '/chat', label: '채팅', icon: 'chat' },
+  { href: '/skills', label: '스킬', icon: 'grid' },
 ];
 
 /** Persistent desktop sidebar (handoff `.sidebar`). Hidden below 1024px. */
 export function Sidebar() {
   const pathname = usePathname();
+  const { collections } = useCollections();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -49,26 +42,34 @@ export function Sidebar() {
           >
             <Icon name={item.icon} size={22} className={styles.ico} />
             {item.label}
-            {item.count && <span className={styles.count}>{item.count}</span>}
+            {item.href === '/skills' && collections && collections.length > 0 && (
+              <span className={styles.count}>{collections.length}</span>
+            )}
           </Link>
         ))}
       </nav>
 
-      <div className={styles.group}>
-        <div className={styles.label}>내 스킬</div>
-        {SKILLS.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            data-accent={item.accent}
-            className={cx(styles.item, isActive(item.href) && styles.active)}
-          >
-            <span className={styles.dot} style={{ background: `var(--${item.accent})` }} />
-            {item.label}
-            <span className={styles.count}>{item.count}</span>
-          </Link>
-        ))}
-      </div>
+      {/* 내 스킬 = 동적 컬렉션 탭. 생성순, SSE 로 실시간 추가/제거된다. */}
+      {collections && collections.length > 0 && (
+        <div className={styles.group}>
+          <div className={styles.label}>내 스킬</div>
+          {collections.map((c, i) => {
+            const href = `/c/${c.name}`;
+            const accent = collectionAccent(i);
+            return (
+              <Link
+                key={c.name}
+                href={href}
+                data-accent={accent}
+                className={cx(styles.item, isActive(href) && styles.active)}
+              >
+                <span className={styles.dot} style={{ background: `var(--${accent})` }} />
+                {c.display_name}
+              </Link>
+            );
+          })}
+        </div>
+      )}
 
       <div className={styles.foot}>
         <div className={styles.card}>

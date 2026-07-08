@@ -10,8 +10,8 @@ type SkillCardProps = {
   emoji: string;
   name: string;
   sub: string;
-  /** Count / status badge on the right, e.g. "12곳" or "68%". */
-  count: string;
+  /** Optional count / status badge on the right, e.g. "12곳" or "68%". */
+  count?: string;
   href: string;
   /** Optional live badge next to the name, e.g. "점심". */
   live?: string;
@@ -44,7 +44,7 @@ export function SkillCard({ color, emoji, name, sub, count, href, live }: SkillC
         <div className={styles.skSub}>{sub}</div>
       </div>
       <div className={styles.skMeta}>
-        <span className={styles.skCount}>{count}</span>
+        {count && <span className={styles.skCount}>{count}</span>}
         <span className={styles.skGo}>
           <Icon name="chevron-right" size={19} />
         </span>

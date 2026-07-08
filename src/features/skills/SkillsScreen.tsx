@@ -1,31 +1,33 @@
+'use client';
+
 import { AppScreen, RouteBody, Board, SpanAll } from '@/components/AppScreen/AppScreen';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { Display } from '@/components/Display/Display';
 import { SheetHeader } from '@/components/SheetHeader/SheetHeader';
-import { SkillCard, type SkillColor } from '@/components/SkillCard/SkillCard';
+import { SkillCard } from '@/components/SkillCard/SkillCard';
 import { SpeechBubble } from '@/components/SpeechBubble/SpeechBubble';
 import { Cloud } from '@/components/Cloud/Cloud';
 import { cx } from '@/lib/cx';
-import { AddSkillSheet } from './AddSkillSheet';
+import {
+  collectionAccent,
+  collectionEmoji,
+  useCollections,
+} from '@/features/collections/CollectionsProvider';
 import styles from './SkillsScreen.module.scss';
 
-const SKILLS: Array<{
-  color: SkillColor;
-  emoji: string;
-  name: string;
-  sub: string;
-  count: string;
-  href: string;
-  live?: string;
-}> = [
-  { color: 'blue', emoji: '🌿', name: '가볼 곳', sub: '주말 나들이 코스 7곳', count: '7곳', href: '/places' },
-  { color: 'green', emoji: '🥗', name: '식단 관리', sub: '오늘 1,420 / 2,100 kcal', count: '68%', href: '/diet' },
-  { color: 'amber', emoji: '🧺', name: '장바구니', sub: '이번 주 장 볼 거 · 자동 4건', count: '9개', href: '/groceries' },
-  { color: 'teal', emoji: '🧊', name: '냉장고', live: 'D-1', sub: '총 23개 · 곧 먹어야 할 것 3개', count: '23개', href: '/fridge' },
-];
+/** 필드 라벨 몇 개를 이어붙인 한 줄 소개. */
+function fieldSummary(labels: string[]): string {
+  const head = labels.slice(0, 3).join(' · ');
+  return labels.length > 3 ? `${head} 외 ${labels.length - 3}개` : head;
+}
 
-/** Skills hub — lists every active skill; the grid tab lands here before any detail screen. */
+/**
+ * Skills hub — 백엔드 컬렉션 목록을 그대로 렌더하는 동적 허브.
+ * 새 스킬(컬렉션)이 등록되면 SSE 로 즉시 카드가 늘어난다.
+ */
 export function SkillsScreen() {
+  const { collections, error } = useCollections();
+
   return (
     <AppScreen accent="brand">
       <SkillHeader title="스킬" rightIcon="search" rightLabel="검색" back={false}>
@@ -47,29 +49,40 @@ export function SkillsScreen() {
       <RouteBody>
         <Board>
           <SpanAll>
-            <SheetHeader title="내 스킬" more="4개 활성화" />
+            <SheetHeader
+              title="내 스킬"
+              more={collections ? `${collections.length}개 활성화` : '불러오는 중…'}
+            />
           </SpanAll>
 
-          {SKILLS.map((s) => (
+          {error && (
+            <SpanAll>
+              <p className={styles.state}>스킬 목록을 불러오지 못했어요. 백엔드가 켜져 있는지 확인해주세요.</p>
+            </SpanAll>
+          )}
+
+          {collections?.map((c, i) => (
             <SkillCard
-              key={s.name}
-              color={s.color}
-              emoji={s.emoji}
-              name={s.name}
-              sub={s.sub}
-              count={s.count}
-              href={s.href}
-              live={s.live}
+              key={c.name}
+              color={collectionAccent(i)}
+              emoji={collectionEmoji(c.icon)}
+              name={c.display_name}
+              sub={fieldSummary(c.schema.fields.map((f) => f.label))}
+              href={`/c/${c.name}`}
             />
           ))}
 
+          {collections && collections.length === 0 && !error && (
+            <SpanAll>
+              <p className={styles.state}>아직 스킬이 없어요.</p>
+            </SpanAll>
+          )}
+
           <SpanAll>
             <SpeechBubble>
-              필요한 스킬이 더 있나요? <strong>채팅으로 말</strong>해주시면 새 스킬을 추가해드릴게요 🙂
+              필요한 스킬이 있나요? <strong>텔레그램으로 차를로스에게 말</strong>해주시면 새 스킬과 탭이
+              자동으로 생겨요 🙂
             </SpeechBubble>
-          </SpanAll>
-          <SpanAll>
-            <AddSkillSheet />
           </SpanAll>
         </Board>
       </RouteBody>
