@@ -1,0 +1,169 @@
+@use '@/styles/tokens' as *;
+
+// ── 히어로 메타 필 (handoff 1i: ⏱ 20분 · 🍽 2인분 · 6 스텝) ────────────────
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pill {
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+a.pill:hover {
+  background: #fff;
+}
+
+.state {
+  padding: 28px 8px;
+  text-align: center;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.retry {
+  margin: 8px auto 0;
+  display: block;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--card, #fff);
+  box-shadow: var(--sh-btn-light);
+  font-weight: 700;
+  color: var(--ink);
+
+  &:hover {
+    background: var(--brand-tint);
+  }
+}
+
+// ── 재료 / 메모 카드 ─────────────────────────────────────────────────────────
+
+.infoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px 17px;
+  margin-bottom: 14px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--sh-sm);
+}
+
+.infoLabel {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  background: var(--bg-sunk);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.noteText {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+// ── 스텝 타임라인 (handoff 1i) ───────────────────────────────────────────────
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 6px;
+  margin-bottom: 14px;
+}
+
+.line {
+  position: absolute;
+  left: 21px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.num {
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.numDone {
+  background: var(--green);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.stepCard {
+  flex: 1;
+  padding: 14px 16px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--sh-sm);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.stepCardDone {
+  background: var(--green-tint);
+  border: 1.5px solid var(--green-soft);
+  box-shadow: none;
+  font-weight: 800;
+}
+
+.delete {
+  margin: 4px auto 0;
+  display: block;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-3);
+
+  &:hover {
+    background: var(--coral-soft);
+    color: var(--coral-ink);
+  }
+}

@@ -1,0 +1,96 @@
+@use '@/styles/tokens' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media (min-width: $bp-sm) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card-lg);
+  box-shadow: var(--sh-sm);
+
+  &:hover {
+    background: var(--brand-tint);
+  }
+}
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--bg-sunk);
+  font-size: 24px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16.5px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: var(--bg-sunk);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+.sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.del {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  color: var(--ink-3);
+
+  &:hover {
+    background: var(--brand-soft);
+    color: var(--ink);
+  }
+}
+
+.go {
+  flex: none;
+  color: var(--ink-3);
+  display: inline-flex;
+}

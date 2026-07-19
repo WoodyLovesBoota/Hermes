@@ -8,6 +8,7 @@ import { SkillCard } from '@/components/SkillCard/SkillCard';
 import { SpeechBubble } from '@/components/SpeechBubble/SpeechBubble';
 import { Cloud } from '@/components/Cloud/Cloud';
 import { cx } from '@/lib/cx';
+import { asView, VIEW_LABELS } from '@/lib/hermes/collections';
 import {
   collectionAccent,
   collectionEmoji,
@@ -68,6 +69,7 @@ export function SkillsScreen() {
               emoji={collectionEmoji(c.icon)}
               name={c.display_name}
               sub={fieldSummary(c.schema.fields.map((f) => f.label))}
+              count={VIEW_LABELS[asView(c.schema.default_view)]}
               href={`/c/${c.name}`}
             />
           ))}

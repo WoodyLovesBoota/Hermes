@@ -1,4 +1,4 @@
-import { buildQuery, parseJson } from './http';
+import { buildQuery, parseJson, patchJson } from './http';
 
 /**
  * 제네릭 컬렉션 계약 타입 + 브라우저 클라이언트.
@@ -14,6 +14,26 @@ import { buildQuery, parseJson } from './http';
 export const FIELD_TYPES = ['text', 'link', 'image', 'tag', 'date', 'number', 'boolean'] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
+export const VIEW_TYPES = ['table', 'card', 'bento', 'checklist', 'feed', 'dashboard', 'board', 'steps'] as const;
+export type ViewType = (typeof VIEW_TYPES)[number];
+
+/** 스킬 허브 배지·상세 메타 라인에 쓰는 한국어 뷰 이름. */
+export const VIEW_LABELS: Record<ViewType, string> = {
+  table: '테이블',
+  card: '카드',
+  bento: '벤또',
+  checklist: '체크리스트',
+  feed: '피드',
+  dashboard: '대시보드',
+  board: '보드',
+  steps: '스텝',
+};
+
+/** 백엔드보다 프론트가 오래된 경우 등 모르는 view 값은 table 로 폴백. */
+export function asView(value: string | undefined): ViewType {
+  return (VIEW_TYPES as readonly string[]).includes(value ?? '') ? (value as ViewType) : 'table';
+}
+
 export type CollectionField = {
   key: string;
   /** 백엔드 화이트리스트를 통과한 값. 방어적으로 string 도 허용해 폴백한다. */
@@ -23,7 +43,8 @@ export type CollectionField = {
 
 export type CollectionSchema = {
   fields: CollectionField[];
-  default_view: 'table' | 'card';
+  /** 백엔드 화이트리스트를 통과한 값. 방어적으로 string 도 허용해 asView 로 폴백한다. */
+  default_view: ViewType | (string & {});
 };
 
 export type Collection = {
@@ -96,6 +117,34 @@ export async function listItems(
       signal,
       cache: 'no-store',
     }),
+  );
+}
+
+/** 아이템 단건 조회 — 스텝 뷰의 목록 → 상세 화면. */
+export async function getItem(
+  name: string,
+  id: string,
+  signal?: AbortSignal,
+): Promise<CollectionItem> {
+  return parseJson(
+    await fetch(
+      `/api/collections/${encodeURIComponent(name)}/items/${encodeURIComponent(id)}`,
+      { signal, cache: 'no-store' },
+    ),
+  );
+}
+
+/** 아이템 부분 수정 — 체크리스트 뷰의 완료 토글 등. 본문은 바꿀 key 만 담는다. */
+export async function updateItem(
+  name: string,
+  id: string,
+  patch: Record<string, unknown>,
+): Promise<CollectionItem> {
+  return parseJson(
+    await patchJson(
+      `/api/collections/${encodeURIComponent(name)}/items/${encodeURIComponent(id)}`,
+      patch,
+    ),
   );
 }
 

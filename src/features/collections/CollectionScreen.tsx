@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { AppScreen, RouteBody, Board, SpanAll, type Accent } from '@/components/AppScreen/AppScreen';
 import { SkillHeader } from '@/components/SkillHeader/SkillHeader';
 import { Display } from '@/components/Display/Display';
@@ -8,13 +8,24 @@ import { Icon } from '@/components/Icon/Icon';
 import { cx } from '@/lib/cx';
 import { toast } from '@/lib/toast';
 import {
+  asView,
   deleteItem,
   listItems,
+  updateItem,
+  VIEW_LABELS,
   type Collection,
   type CollectionItem,
+  type ViewType,
 } from '@/lib/hermes/collections';
 import { collectionAccent, collectionEmoji, useCollections } from './CollectionsProvider';
 import { FieldValue } from './FieldValue';
+import { BentoView } from './views/BentoView';
+import { BoardView } from './views/BoardView';
+import { ChecklistView } from './views/ChecklistView';
+import { DashboardView } from './views/DashboardView';
+import { FeedView } from './views/FeedView';
+import { StepsView } from './views/StepsView';
+import { boardRoles, checklistRoles, dashboardRoles, stepsRoles } from './views/roles';
 import styles from './CollectionScreen.module.scss';
 
 type Status = 'loading' | 'ready' | 'error';
@@ -109,6 +120,21 @@ export function CollectionScreen({ name }: { name: string }) {
     }
   }
 
+  async function onToggle(item: CollectionItem, next: boolean) {
+    const doneKey = collection ? checklistRoles(collection).done?.key : undefined;
+    if (!doneKey) return;
+    const prev = items;
+    setItems((cur) =>
+      cur.map((i) => (i.id === item.id ? { ...i, data: { ...i.data, [doneKey]: next } } : i)),
+    ); // 낙관적 토글 — 실패 시 되돌린다
+    try {
+      await updateItem(name, item.id, { [doneKey]: next });
+    } catch {
+      setItems(prev);
+      toast('변경에 실패했어요. 다시 시도해주세요.');
+    }
+  }
+
   function toggleSort(key: string) {
     setOffset(0);
     setSort((cur) =>
@@ -139,9 +165,23 @@ export function CollectionScreen({ name }: { name: string }) {
     );
   }
 
-  const view = collection.schema.default_view;
+  // 스킬이 고른 레이아웃. 필수 필드(대시보드=number, 보드=tag, 스텝=steps text)가
+  // 없으면 렌더 가능한 카드 뷰로 폴백해 화면이 비지 않게 한다.
+  const requested = asView(collection.schema.default_view);
+  const view: ViewType =
+    (requested === 'dashboard' && !dashboardRoles(collection).hero) ||
+    (requested === 'board' && !boardRoles(collection).status) ||
+    (requested === 'steps' && !stepsRoles(collection).steps)
+      ? 'card'
+      : requested;
   const fields = collection.schema.fields;
   const canLoadMore = items.length < total;
+
+  const checklistDone = view === 'checklist' ? checklistRoles(collection).done : undefined;
+  const doneCount = checklistDone
+    ? items.filter((i) => Boolean(i.data[checklistDone.key])).length
+    : null;
+  const showToolbar = view !== 'bento' && view !== 'dashboard';
 
   return (
     <AppScreen accent={accent}>
@@ -158,23 +198,33 @@ export function CollectionScreen({ name }: { name: string }) {
           {collectionEmoji(collection.icon)} {collection.display_name}
         </Display>
         <div className={styles.meta}>
-          총 {total}개 · {view === 'card' ? '카드 뷰' : '테이블 뷰'}
+          총 {total}개{doneCount !== null && ` · ${doneCount}개 완료`} · {VIEW_LABELS[view]} 뷰
         </div>
+        {doneCount !== null && items.length > 0 && (
+          <div className={styles.headTrack}>
+            <span
+              className={styles.headFill}
+              style={{ '--w': `${Math.round((doneCount / items.length) * 100)}%` } as CSSProperties}
+            />
+          </div>
+        )}
       </SkillHeader>
 
       <RouteBody>
         <Board cols={1}>
-          <div className={styles.toolbar}>
-            <div className={styles.search}>
-              <Icon name="search" size={18} />
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                placeholder="검색…"
-                aria-label={`${collection.display_name} 검색`}
-              />
+          {showToolbar && (
+            <div className={styles.toolbar}>
+              <div className={styles.search}>
+                <Icon name="search" size={18} />
+                <input
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  placeholder="검색…"
+                  aria-label={`${collection.display_name} 검색`}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {status === 'loading' && <p className={styles.state}>불러오는 중… ⏳</p>}
 
@@ -277,6 +327,47 @@ export function CollectionScreen({ name }: { name: string }) {
                   </article>
                 ))}
               </div>
+            </SpanAll>
+          )}
+
+          {status === 'ready' && items.length > 0 && view === 'checklist' && (
+            <SpanAll>
+              <ChecklistView
+                collection={collection}
+                items={items}
+                onToggle={onToggle}
+                onDelete={onDelete}
+              />
+            </SpanAll>
+          )}
+
+          {status === 'ready' && items.length > 0 && view === 'feed' && (
+            <SpanAll>
+              <FeedView collection={collection} items={items} onDelete={onDelete} />
+            </SpanAll>
+          )}
+
+          {status === 'ready' && items.length > 0 && view === 'board' && (
+            <SpanAll>
+              <BoardView collection={collection} items={items} onDelete={onDelete} />
+            </SpanAll>
+          )}
+
+          {status === 'ready' && items.length > 0 && view === 'bento' && (
+            <SpanAll>
+              <BentoView collection={collection} items={items} onDelete={onDelete} />
+            </SpanAll>
+          )}
+
+          {status === 'ready' && items.length > 0 && view === 'dashboard' && (
+            <SpanAll>
+              <DashboardView collection={collection} items={items} />
+            </SpanAll>
+          )}
+
+          {status === 'ready' && items.length > 0 && view === 'steps' && (
+            <SpanAll>
+              <StepsView collection={collection} items={items} onDelete={onDelete} />
             </SpanAll>
           )}
 

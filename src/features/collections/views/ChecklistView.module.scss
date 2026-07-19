@@ -1,0 +1,101 @@
+@use '@/styles/tokens' as *;
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupLabel {
+  padding: 2px 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card-lg);
+  box-shadow: var(--sh-sm);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 18px;
+
+  & + & {
+    border-top: 1px solid var(--border);
+  }
+}
+
+.checkbox {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm);
+  border: 2px solid var(--border-strong);
+  background: none;
+  color: #fff;
+
+  .done & {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .done & {
+    color: var(--ink-3);
+    text-decoration: line-through;
+  }
+}
+
+.badge {
+  flex: none;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  background: var(--bg-sunk);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+
+  .done & {
+    color: var(--ink-3);
+  }
+}
+
+.del {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  color: var(--ink-3);
+
+  &:hover {
+    background: var(--brand-soft);
+    color: var(--ink);
+  }
+}

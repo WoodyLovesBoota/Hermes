@@ -6,6 +6,24 @@
   color: var(--ink-2);
 }
 
+// 체크리스트 뷰: 히어로(액센트) 안의 완료 진행률 바 (handoff 1e)
+.headTrack {
+  margin-top: 12px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 55%);
+  overflow: hidden;
+}
+
+.headFill {
+  display: block;
+  width: var(--w, 0%);
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  transition: width 0.25s ease;
+}
+
 .toolbar {
   display: flex;
   gap: 10px;

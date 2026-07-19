@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+body{margin:0;background:#D8D3CA;font-family:Pretendard,system-ui,sans-serif;color:#1b1b1b;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+
+<section style="padding:60px 60px 90px;display:flex;flex-direction:column;gap:30px">
+  <div style="display:flex;align-items:baseline;gap:12px">
+    <span style="font-size:13px;font-weight:800;background:#1b1b1b;color:#fff;border-radius:6px;padding:5px 10px">1</span>
+    <span style="font-size:15px;font-weight:700;max-width:900px">Charlos 스킬 앱 리디자인 — 홈(스킬 목록) + 스킬 상세 뷰 템플릿 라이브러리 (테이블·카드·벤또·체크리스트·피드·대시보드·보드)</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:44px;align-items:flex-start">
+
+  <!-- ============================================================= 1a HOME -->
+  <div id="1a" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1a" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1a</a><span style="font-size:13.5px;font-weight:700;color:#555">홈 · 스킬 목록</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="홈 스킬 목록">
+
+      <!-- pink header -->
+      <div style="background:#E9C4D7;border-radius:0 0 32px 32px;padding-bottom:24px;position:relative;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 24px 0"><div style="font-size:27px;font-weight:800;letter-spacing:-.02em">스킬</div><div style="width:47px;height:47px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.08)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></div></div>
+        <div style="position:relative;height:92px;margin-top:2px">
+          <div style="position:absolute;left:24px;top:34px;width:74px;height:30px;background:#fff;opacity:.85;border-radius:30px"></div>
+          <div style="position:absolute;left:56px;top:22px;width:50px;height:32px;background:#fff;opacity:.85;border-radius:32px"></div>
+          <div style="position:absolute;left:118px;top:50px;width:48px;height:26px;background:#fff;opacity:.7;border-radius:26px"></div>
+          <div style="position:absolute;left:150px;top:40px;width:34px;height:24px;background:#fff;opacity:.7;border-radius:24px"></div>
+          <div style="position:absolute;left:176px;top:34px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 5px 12px rgba(0,0,0,.1)">🧊</div>
+          <div style="position:absolute;left:230px;top:8px;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 6px 14px rgba(0,0,0,.1)">🧺</div>
+          <div style="position:absolute;left:288px;top:36px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 5px 12px rgba(0,0,0,.1)">🥗</div>
+          <div style="position:absolute;left:322px;top:4px;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:29px;box-shadow:0 6px 14px rgba(0,0,0,.1)">🌿</div>
+        </div>
+        <div style="padding:8px 24px 0;font-size:39px;font-weight:800;line-height:1.12;letter-spacing:-.03em">무엇을<br>도와드릴까요?</div>
+      </div>
+
+      <!-- body -->
+      <div style="flex:1;overflow:hidden;padding:22px 20px 104px;display:flex;flex-direction:column;gap:14px;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 4px"><span style="font-size:20px;font-weight:800">내 스킬</span><span style="font-size:13.5px;font-weight:700;color:#8e8e8e">4개 활성화</span></div>
+
+        <div style="display:flex;align-items:center;gap:15px;background:#fff;border-radius:24px;padding:17px;box-shadow:0 2px 14px rgba(0,0,0,.05)">
+          <div style="width:58px;height:58px;border-radius:17px;background:#D3E4F5;display:grid;place-items:center;font-size:29px;flex:none">📍</div>
+          <div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1"><div style="font-size:19px;font-weight:800;letter-spacing:-.01em">장소 저장</div><div style="font-size:13px;font-weight:600;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">이름 · 구글맵 · 분류 외 2개</div></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none"><span style="font-size:10.5px;font-weight:800;color:#7a7a7a;background:#F0EEE9;border-radius:999px;padding:3px 9px">테이블</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4c4c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:15px;background:#fff;border-radius:24px;padding:17px;box-shadow:0 2px 14px rgba(0,0,0,.05)">
+          <div style="width:58px;height:58px;border-radius:17px;background:#D6EBD8;display:grid;place-items:center;font-size:29px;flex:none">🛒</div>
+          <div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1"><div style="font-size:19px;font-weight:800;letter-spacing:-.01em">장바구니</div><div style="font-size:13px;font-weight:600;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">상품명 · 수량 · 단위 외 5개</div></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none"><span style="font-size:10.5px;font-weight:800;color:#7a7a7a;background:#F0EEE9;border-radius:999px;padding:3px 9px">체크리스트</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4c4c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:15px;background:#fff;border-radius:24px;padding:17px;box-shadow:0 2px 14px rgba(0,0,0,.05)">
+          <div style="width:58px;height:58px;border-radius:17px;background:#EFE6C7;display:grid;place-items:center;font-size:29px;flex:none">📰</div>
+          <div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1"><div style="font-size:19px;font-weight:800;letter-spacing:-.01em">주요 뉴스 9개 브리핑</div><div style="font-size:13px;font-weight:600;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">지역 · 순번 · 기사 제목 외 6개</div></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none"><span style="font-size:10.5px;font-weight:800;color:#7a7a7a;background:#F0EEE9;border-radius:999px;padding:3px 9px">벤또</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4c4c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:15px;background:#fff;border-radius:24px;padding:17px;box-shadow:0 2px 14px rgba(0,0,0,.05)">
+          <div style="width:58px;height:58px;border-radius:17px;background:#CDE7E6;display:grid;place-items:center;font-size:29px;flex:none">💼</div>
+          <div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1"><div style="font-size:19px;font-weight:800;letter-spacing:-.01em">싱가포르 UX 채용</div><div style="font-size:13px;font-weight:600;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">직무 · 회사 · 채용 링크 외 7개</div></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none"><span style="font-size:10.5px;font-weight:800;color:#7a7a7a;background:#F0EEE9;border-radius:999px;padding:3px 9px">보드</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4c4c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+        </div>
+
+        <div style="display:flex;gap:11px;align-items:flex-start;padding:4px 2px 0">
+          <div style="width:40px;height:40px;border-radius:50%;background:#8FCE7C;display:grid;place-items:center;font-size:20px;flex:none">😌</div>
+          <div style="background:#fff;border-radius:20px;border-top-left-radius:6px;padding:14px 16px;font-size:13.5px;font-weight:600;line-height:1.55;box-shadow:0 2px 10px rgba(0,0,0,.05)">필요한 스킬이 있나요? <b style="color:#C56B96">텔레그램으로 차를로스에게 말</b>해주시면 새 스킬과 탭이 자동으로 생겨요 🙂</div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= 1b TABLE -->
+  <div id="1b" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1b" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1b</a><span style="font-size:13.5px;font-weight:700;color:#555">테이블 뷰 · 구조화된 표 데이터</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="스킬 상세 테이블 뷰">
+
+      <div style="background:#B9D2ED;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:8px 20px 0"><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08);flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div><span style="font-size:17px;font-weight:700">장소 저장</span><div style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"></path><path d="M20 5v6h-6"></path></svg></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 24px 0"><span style="font-size:32px">📍</span><span style="font-size:33px;font-weight:800;letter-spacing:-.02em">장소 저장</span></div>
+        <div style="padding:8px 24px 0;font-size:15px;font-weight:700;color:#4f6484">총 13개 · 테이블 뷰</div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;padding:18px 18px 104px;display:flex;flex-direction:column;gap:16px;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+        <div style="display:flex;align-items:center;gap:11px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,.04)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b4b4b4" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="font-size:15px;font-weight:600;color:#b0b0b0">검색...</span></div>
+
+        <div style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)">
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;font-size:13px;font-weight:800;color:#8a8a8a"><span>이름</span><span>구글맵</span></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-top:1px solid #F0EEE9;align-items:center"><span style="font-size:15px;font-weight:600">Lau Pa Sat</span><a style="font-size:13.5px;font-weight:700;color:#2a6fdb;text-decoration:underline">google.com ↗</a></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-top:1px solid #F0EEE9;align-items:center"><span style="font-size:15px;font-weight:600;line-height:1.3">Violet Oon Singapore (National Kitchen)</span><a style="font-size:13.5px;font-weight:700;color:#2a6fdb;text-decoration:underline">google.com ↗</a></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-top:1px solid #F0EEE9;align-items:center"><span style="font-size:15px;font-weight:600">Wah Lok Cantonese Restaurant</span><a style="font-size:13.5px;font-weight:700;color:#2a6fdb;text-decoration:underline">google.com ↗</a></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-top:1px solid #F0EEE9;align-items:center"><span style="font-size:15px;font-weight:600">Song Fa Bak Kut Teh</span><a style="font-size:13.5px;font-weight:700;color:#2a6fdb;text-decoration:underline">google.com ↗</a></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-top:1px solid #F0EEE9;align-items:center"><span style="font-size:15px;font-weight:600">Tian Tian Hainanese Chicken Rice</span><a style="font-size:13.5px;font-weight:700;color:#2a6fdb;text-decoration:underline">google.com ↗</a></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-top:1px solid #F0EEE9;align-items:center"><span style="font-size:15px;font-weight:600">Candlenut</span><a style="font-size:13.5px;font-weight:700;color:#2a6fdb;text-decoration:underline">google.com ↗</a></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-top:1px solid #F0EEE9;align-items:center"><span style="font-size:15px;font-weight:600">Burnt Ends</span><a style="font-size:13.5px;font-weight:700;color:#2a6fdb;text-decoration:underline">google.com ↗</a></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= 1c CARD -->
+  <div id="1c" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1c" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1c</a><span style="font-size:13.5px;font-weight:700;color:#555">카드 뷰 · 속성이 많은 항목</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="스킬 상세 카드 뷰">
+
+      <div style="background:#C6E4CB;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:8px 20px 0"><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08);flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div><span style="font-size:17px;font-weight:700">가볼 곳</span><div style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"></path><path d="M20 5v6h-6"></path></svg></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 24px 0"><span style="font-size:32px">🌿</span><span style="font-size:33px;font-weight:800;letter-spacing:-.02em">가볼 곳</span></div>
+        <div style="padding:8px 24px 0;font-size:15px;font-weight:700;color:#4d6d54">총 7곳 · 카드 뷰</div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;padding:18px 18px 104px;display:flex;flex-direction:column;gap:13px;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+
+        <div style="background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:9px"><span style="font-size:16.5px;font-weight:800">Gardens by the Bay</span><span style="font-size:11px;font-weight:800;color:#3f7a4a;background:#E1F1E4;border-radius:999px;padding:3px 9px">공원</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:#a5a5a5">Marina</span></div>
+          <div style="font-size:13.5px;font-weight:600;color:#7c7c7c;line-height:1.5">야경 명소 · Supertree 라이트쇼 매일 19:45 · 실내 돔 유료</div>
+          <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #F0EEE9;padding-top:11px"><span style="font-size:12px;font-weight:700;color:#a5a5a5;white-space:nowrap">🚶 MRT 5분</span><span style="font-size:12px;font-weight:700;color:#a5a5a5;white-space:nowrap">💰 무료~</span><a style="margin-left:auto;font-size:13px;font-weight:700;color:#2a6fdb;text-decoration:underline">구글맵 ↗</a></div>
+        </div>
+
+        <div style="background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:9px"><span style="font-size:16.5px;font-weight:800">Tiong Bahru Bakery</span><span style="font-size:11px;font-weight:800;color:#9a6a2f;background:#F3E8D5;border-radius:999px;padding:3px 9px">카페</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:#a5a5a5">Tiong Bahru</span></div>
+          <div style="font-size:13.5px;font-weight:600;color:#7c7c7c;line-height:1.5">크루아상 유명 · 오전 방문 추천 · 힙한 골목 산책 코스</div>
+          <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #F0EEE9;padding-top:11px"><span style="font-size:12px;font-weight:700;color:#a5a5a5;white-space:nowrap">🚶 MRT 8분</span><span style="font-size:12px;font-weight:700;color:#a5a5a5;white-space:nowrap">☕ ~S$8</span><a style="margin-left:auto;font-size:13px;font-weight:700;color:#2a6fdb;text-decoration:underline">구글맵 ↗</a></div>
+        </div>
+
+        <div style="background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:9px"><span style="font-size:16.5px;font-weight:800">Haji Lane</span><span style="font-size:11px;font-weight:800;color:#8a5aa8;background:#EDE2F3;border-radius:999px;padding:3px 9px">거리</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:#a5a5a5">Kampong Glam</span></div>
+          <div style="font-size:13.5px;font-weight:600;color:#7c7c7c;line-height:1.5">벽화 · 편집숍 · 바 골목 · 해질녘 사진 스팟</div>
+          <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #F0EEE9;padding-top:11px"><span style="font-size:12px;font-weight:700;color:#a5a5a5;white-space:nowrap">🚶 MRT 6분</span><span style="font-size:12px;font-weight:700;color:#a5a5a5;white-space:nowrap">🌙 저녁</span><a style="margin-left:auto;font-size:13px;font-weight:700;color:#2a6fdb;text-decoration:underline">구글맵 ↗</a></div>
+        </div>
+
+        <div style="background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:9px"><span style="font-size:16.5px;font-weight:800">National Gallery</span><span style="font-size:11px;font-weight:800;color:#4a6c9a;background:#DEE9F5;border-radius:999px;padding:3px 9px">미술관</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:#a5a5a5">City Hall</span></div>
+          <div style="font-size:13.5px;font-weight:600;color:#7c7c7c;line-height:1.5">루프탑 바 전망 · 동남아 근현대 미술 컬렉션</div>
+          <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #F0EEE9;padding-top:11px"><span style="font-size:12px;font-weight:700;color:#a5a5a5;white-space:nowrap">🚶 MRT 3분</span><span style="font-size:12px;font-weight:700;color:#a5a5a5;white-space:nowrap">🎟 S$20</span><a style="margin-left:auto;font-size:13px;font-weight:700;color:#2a6fdb;text-decoration:underline">구글맵 ↗</a></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= 1d BENTO -->
+  <div id="1d" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1d" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1d</a><span style="font-size:13.5px;font-weight:700;color:#555">벤또 뷰 · 우선순위가 다른 혼합 콘텐츠</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="스킬 상세 벤또 뷰">
+
+      <div style="background:#EFE4C4;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:8px 20px 0"><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08);flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div><span style="font-size:17px;font-weight:700">뉴스 브리핑</span><div style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"></path><path d="M20 5v6h-6"></path></svg></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 24px 0"><span style="font-size:32px">📰</span><span style="font-size:29px;font-weight:800;letter-spacing:-.02em">주요 뉴스</span></div>
+        <div style="padding:8px 24px 0;font-size:15px;font-weight:700;color:#7a6a3a">총 9건 · 벤또 뷰</div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;padding:18px 18px 104px;display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-rows:min-content;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+
+        <div style="grid-column:span 2;background:#1b1b1b;color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;font-weight:800;background:#FFF59A;color:#1b1b1b;border-radius:6px;padding:2px 8px">01 · 헤드라인</span><span style="font-size:11.5px;font-weight:700;color:rgba(255,255,255,.55)">경제</span></div>
+          <div style="font-size:19px;font-weight:800;line-height:1.3">연준, 금리 동결 시사… 코스피 2,800선 회복</div>
+          <div style="font-size:12.5px;font-weight:600;color:rgba(255,255,255,.6)">연합뉴스 · 07:12</div>
+        </div>
+
+        <div style="background:#fff;border-radius:20px;padding:15px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:7px">
+          <span style="font-size:11.5px;font-weight:800;color:#a5a5a5">02 · IT</span>
+          <div style="font-size:14px;font-weight:800;line-height:1.35">삼성, 차세대 HBM 양산 발표</div>
+          <div style="font-size:11.5px;font-weight:600;color:#a5a5a5;margin-top:auto">한경 · 08:04</div>
+        </div>
+
+        <div style="background:#fff;border-radius:20px;padding:15px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:7px">
+          <span style="font-size:11.5px;font-weight:800;color:#a5a5a5">03 · 국제</span>
+          <div style="font-size:14px;font-weight:800;line-height:1.35">싱가포르 6월 물가 3.1%</div>
+          <div style="font-size:11.5px;font-weight:600;color:#a5a5a5;margin-top:auto">CNA · 08:30</div>
+        </div>
+
+        <div style="background:#E1F1FA;border-radius:20px;padding:15px;display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:11.5px;font-weight:800;color:#4a7a9a">환율 · USD</span>
+          <div style="font-size:24px;font-weight:800;line-height:1.1">1,376.5</div>
+          <div style="font-size:12px;font-weight:700;color:#2f7d5b">▲ 0.31%</div>
+        </div>
+
+        <div style="background:#FBE9DC;border-radius:20px;padding:15px;display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:11.5px;font-weight:800;color:#b3733f">싱가포르 · 날씨</span>
+          <div style="font-size:24px;font-weight:800;line-height:1.1">29° ☔️</div>
+          <div style="font-size:12px;font-weight:700;color:#b3733f">15시 소나기 80%</div>
+        </div>
+
+        <div style="grid-column:span 2;background:#fff;border-radius:20px;padding:6px 16px;box-shadow:0 2px 12px rgba(0,0,0,.05)">
+          <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F2F0EB"><span style="font-size:12px;font-weight:800;color:#c0c0c0;width:22px">04</span><span style="font-size:13.5px;font-weight:700;flex:1;line-height:1.3">전기차 보조금 개편안 국회 통과</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F2F0EB"><span style="font-size:12px;font-weight:800;color:#c0c0c0;width:22px">05</span><span style="font-size:13.5px;font-weight:700;flex:1;line-height:1.3">서울 지하철 심야 연장 운행 확대</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:11px 0"><span style="font-size:12px;font-weight:800;color:#c0c0c0;width:22px">06</span><span style="font-size:13.5px;font-weight:700;flex:1;line-height:1.3">항공권 유류할증료 3개월 만에 인하</span></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= 1e CHECKLIST -->
+  <div id="1e" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1e" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1e</a><span style="font-size:13.5px;font-weight:700;color:#555">체크리스트 뷰 · 완료 상태가 있는 항목</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="스킬 상세 체크리스트 뷰">
+
+      <div style="background:#DBE9B4;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:8px 20px 0"><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08);flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div><span style="font-size:17px;font-weight:700">장바구니</span><div style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"></path><path d="M20 5v6h-6"></path></svg></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 24px 0"><span style="font-size:32px">🛒</span><span style="font-size:33px;font-weight:800;letter-spacing:-.02em">장바구니</span></div>
+        <div style="padding:8px 24px 0;font-size:15px;font-weight:700;color:#5f6b3a">총 9개 · 4개 담음 · 체크리스트 뷰</div>
+        <div style="margin:12px 24px 0;height:8px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden"><span style="display:block;width:44%;height:100%;background:#1b1b1b;border-radius:99px"></span></div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;padding:18px 18px 104px;display:flex;flex-direction:column;gap:12px;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+
+        <div style="font-size:12.5px;font-weight:800;color:#9a9a9a;padding:2px 6px">채소 · 과일</div>
+        <div style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)">
+          <div style="display:flex;align-items:center;gap:13px;padding:15px 18px"><span style="width:24px;height:24px;border-radius:8px;background:#1b1b1b;display:grid;place-items:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg></span><span style="font-size:15px;font-weight:600;flex:1;color:#b0b0b0;text-decoration:line-through">대파</span><span style="font-size:12.5px;font-weight:800;color:#b0b0b0;background:#F2F0EB;border-radius:999px;padding:4px 11px">1단</span></div>
+          <div style="display:flex;align-items:center;gap:13px;padding:15px 18px;border-top:1px solid #F2F0EB"><span style="width:24px;height:24px;border-radius:8px;border:2px solid #d4d4d4;flex:none"></span><span style="font-size:15px;font-weight:600;flex:1">애호박</span><span style="font-size:12.5px;font-weight:800;color:#6a6a6a;background:#F2F0EB;border-radius:999px;padding:4px 11px">1개</span></div>
+          <div style="display:flex;align-items:center;gap:13px;padding:15px 18px;border-top:1px solid #F2F0EB"><span style="width:24px;height:24px;border-radius:8px;border:2px solid #d4d4d4;flex:none"></span><span style="font-size:15px;font-weight:600;flex:1">청양고추</span><span style="font-size:12.5px;font-weight:800;color:#6a6a6a;background:#F2F0EB;border-radius:999px;padding:4px 11px">1봉</span></div>
+        </div>
+
+        <div style="font-size:12.5px;font-weight:800;color:#9a9a9a;padding:2px 6px">유제품 · 냉장</div>
+        <div style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)">
+          <div style="display:flex;align-items:center;gap:13px;padding:15px 18px"><span style="width:24px;height:24px;border-radius:8px;background:#1b1b1b;display:grid;place-items:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg></span><span style="font-size:15px;font-weight:600;flex:1;color:#b0b0b0;text-decoration:line-through">두부</span><span style="font-size:12.5px;font-weight:800;color:#b0b0b0;background:#F2F0EB;border-radius:999px;padding:4px 11px">2모</span></div>
+          <div style="display:flex;align-items:center;gap:13px;padding:15px 18px;border-top:1px solid #F2F0EB"><span style="width:24px;height:24px;border-radius:8px;background:#1b1b1b;display:grid;place-items:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg></span><span style="font-size:15px;font-weight:600;flex:1;color:#b0b0b0;text-decoration:line-through">그릭요거트</span><span style="font-size:12.5px;font-weight:800;color:#b0b0b0;background:#F2F0EB;border-radius:999px;padding:4px 11px">2개</span></div>
+          <div style="display:flex;align-items:center;gap:13px;padding:15px 18px;border-top:1px solid #F2F0EB"><span style="width:24px;height:24px;border-radius:8px;background:#1b1b1b;display:grid;place-items:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg></span><span style="font-size:15px;font-weight:600;flex:1;color:#b0b0b0;text-decoration:line-through">계란</span><span style="font-size:12.5px;font-weight:800;color:#b0b0b0;background:#F2F0EB;border-radius:999px;padding:4px 11px">한 판</span></div>
+          <div style="display:flex;align-items:center;gap:13px;padding:15px 18px;border-top:1px solid #F2F0EB"><span style="width:24px;height:24px;border-radius:8px;border:2px solid #d4d4d4;flex:none"></span><span style="font-size:15px;font-weight:600;flex:1">우유</span><span style="font-size:12.5px;font-weight:800;color:#6a6a6a;background:#F2F0EB;border-radius:999px;padding:4px 11px">1L</span></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= 1f FEED -->
+  <div id="1f" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1f" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1f</a><span style="font-size:13.5px;font-weight:700;color:#555">피드 뷰 · 시간순 스크랩 · 읽을거리</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="스킬 상세 피드 뷰">
+
+      <div style="background:#D9CBF0;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:8px 20px 0"><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08);flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div><span style="font-size:17px;font-weight:700">리서치 노트</span><div style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"></path><path d="M20 5v6h-6"></path></svg></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 24px 0"><span style="font-size:32px">📚</span><span style="font-size:33px;font-weight:800;letter-spacing:-.02em">리서치</span></div>
+        <div style="padding:8px 24px 0;font-size:15px;font-weight:700;color:#6b5a94">스크랩 6개 · 피드 뷰</div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;padding:18px 18px 104px;display:flex;flex-direction:column;gap:12px;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+
+        <div style="background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:800;color:#6b5a94;background:#ECE4F7;border-radius:999px;padding:3px 9px">단백질</span><span style="margin-left:auto;font-size:11.5px;font-weight:700;color:#a5a5a5">오늘 09:24</span></div>
+          <div style="font-size:15.5px;font-weight:800;line-height:1.35">체중 1kg당 단백질 1.6g이 근성장 최적 구간</div>
+          <div style="font-size:13px;font-weight:600;color:#7c7c7c;line-height:1.5">메타분석 49개 연구 종합 — 그 이상은 추가 이득이 미미. 70kg 기준 약 112g.</div>
+          <div style="font-size:12px;font-weight:700;color:#a5a5a5">📎 examine.com</div>
+        </div>
+
+        <div style="background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:800;color:#3f7a4a;background:#E1F1E4;border-radius:999px;padding:3px 9px">식단</span><span style="margin-left:auto;font-size:11.5px;font-weight:700;color:#a5a5a5">오늘 08:51</span></div>
+          <div style="font-size:15.5px;font-weight:800;line-height:1.35">끼니당 20~40g 분산 섭취가 흡수율 유리</div>
+          <div style="font-size:13px;font-weight:600;color:#7c7c7c;line-height:1.5">한 번에 몰아먹기보다 3~4끼로 나누면 근단백 합성 자극이 반복됨.</div>
+          <div style="font-size:12px;font-weight:700;color:#a5a5a5">📎 PubMed</div>
+        </div>
+
+        <div style="background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:800;color:#9a6a2f;background:#F3E8D5;border-radius:999px;padding:3px 9px">식재료</span><span style="margin-left:auto;font-size:11.5px;font-weight:700;color:#a5a5a5">어제 21:10</span></div>
+          <div style="font-size:15.5px;font-weight:800;line-height:1.35">두부·계란·그릭요거트 = 가성비 단백질 3대장</div>
+          <div style="font-size:13px;font-weight:600;color:#7c7c7c;line-height:1.5">냉장고 재고와 겹침 — 저녁 두부김치로 22g 확보 가능.</div>
+          <div style="font-size:12px;font-weight:700;color:#a5a5a5">📎 냉장고 스킬 연동</div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= 1g DASHBOARD -->
+  <div id="1g" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1g" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1g</a><span style="font-size:13.5px;font-weight:700;color:#555">대시보드 뷰 · 수치 · 추이 · 진행률</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="스킬 상세 대시보드 뷰">
+
+      <div style="background:#C4E8CE;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:8px 20px 0"><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08);flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div><span style="font-size:17px;font-weight:700">식단 관리</span><div style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"></path><path d="M20 5v6h-6"></path></svg></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 24px 0"><span style="font-size:32px">🥗</span><span style="font-size:33px;font-weight:800;letter-spacing:-.02em">식단 관리</span></div>
+        <div style="padding:8px 24px 0;font-size:15px;font-weight:700;color:#3f7053">오늘 · 대시보드 뷰</div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;padding:18px 18px 104px;display:flex;flex-direction:column;gap:12px;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+
+        <div style="background:#fff;border-radius:22px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:13px;font-weight:800;color:#9a9a9a">섭취 칼로리</span><span style="margin-left:auto;font-size:12px;font-weight:800;color:#3f7a4a">순조로움</span></div>
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em">1,420</span><span style="font-size:15px;font-weight:700;color:#a5a5a5">/ 2,100 kcal</span></div>
+          <div style="height:10px;border-radius:99px;background:#F2F0EB;overflow:hidden"><span style="display:block;width:68%;height:100%;background:#7BC95E;border-radius:99px"></span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+          <div style="background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:7px"><span style="font-size:11.5px;font-weight:800;color:#9a9a9a">단백질</span><span style="font-size:20px;font-weight:800;line-height:1">84<span style="font-size:12px;color:#a5a5a5">g</span></span><div style="height:6px;border-radius:99px;background:#F2F0EB;overflow:hidden"><span style="display:block;width:70%;height:100%;background:#4a8ad4;border-radius:99px"></span></div></div>
+          <div style="background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:7px"><span style="font-size:11.5px;font-weight:800;color:#9a9a9a">탄수화물</span><span style="font-size:20px;font-weight:800;line-height:1">142<span style="font-size:12px;color:#a5a5a5">g</span></span><div style="height:6px;border-radius:99px;background:#F2F0EB;overflow:hidden"><span style="display:block;width:55%;height:100%;background:#E0A93F;border-radius:99px"></span></div></div>
+          <div style="background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:7px"><span style="font-size:11.5px;font-weight:800;color:#9a9a9a">지방</span><span style="font-size:20px;font-weight:800;line-height:1">39<span style="font-size:12px;color:#a5a5a5">g</span></span><div style="height:6px;border-radius:99px;background:#F2F0EB;overflow:hidden"><span style="display:block;width:48%;height:100%;background:#C56B96;border-radius:99px"></span></div></div>
+        </div>
+
+        <div style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:baseline"><span style="font-size:13px;font-weight:800;color:#9a9a9a">이번 주 칼로리 추이</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:#a5a5a5">목표 2,100</span></div>
+          <div style="display:flex;align-items:flex-end;gap:9px;height:110px">
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px"><div style="width:100%;height:62%;background:#D6EBD8;border-radius:7px"></div><span style="font-size:11px;font-weight:700;color:#a5a5a5">월</span></div>
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px"><div style="width:100%;height:78%;background:#D6EBD8;border-radius:7px"></div><span style="font-size:11px;font-weight:700;color:#a5a5a5">화</span></div>
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px"><div style="width:100%;height:54%;background:#D6EBD8;border-radius:7px"></div><span style="font-size:11px;font-weight:700;color:#a5a5a5">수</span></div>
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px"><div style="width:100%;height:88%;background:#D6EBD8;border-radius:7px"></div><span style="font-size:11px;font-weight:700;color:#a5a5a5">목</span></div>
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px"><div style="width:100%;height:70%;background:#D6EBD8;border-radius:7px"></div><span style="font-size:11px;font-weight:700;color:#a5a5a5">금</span></div>
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px"><div style="width:100%;height:60%;background:#D6EBD8;border-radius:7px"></div><span style="font-size:11px;font-weight:700;color:#a5a5a5">토</span></div>
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px"><div style="width:100%;height:67%;background:#7BC95E;border-radius:7px"></div><span style="font-size:11px;font-weight:800;color:#3f7a4a">일</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= 1h BOARD -->
+  <div id="1h" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1h" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1h</a><span style="font-size:13.5px;font-weight:700;color:#555">보드 뷰 · 상태로 나뉘는 항목 (칸반)</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="스킬 상세 보드 뷰">
+
+      <div style="background:#C2E2E6;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:8px 20px 0"><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08);flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div><span style="font-size:17px;font-weight:700">UX 채용</span><div style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"></path><path d="M20 5v6h-6"></path></svg></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 24px 0"><span style="font-size:32px">💼</span><span style="font-size:27px;font-weight:800;letter-spacing:-.02em">싱가포르 UX 채용</span></div>
+        <div style="padding:8px 24px 0;font-size:15px;font-weight:700;color:#3d6a6e">총 8건 · 보드 뷰</div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;padding:18px 0 104px 18px;display:flex;gap:12px;overflow-x:auto;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+
+        <div style="width:236px;flex:none;display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;gap:8px;padding:0 4px"><span style="width:9px;height:9px;border-radius:3px;background:#E0A93F"></span><span style="font-size:14px;font-weight:800">지원 예정</span><span style="font-size:12px;font-weight:800;color:#a5a5a5">3</span></div>
+          <div style="background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:800">Product Designer</div><div style="font-size:13px;font-weight:700;color:#7c7c7c">Grab</div><div style="display:flex;gap:6px"><span style="font-size:11px;font-weight:800;color:#9a6a2f;background:#F3E8D5;border-radius:999px;padding:3px 9px">S$8~11K</span><span style="font-size:11px;font-weight:800;color:#a5a5a5;background:#F2F0EB;border-radius:999px;padding:3px 9px">EP 지원</span></div></div>
+          <div style="background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:800">UX Designer</div><div style="font-size:13px;font-weight:700;color:#7c7c7c">Shopee</div><div style="display:flex;gap:6px"><span style="font-size:11px;font-weight:800;color:#9a6a2f;background:#F3E8D5;border-radius:999px;padding:3px 9px">S$7~9K</span></div></div>
+        </div>
+
+        <div style="width:236px;flex:none;display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;gap:8px;padding:0 4px"><span style="width:9px;height:9px;border-radius:3px;background:#4a8ad4"></span><span style="font-size:14px;font-weight:800">지원함</span><span style="font-size:12px;font-weight:800;color:#a5a5a5">3</span></div>
+          <div style="background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:800">Sr. Product Designer</div><div style="font-size:13px;font-weight:700;color:#7c7c7c">Stripe</div><div style="display:flex;gap:6px"><span style="font-size:11px;font-weight:800;color:#4a6c9a;background:#DEE9F5;border-radius:999px;padding:3px 9px">D+3</span><span style="font-size:11px;font-weight:800;color:#a5a5a5;background:#F2F0EB;border-radius:999px;padding:3px 9px">추천</span></div></div>
+          <div style="background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:800">Design Lead</div><div style="font-size:13px;font-weight:700;color:#7c7c7c">GovTech</div><div style="display:flex;gap:6px"><span style="font-size:11px;font-weight:800;color:#4a6c9a;background:#DEE9F5;border-radius:999px;padding:3px 9px">D+6</span></div></div>
+        </div>
+
+        <div style="width:236px;flex:none;display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;gap:8px;padding:0 4px"><span style="width:9px;height:9px;border-radius:3px;background:#7BC95E"></span><span style="font-size:14px;font-weight:800">면접</span><span style="font-size:12px;font-weight:800;color:#a5a5a5">2</span></div>
+          <div style="background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:800">Staff Designer</div><div style="font-size:13px;font-weight:700;color:#7c7c7c">TikTok</div><div style="display:flex;gap:6px"><span style="font-size:11px;font-weight:800;color:#3f7a4a;background:#E1F1E4;border-radius:999px;padding:3px 9px">2차 · 목 15시</span></div></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= 1i STEPS / RECIPE -->
+  <div id="1i" style="scroll-margin:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:9px"><a href="#1i" style="font-size:12px;font-weight:800;background:#E7BFD5;border-radius:6px;padding:4px 9px">1i</a><span style="font-size:13.5px;font-weight:700;color:#555">스텝 뷰 · 순서가 있는 데이터 (레시피 · 절차)</span></div>
+    <div style="width:384px;height:812px;border-radius:40px;overflow:hidden;position:relative;background:#EFEDE8;box-shadow:0 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column" data-screen-label="스킬 상세 스텝 뷰">
+
+      <div style="background:#F0C9AE;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:13.5px;font-weight:700;color:#1b1b1b"><span>13:49</span><span style="display:flex;align-items:center;gap:7px"><span style="font-size:11.5px;font-weight:800">5G</span><span style="width:23px;height:12px;border:1.6px solid #1b1b1b;border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#1b1b1b;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:8px 20px 0"><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08);flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div><span style="font-size:17px;font-weight:700">레시피</span><div style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"></path><path d="M20 5v6h-6"></path></svg></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 24px 0"><span style="font-size:32px">🍳</span><span style="font-size:29px;font-weight:800;letter-spacing:-.02em">두부 김치</span></div>
+        <div style="display:flex;gap:8px;padding:12px 24px 0"><span style="font-size:12px;font-weight:800;color:#a5561f;background:rgba(255,255,255,.6);border-radius:999px;padding:4px 11px">⏱ 20분</span><span style="font-size:12px;font-weight:800;color:#a5561f;background:rgba(255,255,255,.6);border-radius:999px;padding:4px 11px">🍽 2인분</span><span style="font-size:12px;font-weight:800;color:#a5561f;background:rgba(255,255,255,.6);border-radius:999px;padding:4px 11px">6 스텝</span></div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;padding:18px 18px 104px;display:flex;flex-direction:column;gap:0;background-color:#EFEDE8;background-image:radial-gradient(rgba(120,110,90,.11) 1.3px,transparent 1.3px);background-size:20px 20px">
+
+        <div style="background:#fff;border-radius:18px;padding:15px 17px;box-shadow:0 2px 10px rgba(0,0,0,.04);margin-bottom:14px;display:flex;flex-direction:column;gap:9px">
+          <div style="font-size:12.5px;font-weight:800;color:#9a9a9a">재료</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px"><span style="font-size:12.5px;font-weight:700;color:#6a6a6a;background:#F2F0EB;border-radius:8px;padding:5px 10px">두부 1모</span><span style="font-size:12.5px;font-weight:700;color:#6a6a6a;background:#F2F0EB;border-radius:8px;padding:5px 10px">신김치 200g</span><span style="font-size:12.5px;font-weight:700;color:#6a6a6a;background:#F2F0EB;border-radius:8px;padding:5px 10px">대파 1대</span><span style="font-size:12.5px;font-weight:700;color:#6a6a6a;background:#F2F0EB;border-radius:8px;padding:5px 10px">참기름</span><span style="font-size:12.5px;font-weight:700;color:#6a6a6a;background:#F2F0EB;border-radius:8px;padding:5px 10px">설탕 약간</span></div>
+        </div>
+
+        <div style="position:relative;display:flex;flex-direction:column;gap:14px;padding-left:6px">
+          <div style="position:absolute;left:21px;top:14px;bottom:14px;width:2px;background:#E4DFD5"></div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;position:relative"><span style="width:32px;height:32px;border-radius:50%;background:#1b1b1b;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;flex:none;z-index:1">1</span><div style="background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04);flex:1"><div style="font-size:14.5px;font-weight:700;line-height:1.5">두부는 1cm 두께로 썰어 키친타월로 물기를 제거한다.</div></div></div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;position:relative"><span style="width:32px;height:32px;border-radius:50%;background:#1b1b1b;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;flex:none;z-index:1">2</span><div style="background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04);flex:1"><div style="font-size:14.5px;font-weight:700;line-height:1.5">팬에 기름을 두르고 두부를 노릇하게 앞뒤로 굽는다.</div><div style="font-size:12px;font-weight:700;color:#c07a4a;margin-top:6px">💡 센 불에서 6~7분</div></div></div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;position:relative"><span style="width:32px;height:32px;border-radius:50%;background:#1b1b1b;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;flex:none;z-index:1">3</span><div style="background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04);flex:1"><div style="font-size:14.5px;font-weight:700;line-height:1.5">다른 팬에 김치를 넣고 설탕 약간, 참기름을 둘러 볶는다.</div></div></div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;position:relative"><span style="width:32px;height:32px;border-radius:50%;background:#1b1b1b;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;flex:none;z-index:1">4</span><div style="background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04);flex:1"><div style="font-size:14.5px;font-weight:700;line-height:1.5">대파를 넣고 김치가 부드러워질 때까지 더 볶는다.</div></div></div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;position:relative"><span style="width:32px;height:32px;border-radius:50%;background:#1b1b1b;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;flex:none;z-index:1">5</span><div style="background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04);flex:1"><div style="font-size:14.5px;font-weight:700;line-height:1.5">접시에 두부를 두르고 가운데 볶은 김치를 올린다.</div></div></div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;position:relative"><span style="width:32px;height:32px;border-radius:50%;background:#8FCE7C;color:#1b1b1b;font-size:15px;font-weight:800;display:grid;place-items:center;flex:none;z-index:1">✓</span><div style="background:#F1F8EE;border:1.5px solid #C6E4CB;border-radius:18px;padding:14px 16px;flex:1"><div style="font-size:14.5px;font-weight:800;line-height:1.5">통깨를 뿌려 완성! 따뜻할 때 바로 즐기세요.</div></div></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:9px 24px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10.5V19h12v-8.5"></path></svg>
+        <div style="width:48px;height:48px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4V6a2 2 0 0 1 2-2Z"></path></svg></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:#E7BFD5;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1b1b"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg></div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</section>
+</x-dc>
+</body>
+</html>

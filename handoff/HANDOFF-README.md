@@ -23,3 +23,10 @@ The design medium is **HTML/CSS/JS** — these are prototypes, not production co
 - `charlos/README.md` — this file
 - `charlos/chats/` — conversation transcripts (read these!)
 - `charlos/project/` — the `Charlos` project files (HTML prototypes, assets, components)
+
+## 추가 handoff (2026-07-19)
+
+- `Charlos 스킬 앱.dc.html` — 스킬 앱 리디자인: 홈(스킬 목록, 레이아웃 배지) + 스킬 상세 **뷰 템플릿 라이브러리 8종**
+  (1a 홈 · 1b 테이블 · 1c 카드 · 1d 벤또 · 1e 체크리스트 · 1f 피드 · 1g 대시보드 · 1h 보드 · 1i 스텝).
+  1i 스텝 뷰는 목록 → 상세(`/c/{name}/{id}`) 2단 구조: 목록은 StepsView, 상세는 StepsDetailScreen.
+  컬렉션 `schema.default_view` 값이 템플릿을 고르며, 구현은 `src/features/collections/views/` 참고.

@@ -1,0 +1,179 @@
+@use '@/styles/tokens' as *;
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heroCard,
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--sh-sm);
+}
+
+.heroCard {
+  gap: 12px;
+  padding: 20px;
+}
+
+.heroLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.heroPct {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--green-ink);
+}
+
+.heroValue {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-family: var(--font-head);
+}
+
+.heroGoal {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.track {
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-sunk);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  width: var(--w, 0%);
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--green);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+
+  &[data-count='1'] { grid-template-columns: 1fr; }
+  &[data-count='2'] { grid-template-columns: repeat(2, 1fr); }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--sh-sm);
+}
+
+.tileLabel {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.tileValue {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  font-family: var(--font-head);
+}
+
+.miniTrack {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--bg-sunk);
+  overflow: hidden;
+}
+
+.miniFill {
+  display: block;
+  width: var(--w, 0%);
+  height: 100%;
+  border-radius: var(--r-pill);
+}
+
+// 타일 순서 → 미니 바 색 순환 (handoff 1g)
+.t0 { background: var(--blue); }
+.t1 { background: var(--amber); }
+.t2 { background: var(--brand); }
+
+.chartCard {
+  gap: 14px;
+  padding: 18px;
+}
+
+.chartHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.chartGoal {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  height: 110px;
+}
+
+.barCol {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+}
+
+.bar {
+  width: 100%;
+  height: var(--h, 4%);
+  border-radius: 7px;
+  background: var(--green-soft);
+}
+
+.barLast {
+  background: var(--green);
+}
+
+.barLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.barLabelLast {
+  font-weight: 800;
+  color: var(--green-ink);
+}
