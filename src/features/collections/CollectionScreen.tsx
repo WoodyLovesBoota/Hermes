@@ -19,6 +19,7 @@ import {
 } from '@/lib/hermes/collections';
 import { collectionAccent, collectionEmoji, useCollections } from './CollectionsProvider';
 import { FieldValue } from './FieldValue';
+import { AdaptiveView } from './views/AdaptiveView';
 import { BentoView } from './views/BentoView';
 import { BoardView } from './views/BoardView';
 import { ChecklistView } from './views/ChecklistView';
@@ -46,15 +47,25 @@ function cardRoles(collection: Collection) {
  * schema 만 보고 테이블/카드 뷰, 검색(?q=), 정렬(컬럼 클릭), 더 보기 페이지네이션,
  * 삭제(확인 다이얼로그)를 제공한다. SSE 아이템 이벤트가 오면 목록을 리페치한다.
  */
-export function CollectionScreen({ name }: { name: string }) {
+export function CollectionScreen({
+  name,
+  initialCollection,
+  initialItems,
+  initialTotal,
+}: {
+  name: string;
+  initialCollection?: Collection;
+  initialItems?: CollectionItem[];
+  initialTotal?: number;
+}) {
   const { collections, error: listError, lastEvent } = useCollections();
 
   const index = collections?.findIndex((c) => c.name === name) ?? -1;
-  const collection = index >= 0 ? collections![index] : undefined;
+  const collection = index >= 0 ? collections![index] : initialCollection;
 
-  const [items, setItems] = useState<CollectionItem[]>([]);
-  const [total, setTotal] = useState(0);
-  const [status, setStatus] = useState<Status>('loading');
+  const [items, setItems] = useState<CollectionItem[]>(initialItems ?? []);
+  const [total, setTotal] = useState(initialTotal ?? initialItems?.length ?? 0);
+  const [status, setStatus] = useState<Status>(initialItems ? 'ready' : 'loading');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [draft, setDraft] = useState('');
@@ -368,6 +379,12 @@ export function CollectionScreen({ name }: { name: string }) {
           {status === 'ready' && items.length > 0 && view === 'steps' && (
             <SpanAll>
               <StepsView collection={collection} items={items} onDelete={onDelete} />
+            </SpanAll>
+          )}
+
+          {status === 'ready' && items.length > 0 && view === 'adaptive' && (
+            <SpanAll>
+              <AdaptiveView collection={collection} items={items} onDelete={onDelete} />
             </SpanAll>
           )}
 

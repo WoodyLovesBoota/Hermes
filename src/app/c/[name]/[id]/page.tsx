@@ -1,4 +1,5 @@
 import { StepsDetailScreen } from '@/features/collections/StepsDetailScreen';
+import { getServerCollection, getServerItem } from '@/lib/hermes/serverCollections';
 
 /**
  * 동적 컬렉션 아이템 상세 — `/c/<컬렉션 name>/<아이템 id>`.
@@ -10,5 +11,6 @@ export default async function CollectionItemPage({
   params: Promise<{ name: string; id: string }>;
 }) {
   const { name, id } = await params; // Next 16: params 는 Promise
-  return <StepsDetailScreen name={name} id={id} />;
+  const [collection, item] = await Promise.all([getServerCollection(name), getServerItem(name, id)]);
+  return <StepsDetailScreen name={name} id={id} initialCollection={collection ?? undefined} initialItem={item} />;
 }

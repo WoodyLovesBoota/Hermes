@@ -20,49 +20,68 @@ type Props = {
 export function StepsView({ collection, items, onDelete }: Props) {
   const roles = stepsRoles(collection);
   const emoji = collectionEmoji(collection.icon);
+  const featured = items[0];
 
   return (
-    <div className={styles.list}>
-      {items.map((item) => {
-        const title = String(item.data[roles.title.key] ?? '') || '—';
-        const stepCount = roles.steps ? parseSteps(item.data[roles.steps.key]).length : 0;
-        const ingCount = roles.ingredients
-          ? parseChips(item.data[roles.ingredients.key]).length
-          : 0;
-        const tag = roles.tag ? String(item.data[roles.tag.key] ?? '').trim() : '';
-        const sub = [
-          stepCount > 0 && `${stepCount} 스텝`,
-          ingCount > 0 && `재료 ${ingCount}개`,
-        ]
-          .filter(Boolean)
-          .join(' · ');
-        return (
-          <Link key={item.id} href={`/c/${collection.name}/${item.id}`} className={styles.row}>
-            <span className={styles.tile}>{emoji}</span>
-            <span className={styles.body}>
-              <span className={styles.title}>
-                {title}
-                {tag && <span className={styles.chip}>{tag}</span>}
+    <div className={styles.wrap}>
+      {featured && (
+        <section className={styles.hero}>
+          <span className={styles.heroGlyph}>{emoji}</span>
+          <div>
+            <span className={styles.eyebrow}>레시피 보관함</span>
+            <h2>{items.length}개의 조리 플랜</h2>
+            <p>재료를 훑고, 카드를 열어 순서대로 따라가면 된다이.</p>
+          </div>
+        </section>
+      )}
+
+      <div className={styles.list}>
+        {items.map((item) => {
+          const title = String(item.data[roles.title.key] ?? '') || '—';
+          const steps = roles.steps ? parseSteps(item.data[roles.steps.key]) : [];
+          const ingredients = roles.ingredients ? parseChips(item.data[roles.ingredients.key]) : [];
+          const tag = roles.tag ? String(item.data[roles.tag.key] ?? '').trim() : '';
+          const note = roles.note ? String(item.data[roles.note.key] ?? '').trim() : '';
+          return (
+            <Link key={item.id} href={`/c/${collection.name}/${item.id}`} className={styles.row}>
+              <div className={styles.tile}>{emoji}</div>
+              <div className={styles.body}>
+                <div className={styles.topline}>
+                  <h3>{title}</h3>
+                  {tag && <span className={styles.chip}>{tag}</span>}
+                </div>
+                <div className={styles.sub}>
+                  {steps.length > 0 && <span>{steps.length} 스텝</span>}
+                  {ingredients.length > 0 && <span>재료 {ingredients.length}개</span>}
+                </div>
+                {ingredients.length > 0 && (
+                  <div className={styles.ingredients}>
+                    {ingredients.slice(0, 4).map((ingredient) => (
+                      <span key={ingredient}>{ingredient}</span>
+                    ))}
+                    {ingredients.length > 4 && <span>+{ingredients.length - 4}</span>}
+                  </div>
+                )}
+                {note && <p>{note}</p>}
+              </div>
+              <button
+                type="button"
+                className={styles.del}
+                aria-label="삭제"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onDelete(item);
+                }}
+              >
+                <Icon name="close" size={14} />
+              </button>
+              <span className={styles.go}>
+                <Icon name="chevron-right" size={18} />
               </span>
-              {sub && <span className={styles.sub}>{sub}</span>}
-            </span>
-            <button
-              type="button"
-              className={styles.del}
-              aria-label="삭제"
-              onClick={(e) => {
-                e.preventDefault();
-                onDelete(item);
-              }}
-            >
-              <Icon name="close" size={14} />
-            </button>
-            <span className={styles.go}>
-              <Icon name="chevron-right" size={18} />
-            </span>
-          </Link>
-        );
-      })}
+            </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }

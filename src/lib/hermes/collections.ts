@@ -14,7 +14,7 @@ import { buildQuery, parseJson, patchJson } from './http';
 export const FIELD_TYPES = ['text', 'link', 'image', 'tag', 'date', 'number', 'boolean'] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
-export const VIEW_TYPES = ['table', 'card', 'bento', 'checklist', 'feed', 'dashboard', 'board', 'steps'] as const;
+export const VIEW_TYPES = ['table', 'card', 'bento', 'checklist', 'feed', 'dashboard', 'board', 'steps', 'adaptive'] as const;
 export type ViewType = (typeof VIEW_TYPES)[number];
 
 /** 스킬 허브 배지·상세 메타 라인에 쓰는 한국어 뷰 이름. */
@@ -27,6 +27,7 @@ export const VIEW_LABELS: Record<ViewType, string> = {
   dashboard: '대시보드',
   board: '보드',
   steps: '스텝',
+  adaptive: '맞춤',
 };
 
 /** 백엔드보다 프론트가 오래된 경우 등 모르는 view 값은 table 로 폴백. */
