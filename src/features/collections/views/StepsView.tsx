@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Icon } from '@/components/Icon/Icon';
 import type { Collection, CollectionItem } from '@/lib/hermes/collections';
 import { collectionEmoji } from '../CollectionsProvider';
-import { parseChips, parseSteps, stepsRoles } from './roles';
+import { formatShort, parseChips, parseSteps, stepsRoles } from './roles';
 import styles from './StepsView.module.scss';
 
 type Props = {
@@ -21,6 +21,7 @@ export function StepsView({ collection, items, onDelete }: Props) {
   const roles = stepsRoles(collection);
   const emoji = collectionEmoji(collection.icon);
   const featured = items[0];
+  const isCommunityResearch = collection.name === 'issue_community_research_skill';
 
   return (
     <div className={styles.wrap}>
@@ -28,9 +29,9 @@ export function StepsView({ collection, items, onDelete }: Props) {
         <section className={styles.hero}>
           <span className={styles.heroGlyph}>{emoji}</span>
           <div>
-            <span className={styles.eyebrow}>레시피 보관함</span>
-            <h2>{items.length}개의 조리 플랜</h2>
-            <p>재료를 훑고, 카드를 열어 순서대로 따라가면 된다이.</p>
+            <span className={styles.eyebrow}>{isCommunityResearch ? '리서치 아카이브' : '레시피 보관함'}</span>
+            <h2>{isCommunityResearch ? `${items.length}개의 리서치 주제` : `${items.length}개의 조리 플랜`}</h2>
+            <p>{isCommunityResearch ? '주제를 선택하면 조사한 사실과 커뮤니티 반응을 볼 수 있다.' : '재료를 훑고, 카드를 열어 순서대로 따라가면 된다이.'}</p>
           </div>
         </section>
       )}
@@ -42,6 +43,7 @@ export function StepsView({ collection, items, onDelete }: Props) {
           const ingredients = roles.ingredients ? parseChips(item.data[roles.ingredients.key]) : [];
           const tag = roles.tag ? String(item.data[roles.tag.key] ?? '').trim() : '';
           const note = roles.note ? String(item.data[roles.note.key] ?? '').trim() : '';
+          const summary = isCommunityResearch ? String(item.data.summary ?? '').trim() : '';
           return (
             <Link key={item.id} href={`/c/${collection.name}/${item.id}`} className={styles.row}>
               <div className={styles.tile}>{emoji}</div>
@@ -51,10 +53,11 @@ export function StepsView({ collection, items, onDelete }: Props) {
                   {tag && <span className={styles.chip}>{tag}</span>}
                 </div>
                 <div className={styles.sub}>
-                  {steps.length > 0 && <span>{steps.length} 스텝</span>}
-                  {ingredients.length > 0 && <span>재료 {ingredients.length}개</span>}
+                  {isCommunityResearch ? <span>{formatShort({ key: 'created_at', type: 'date', label: '' }, item.created_at)}</span> : steps.length > 0 && <span>{steps.length} 스텝</span>}
+                  {!isCommunityResearch && ingredients.length > 0 && <span>재료 {ingredients.length}개</span>}
                 </div>
-                {ingredients.length > 0 && (
+                {isCommunityResearch && summary && <p>{summary}</p>}
+                {!isCommunityResearch && ingredients.length > 0 && (
                   <div className={styles.ingredients}>
                     {ingredients.slice(0, 4).map((ingredient) => (
                       <span key={ingredient}>{ingredient}</span>
@@ -62,7 +65,7 @@ export function StepsView({ collection, items, onDelete }: Props) {
                     {ingredients.length > 4 && <span>+{ingredients.length - 4}</span>}
                   </div>
                 )}
-                {note && <p>{note}</p>}
+                {!isCommunityResearch && note && <p>{note}</p>}
               </div>
               <button
                 type="button"

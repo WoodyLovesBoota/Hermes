@@ -17,7 +17,21 @@ type Status = 'loading' | 'ready' | 'error';
 type MarkdownBlock =
   | { type: 'h1' | 'h2' | 'h3'; text: string }
   | { type: 'p'; text: string }
-  | { type: 'ul'; items: string[] };
+  | { type: 'quote'; text: string }
+  | { type: 'hr' }
+  | { type: 'ul' | 'ol'; items: string[] };
+
+function renderInlineMarkdown(text: string) {
+  const token = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*[^*]+\*\*|__[^_]+__|`[^`]+`|\*[^*]+\*|_[^_]+_)/g;
+  return text.split(token).filter(Boolean).map((part, index) => {
+    const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (link) return <a key={index} href={link[2]} target="_blank" rel="noreferrer">{link[1]}</a>;
+    if ((part.startsWith('**') && part.endsWith('**')) || (part.startsWith('__') && part.endsWith('__'))) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if ((part.startsWith('*') && part.endsWith('*')) || (part.startsWith('_') && part.endsWith('_'))) return <em key={index}>{part.slice(1, -1)}</em>;
+    if (part.startsWith('`') && part.endsWith('`')) return <code key={index}>{part.slice(1, -1)}</code>;
+    return part;
+  });
+}
 
 function textField(collection: Collection | undefined, key: string) {
   return collection?.schema.fields.find((field) => field.key === key && field.type === 'text');
@@ -28,6 +42,7 @@ function parseMarkdownBlocks(raw: unknown): MarkdownBlock[] {
   const blocks: MarkdownBlock[] = [];
   let paragraph: string[] = [];
   let list: string[] = [];
+  let listType: 'ul' | 'ol' = 'ul';
 
   const flushParagraph = () => {
     if (paragraph.length) {
@@ -37,7 +52,7 @@ function parseMarkdownBlocks(raw: unknown): MarkdownBlock[] {
   };
   const flushList = () => {
     if (list.length) {
-      blocks.push({ type: 'ul', items: list });
+      blocks.push({ type: listType, items: list });
       list = [];
     }
   };
@@ -56,10 +71,27 @@ function parseMarkdownBlocks(raw: unknown): MarkdownBlock[] {
       blocks.push({ type: heading[1].length === 1 ? 'h1' : heading[1].length === 2 ? 'h2' : 'h3', text: heading[2] });
       continue;
     }
-    const bullet = line.match(/^[-•]\s+(.+)$/);
-    if (bullet) {
+    if (/^(---+|\*\*\*+|___+)$/.test(line)) {
       flushParagraph();
-      list.push(bullet[1]);
+      flushList();
+      blocks.push({ type: 'hr' });
+      continue;
+    }
+    const quote = line.match(/^>\s?(.*)$/);
+    if (quote) {
+      flushParagraph();
+      flushList();
+      blocks.push({ type: 'quote', text: quote[1] });
+      continue;
+    }
+    const bullet = line.match(/^[-•]\s+(.+)$/);
+    const ordered = line.match(/^\d+[.)]\s+(.+)$/);
+    if (bullet || ordered) {
+      flushParagraph();
+      const nextType = ordered ? 'ol' : 'ul';
+      if (list.length && listType !== nextType) flushList();
+      listType = nextType;
+      list.push((bullet ?? ordered)![1]);
       continue;
     }
     flushList();
@@ -78,14 +110,16 @@ function ResearchDetail({ collection, item, title, onDelete }: { collection: Col
   const summary = summaryKey ? String(item.data[summaryKey] ?? '').trim() : '';
   const trigger = triggerKey ? String(item.data[triggerKey] ?? '').trim() : '';
   const note = noteKey ? String(item.data[noteKey] ?? '').trim() : '';
-  const blocks = parseMarkdownBlocks(bodyKey ? item.data[bodyKey] : '');
+  const parsedBlocks = parseMarkdownBlocks(bodyKey ? item.data[bodyKey] : '');
+  const blocks = parsedBlocks.filter((block, index) => !(index === 0 && block.type === 'h1' && block.text === title));
+  const isCommunityResearch = collection.name === 'issue_community_research_skill';
 
   return (
     <SpanAll>
       <article className={styles.researchDetailHero}>
         <span>{collection.icon ?? '🔎'}</span>
         <div>
-          <p>깊게 조사 상세</p>
+          <p>{isCommunityResearch ? '이슈·커뮤니티 리서치 결과' : '깊게 조사 상세'}</p>
           <h1>{title}</h1>
           {summary && <strong>{summary}</strong>}
           {trigger && <blockquote>{trigger}</blockquote>}
@@ -97,22 +131,19 @@ function ResearchDetail({ collection, item, title, onDelete }: { collection: Col
           if (block.type === 'h1') return <h1 key={index}>{block.text}</h1>;
           if (block.type === 'h2') return <h2 key={index}>{block.text}</h2>;
           if (block.type === 'h3') return <h3 key={index}>{block.text}</h3>;
-          if (block.type === 'ul') {
-            return (
-              <ul key={index}>
-                {block.items.map((itemText, itemIndex) => (
-                  <li key={itemIndex}>{itemText}</li>
-                ))}
-              </ul>
-            );
+          if (block.type === 'hr') return <hr key={index} />;
+          if (block.type === 'quote') return <blockquote key={index}>{renderInlineMarkdown(block.text)}</blockquote>;
+          if ('items' in block) {
+            const List = block.type;
+            return <List key={index}>{block.items.map((itemText, itemIndex) => <li key={itemIndex}>{renderInlineMarkdown(itemText)}</li>)}</List>;
           }
-          return <p key={index}>{block.text}</p>;
+          return <p key={index}>{renderInlineMarkdown(block.text)}</p>;
         })}
       </article>
 
       {note && (
         <div className={styles.infoCard}>
-          <div className={styles.infoLabel}>메모</div>
+          <div className={styles.infoLabel}>{isCommunityResearch ? '조사 메모' : '메모'}</div>
           <div className={styles.noteText}>💡 {note}</div>
         </div>
       )}
@@ -234,11 +265,11 @@ export function StepsDetailScreen({
             </div>
           )}
 
-          {status === 'ready' && item && collection?.name === 'deep_research_briefing' && (
+          {status === 'ready' && item && (collection?.name === 'deep_research_briefing' || collection?.name === 'issue_community_research_skill') && (
             <ResearchDetail collection={collection} item={item} title={title} onDelete={onDelete} />
           )}
 
-          {status === 'ready' && item && collection?.name !== 'deep_research_briefing' && (
+          {status === 'ready' && item && collection?.name !== 'deep_research_briefing' && collection?.name !== 'issue_community_research_skill' && (
             <SpanAll>
               {chips.length > 0 && (
                 <div className={styles.infoCard}>
