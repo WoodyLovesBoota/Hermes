@@ -82,7 +82,7 @@ export function SkillsScreen() {
 
           <SpanAll>
             <SpeechBubble>
-              필요한 스킬이 있나요? <strong>텔레그램으로 차를로스에게 말</strong>해주시면 새 스킬과 탭이
+              필요한 스킬이 있나요? <strong>채팅으로 차를로스에게 말</strong>해주시면 새 스킬과 탭이
               자동으로 생겨요 🙂
             </SpeechBubble>
           </SpanAll>

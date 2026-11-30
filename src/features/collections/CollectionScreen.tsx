@@ -257,7 +257,7 @@ export function CollectionScreen({
 
           {status === 'ready' && items.length === 0 && (
             <p className={styles.state}>
-              {q ? `"${q}" 검색 결과가 없어요.` : '아직 저장된 항목이 없어요. 텔레그램에서 차를로스에게 부탁해보세요 🙂'}
+              {q ? `"${q}" 검색 결과가 없어요.` : '아직 저장된 항목이 없어요. 채팅에서 차를로스에게 부탁해보세요 🙂'}
             </p>
           )}
 
