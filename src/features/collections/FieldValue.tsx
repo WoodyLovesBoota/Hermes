@@ -37,9 +37,24 @@ function formatNumber(value: unknown): string | null {
   return new Intl.NumberFormat('ko-KR').format(num);
 }
 
+function isHttpUrl(value: unknown): boolean {
+  if (typeof value !== 'string') return false;
+  try {
+    const { protocol } = new URL(value);
+    return protocol === 'http:' || protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export function FieldValue({ field, value }: { field: CollectionField; value: unknown }) {
   if (value === null || value === undefined || value === '') {
     return <span className={styles.empty}>—</span>;
+  }
+
+  // link/image 는 http(s) URL 일 때만 링크·이미지로 그린다 (그 외 값은 글자 그대로).
+  if ((field.type === 'link' || field.type === 'image') && !isHttpUrl(value)) {
+    return <span>{asText(value)}</span>;
   }
 
   switch (field.type) {
