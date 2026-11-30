@@ -10,8 +10,14 @@ export const dynamic = 'force-dynamic';
 
 type Ctx = { params: Promise<{ path?: string[] }> };
 
+/** 컬렉션 name·`items`·아이템 id 만 통과시킨다 — `..` 같은 세그먼트로 다른 백엔드 경로에 닿지 않게. */
+const SEGMENT_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
 async function forward(request: Request, ctx: Ctx): Promise<Response> {
   const { path } = await ctx.params; // Next 16: params 는 Promise
+  if (path?.some((segment) => !SEGMENT_RE.test(segment))) {
+    return Response.json({ message: '잘못된 경로예요.' }, { status: 400 });
+  }
   const suffix = path?.length ? `/${path.map(encodeURIComponent).join('/')}` : '';
   return proxyBackend(request, `/api/collections${suffix}`);
 }
