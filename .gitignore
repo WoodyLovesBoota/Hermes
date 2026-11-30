@@ -32,3 +32,7 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# handoff: design-tool transcripts and third-party reference images stay local
+handoff/chat*.md
+handoff/uploads/
