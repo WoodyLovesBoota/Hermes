@@ -1,21 +1,19 @@
 @use '@/styles/mixins' as *;
 
 /* =========================================================================
-   Chat route — mobile: document scroll + fixed composer.
-   Desktop: a centered 860px column at full height with the thread scrolling
-   inside and the composer pinned at the bottom.
+   Chat route — a full-height column (like a chat app) on every size: the
+   thread scrolls inside, the composer sits below it.
+   Desktop: centered 860px column.
    ========================================================================= */
 .chatRoute {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 /* ---- Header ----------------------------------------------------------- */
 .head {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -53,16 +51,21 @@
   white-space: nowrap;
 }
 
+.statusDown { color: var(--coral-ink); }
+
 .headEnd { margin-left: auto; }
 
 /* ---- Thread ----------------------------------------------------------- */
 .thread {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 16px 18px;
-  padding-bottom: calc(160px + env(safe-area-inset-bottom));
+  @include hide-scrollbar;
 }
 
 .msg {
@@ -114,6 +117,48 @@
   border: 1px solid var(--border);
   border-radius: 16px 16px 4px 16px;
   box-shadow: 0 1px 3px rgb(38 33 26 / .07);
+}
+
+/* Optimistic web message until the shared transcript confirms it. */
+.sending { opacity: .6; }
+
+.userCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.metaError { color: var(--coral-ink); }
+
+.notice {
+  align-self: center;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: 7px 14px;
+  text-align: center;
+}
+
+.retry {
+  font: inherit;
+  color: var(--blue-ink);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
 /* ---- Inline result tile ----------------------------------------------- */
@@ -210,17 +255,12 @@
     margin: 0 auto;
     width: 100%;
     height: 100vh;
-    min-height: 0;
-    overflow: hidden;
   }
   .backbtn { display: none; }
   .head { padding: 16px 26px; }
   .thread {
-    overflow-y: auto;
     padding: 22px 26px;
     gap: 18px;
-    padding-bottom: 22px;
-    @include hide-scrollbar;
   }
   .msg { max-width: 76%; }
 }

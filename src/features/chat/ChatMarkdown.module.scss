@@ -1,0 +1,36 @@
+/* Charlos reply body — inherits the bubble's font/size, only spaces blocks. */
+.md {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.p { margin: 0; }
+
+.heading {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+
+.list {
+  margin: 0;
+  padding-left: 20px;
+
+  li + li { margin-top: 3px; }
+}
+
+.code {
+  font-size: .9em;
+  background: var(--bg-sunk);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 1px 5px;
+}
+
+.link {
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
